@@ -106,7 +106,12 @@ function createButtonCols(): DataTableColumn<ColorRow>[] {
 function createButtonCol(
   treatment: (typeof BUTTON_TREATMENTS)[number],
 ): DataTableColumn<ColorRow> {
-  /** Renders one color using the selected button treatment. */
+  /**
+   * Renders one color row with the selected button treatment.
+   *
+   * @param color - Color name used to form the button variant.
+   * @return A variant preview containing the matching button or link.
+   */
   function renderButtonExample({ color }: ColorRow): React.JSX.Element {
     const variant = `${color}-${treatment}` as ButtonVariant;
     const example =
@@ -151,7 +156,12 @@ function createCardCols(): DataTableColumn<ColorRow>[] {
 function createCardCol(
   treatment: (typeof CARD_TREATMENTS)[number],
 ): DataTableColumn<ColorRow> {
-  /** Renders one color using the selected card surface treatment. */
+  /**
+   * Renders one color row with the selected card surface treatment.
+   *
+   * @param color - Color name used to form the card variant.
+   * @return A variant preview containing a card with the matching surface.
+   */
   function renderCardExample({ color }: ColorRow): React.JSX.Element {
     const variant = `${color}-${treatment}` as CardVariant;
     return (

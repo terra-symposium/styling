@@ -136,7 +136,12 @@ function SidebarProviderRender(
   const setOpen = React.useCallback(applySidebarOpenState, [setOpenProp, open]);
 
   // handles toggle based on device type
-  /** Returns the opposite boolean for the sidebar state updaters. */
+  /**
+   * Returns the opposite boolean for the sidebar state updaters.
+   *
+   * @param value - Current open state supplied by a state updater.
+   * @return The next open state.
+   */
   function invertSidebarOpenState(value: boolean): boolean {
     return !value;
   }
@@ -163,7 +168,11 @@ function SidebarProviderRender(
       toggleSidebar();
     }
   }
-  /** Registers the global shortcut and returns its cleanup callback. */
+  /**
+   * Registers the global sidebar shortcut and returns its cleanup callback.
+   *
+   * @return A function that removes the window keydown listener.
+   */
   function subscribeToSidebarShortcut(): () => void {
     /** Removes the global shortcut listener during cleanup. */
     function removeSidebarShortcut(): void {
@@ -382,6 +391,11 @@ function SidebarTriggerRender(
 ): React.JSX.Element {
   const { className, onClick, ...props } = triggerProps;
   const { toggleSidebar } = useSidebar();
+  /**
+   * Forwards the trigger click and then toggles the sidebar.
+   *
+   * @param event - Click event from the trigger button.
+   */
   function handleClick(event: React.MouseEvent<HTMLButtonElement>): void {
     SidebarTriggerClick(event, onClick, toggleSidebar);
   }
@@ -633,7 +647,11 @@ function SidebarContentRender(
   }
   React.useEffect(initializeSidebarScroll, [onScroll]);
 
-  /** Stores the scrolling element and forwards its ref to the caller. */
+  /**
+   * Stores the scrolling element and forwards its ref to the caller.
+   *
+   * @param node - Scroll container assigned by React, or null when detached.
+   */
   function attachSidebarScrollElement(node: HTMLDivElement | null): void {
     scrollRef.current = node;
     if (typeof ref === "function") ref(node);
@@ -1081,6 +1099,11 @@ function SidebarMenuSkeletonRender(
   ref: React.ForwardedRef<HTMLDivElement>,
 ): React.JSX.Element {
   const { className, showIcon = false, ...props } = skeletonProps;
+  /**
+   * Chooses the text placeholder width for a sidebar menu skeleton.
+   *
+   * @return A randomly selected percentage width from 50% through 89%.
+   */
   function createSkeletonWidth(): string {
     return `${Math.floor(Math.random() * 40) + 50}%`;
   }

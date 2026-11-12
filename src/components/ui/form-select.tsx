@@ -150,7 +150,11 @@ function FormSelect({
   const formValue = form && name ? form.watch(name as never) : undefined;
   const hasFormField = Boolean(form && name);
   const isControlled = value !== undefined;
-  /** Derives the local state initializer from the uncontrolled default value. */
+  /**
+   * Derives the local state initializer from the uncontrolled default value.
+   *
+   * @return The primitive string default, or undefined when no default is configured.
+   */
   function getInitialValue(): string | undefined {
     return toPrimitiveValue(defaultValue);
   }
@@ -177,7 +181,11 @@ function FormSelect({
     : isControlled
       ? (value ?? "")
       : (internalValue ?? "");
-  /** Converts the select's sentinel value and updates the active value owner. */
+  /**
+   * Converts the select's sentinel value and updates the active value owner.
+   *
+   * @param nextValue - Value emitted by the select primitive.
+   */
   function handleValueChange(nextValue: string): void {
     const normalizedValue = nextValue === EMPTY_VALUE ? "" : nextValue;
     if (hasFormField && form && name)
@@ -190,7 +198,12 @@ function FormSelect({
       setInternalValue(toPrimitiveValue(normalizedValue));
     onValueChange?.(normalizedValue);
   }
-  /** Renders one data-driven option as a select item. */
+  /**
+   * Renders one data-driven option as a select item.
+   *
+   * @param option - Option definition to display in the select list.
+   * @return A select item containing the option label or children.
+   */
   function renderOption(option: FormSelectOptionProps): React.JSX.Element {
     return (
       <FormSelectOption
@@ -278,7 +291,12 @@ function FormSelectOpts({
 }: {
   options: readonly FormSelectOptionProps[];
 }): React.JSX.Element {
-  /** Renders one option definition inside the option-list fragment. */
+  /**
+   * Renders one option definition inside the option-list fragment.
+   *
+   * @param option - Option definition to convert into a select item.
+   * @return A select item displaying the option label or children.
+   */
   function renderOption(option: FormSelectOptionProps): React.JSX.Element {
     return (
       <FormSelectOption

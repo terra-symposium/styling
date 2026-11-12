@@ -120,7 +120,11 @@ function PaginationLink({
   disabled?: boolean;
   size?: NonNullable<React.ComponentProps<typeof Button>["size"]>;
 } & React.ComponentProps<"a">): React.JSX.Element {
-  /** Prevents navigation when a page link is disabled. */
+  /**
+   * Prevents navigation when a page link is disabled.
+   *
+   * @param event - Click event from the pagination anchor.
+   */
   function preventDisabledPaginationNavigation(
     event: React.MouseEvent<HTMLAnchorElement>,
   ): void {

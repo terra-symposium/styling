@@ -113,24 +113,40 @@ export function Empty({
     isDragging && !uploadDisabled && "border-primary-9 bg-primary-3",
     className,
   );
-  /** Keeps the drop target active while a file is dragged over the label. */
+  /**
+   * Keeps the drop target active while a file is dragged over the label.
+   *
+   * @param event - Drag-over event from the upload label.
+   */
   function handleDragOver(event: DragEvent<HTMLLabelElement>): void {
     event.preventDefault();
     if (!uploadDisabled) setIsDragging(true);
   }
-  /** Clears drag state when the pointer leaves the target and its descendants. */
+  /**
+   * Clears drag state when the pointer leaves the target and its descendants.
+   *
+   * @param event - Drag-leave event used to check whether the pointer entered a child.
+   */
   function handleDragLeave(event: DragEvent<HTMLLabelElement>): void {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null))
       setIsDragging(false);
   }
-  /** Sends the first dropped file to the upload handler when enabled. */
+  /**
+   * Sends the first dropped file to the upload handler when uploads are enabled.
+   *
+   * @param event - Drop event containing the dropped files.
+   */
   function handleDrop(event: DragEvent<HTMLLabelElement>): void {
     event.preventDefault();
     setIsDragging(false);
     const file = event.dataTransfer.files[0];
     if (file && !uploadDisabled) onUpload?.(file);
   }
-  /** Sends the first picked file to the upload handler and clears the input. */
+  /**
+   * Sends the first picked file to the upload handler and clears the input.
+   *
+   * @param event - Change event from the file input.
+   */
   function handleFileChange(event: ChangeEvent<HTMLInputElement>): void {
     const file = event.currentTarget.files?.[0];
     if (file) onUpload?.(file);

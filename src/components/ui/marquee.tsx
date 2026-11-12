@@ -178,7 +178,11 @@ export function Marquee({
     terms,
   ]);
 
-  /** Creates deterministic term orderings for each visible marquee row. */
+  /**
+   * Creates a repeatable shuffled term string for each visible marquee row.
+   *
+   * @return One separator-joined term ordering for every visible row.
+   */
   function createRowTerms(): string[] {
     const rowValues: string[] = [];
     for (let index = 0; index < count; index++) {
@@ -200,14 +204,24 @@ export function Marquee({
     if (pauseOnClick) setPaused(invertPauseState);
   }
 
-  /** Handles keyboard activation for the marquee's button-like root. */
+  /**
+   * Handles keyboard activation for the marquee's button-like root.
+   *
+   * @param event - Keyboard event from the marquee root.
+   */
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>): void {
     if (!pauseOnClick || (event.key !== "Enter" && event.key !== " ")) return;
     event.preventDefault();
     togglePaused();
   }
 
-  /** Renders one animated track and its repeated term copies. */
+  /**
+   * Renders one animated track and its repeated term copies.
+   *
+   * @param joinedTerms - Separator-joined terms displayed along this track.
+   * @param index - Zero-based row position used to calculate motion and direction.
+   * @return The animated track for one visible marquee row.
+   */
   function renderRow(joinedTerms: string, index: number): React.JSX.Element {
     const speed = Math.round(
       duration * itemsPerSet * SPEEDS[index % SPEEDS.length],

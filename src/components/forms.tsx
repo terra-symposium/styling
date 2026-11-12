@@ -434,7 +434,11 @@ export function MappedFormControl({
   if ("control" in f) return <>{f.control}</>;
   if (f.type === "input") {
     const onValueChange = f.onValueChange;
-    /** Forwards an input value to the field's value-change handler. */
+    /**
+     * Forwards the current input value to the field's value-change handler.
+     *
+     * @param event - Change event from the rendered text input.
+     */
     function handleInputChange(event: ChangeEvent<HTMLInputElement>): void {
       onValueChange?.(event.currentTarget.value);
     }
@@ -514,7 +518,11 @@ export function MappedFormControl({
   }
   if (f.type === "textarea") {
     const onValueChange = f.onValueChange;
-    /** Forwards a textarea value to the field's value-change handler. */
+    /**
+     * Forwards the current textarea value to the field's value-change handler.
+     *
+     * @param event - Change event from the rendered textarea.
+     */
     function handleTextareaChange(
       event: ChangeEvent<HTMLTextAreaElement>,
     ): void {
@@ -539,7 +547,11 @@ export function MappedFormControl({
   }
   if (f.type === "checkbox") {
     const onCheckedChange = f.onCheckedChange;
-    /** Converts the checkbox primitive's indeterminate state to a boolean field value. */
+    /**
+     * Converts the checkbox primitive's indeterminate state to a boolean field value.
+     *
+     * @param value - Checked, unchecked, or indeterminate state from the checkbox.
+     */
     function handleCheckedChange(value: boolean | "indeterminate"): void {
       onCheckedChange?.(value === true);
     }
@@ -558,7 +570,12 @@ export function MappedFormControl({
   }
   if (f.type === "radio") {
     const options = f.options;
-    /** Renders one radio option with an id linked to its label. */
+    /**
+     * Renders one radio option with an id linked to its label.
+     *
+     * @param option - Radio option definition to display.
+     * @return A label containing the matching radio control and option text.
+     */
     function renderRadioOption(
       option: (typeof options)[number],
     ): React.JSX.Element {
@@ -633,7 +650,13 @@ export function MappedFormFields({
 }): React.JSX.Element {
   const genId = React.useId();
   const fieldData = data ?? fields ?? [];
-  /** Renders one field and derives an id when the caller did not supply one. */
+  /**
+   * Renders one field and derives its id and key when the caller omits them.
+   *
+   * @param f - Field definition containing its label, control, and presentation.
+   * @param i - Zero-based field position used for generated ids and keys.
+   * @return A labelled field layout containing the mapped control.
+   */
   function renderField(f: MappedFormField, i: number): React.JSX.Element {
     const suppliedId = f.id ?? ("name" in f ? f.name : undefined);
     const hasCustomControl = "control" in f && f.control !== undefined;

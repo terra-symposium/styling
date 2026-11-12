@@ -165,7 +165,12 @@ function displayParts(parts) {
  * @return A title-cased component name.
  */
 function titleFromSlug(slug) {
-  /** Capitalizes the first character of a hyphen-separated title word. */
+  /**
+   * Capitalizes the first character of one title word.
+   *
+   * @param word - Hyphen-separated slug segment to format.
+   * @return The segment with its first character uppercased.
+   */
   function capitalizeWord(word) {
     return word[0].toUpperCase() + word.slice(1);
   }
@@ -190,7 +195,12 @@ function describeExport(exported, checker, source) {
     symbol.valueDeclaration ?? symbol.declarations?.[0] ?? source;
   const type = checker.getTypeOfSymbolAtLocation(exported, declaration);
   const signatures = type.getCallSignatures();
-  /** Formats a call signature without truncating its public type. */
+  /**
+   * Formats a TypeScript call signature without truncating its public type.
+   *
+   * @param signature - Call signature returned by the TypeScript checker.
+   * @return The complete signature text using TypeScript's display format.
+   */
   function fmtSignature(signature) {
     return checker.signatureToString(
       signature,
@@ -198,7 +208,12 @@ function describeExport(exported, checker, source) {
       ts.TypeFormatFlags.NoTruncation,
     );
   }
-  /** Converts a compiler tag into plain text for the reference cache. */
+  /**
+   * Converts a compiler documentation tag into plain text for the reference cache.
+   *
+   * @param tag - JSDoc tag returned by the TypeScript checker.
+   * @return A cache record containing the tag name and flattened text.
+   */
   function serializeTag(tag) {
     return { name: tag.name, text: displayParts(tag.text) };
   }

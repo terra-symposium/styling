@@ -123,14 +123,23 @@ export function Combobox({
   function handleSearchClear(): void {
     onSearchChange?.("");
   }
-  /** Updates selection and closes the option list after activation. */
+  /**
+   * Updates the selected value and closes the option list after activation.
+   *
+   * @param nextValue - Value of the activated command option.
+   */
   function handleOptionSelect(nextValue: string): void {
     const nextSelection = nextValue === sel?.value ? null : nextValue;
     onValueChange(nextSelection);
     setInternalValue(nextSelection);
     setOpen(false);
   }
-  /** Renders one selectable option and marks the current selection. */
+  /**
+   * Renders one selectable option and marks the current selection.
+   *
+   * @param option - Option definition to display in the command list.
+   * @return A command item containing the selected-state icon and rendered option content.
+   */
   function renderOptionItem(option: UiComboboxOption): React.JSX.Element {
     return (
       <CommandItem

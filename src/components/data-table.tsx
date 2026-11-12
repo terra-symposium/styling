@@ -145,7 +145,13 @@ export function DataTableRow({
   >;
   emphasizeFirstColumn?: boolean;
 }): JSX.Element {
-  /** Renders one cell using its alignment, width, mapped field, and emphasis settings. */
+  /**
+   * Renders one cell using its alignment, width, mapped field, and emphasis settings.
+   *
+   * @param cell - Cell content and presentation settings for this row.
+   * @param i - Zero-based cell position, used to emphasize the first column.
+   * @return A row header or data cell containing the mapped control or content.
+   */
   function renderCell(cell: DataTableCell, i: number): JSX.Element {
     const className = cn(
       ALIGN_CLASS[cell.align ?? "left"],
@@ -229,7 +235,13 @@ export function DataTableContent<Row extends object>({
   emphasizeFirstColumn?: boolean;
   pendingRowKey?: Key | null;
 }): JSX.Element {
-  /** Renders one heading cell using its label, alignment, and width configuration. */
+  /**
+   * Renders one heading cell using its label, alignment, and width configuration.
+   *
+   * @param col - Column definition whose label and layout are displayed.
+   * @param i - Zero-based heading position, used when the column key is empty.
+   * @return A table heading cell for the column.
+   */
   function renderColHeader(col: DataTableColumn<Row>, i: number): JSX.Element {
     return (
       <TableHead
@@ -244,7 +256,13 @@ export function DataTableContent<Row extends object>({
     );
   }
 
-  /** Builds the row, optional detail row, and default mapped cells for one record. */
+  /**
+   * Builds the cells, optional detail row, and row presentation for one record.
+   *
+   * @param row - Data record rendered by this table row.
+   * @param i - Zero-based record position passed to row callbacks and fallback keys.
+   * @return A keyed fragment containing the record row and any detail row.
+   */
   function renderTableRow(row: Row, i: number): JSX.Element {
     const id =
       typeof rowKey === "function"

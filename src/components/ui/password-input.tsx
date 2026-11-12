@@ -39,7 +39,12 @@ function renderPasswordInput(
   const { className, ...props } = inputProps;
   const [visible, setVisible] = React.useState(false);
   const label = visible ? "Hide password" : "Show password";
-  /** Returns the opposite visibility state for React's state updater. */
+  /**
+   * Returns the opposite visibility state for React's state updater.
+   *
+   * @param current - Current visibility state of the password text.
+   * @return The visibility state to apply next.
+   */
   function invertVisibility(current: boolean): boolean {
     return !current;
   }

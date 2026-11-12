@@ -231,7 +231,12 @@ function createCatalogCols(base: string): DataTableColumn<{
   description: string;
   group: string;
 }>[] {
-  /** Renders a linked component name and its short description. */
+  /**
+   * Renders a component link and short description for its catalog row.
+   *
+   * @param c - Component catalog record represented by this table row.
+   * @return A link to the component reference page followed by its description.
+   */
   function renderComponentCell(c: {
     slug: ComponentSlug;
     title: string;
@@ -251,7 +256,12 @@ function createCatalogCols(base: string): DataTableColumn<{
       </div>
     );
   }
-  /** Renders the live component example in the catalog's example column. */
+  /**
+   * Renders the live component example in the catalog's example column.
+   *
+   * @param c - Component catalog record whose slug selects the preview.
+   * @return The selected component's preview.
+   */
   function renderExampleCell(c: {
     slug: ComponentSlug;
     title: string;
@@ -322,7 +332,12 @@ export function ComponentCatalog(): React.JSX.Element {
  * @return A predicate that matches component records in the selected group.
  */
 function isInGroup(group: string): (component: { group: string }) => boolean {
-  /** Checks whether a component belongs to the captured group. */
+  /**
+   * Checks whether a catalog component belongs to the captured group.
+   *
+   * @param component - Catalog record whose group is being compared.
+   * @return True when the component belongs to the selected group.
+   */
   function matchesGroup(component: { group: string }): boolean {
     return component.group === group;
   }
@@ -599,7 +614,12 @@ function createApiCols(): DataTableColumn<
 >[] {
   /** Describes one generated API member in the component-reference table. */
   type ApiMember = (typeof componentTsDocs)[ComponentSlug]["members"][number];
-  /** Renders the member name, summary, and documented TSDoc tags. */
+  /**
+   * Renders an API member's name, summary, and documented TSDoc tags.
+   *
+   * @param member - Generated API metadata for one public component member.
+   * @return A content block containing the member name and available documentation.
+   */
   function renderMemberName(member: ApiMember): React.JSX.Element {
     const tags: string[] = [];
     for (const tag of member.tags) tags.push(`@${tag.name} ${tag.text}`);
@@ -615,7 +635,12 @@ function createApiCols(): DataTableColumn<
       </div>
     );
   }
-  /** Renders the member's TypeScript declaration as formatted code. */
+  /**
+   * Renders an API member's TypeScript declaration as formatted code.
+   *
+   * @param member - Generated API metadata containing the member signature.
+   * @return A code element displaying the TypeScript signature.
+   */
   function renderMemberSignature(member: ApiMember): React.JSX.Element {
     return (
       <code className="whitespace-pre-wrap break-words">

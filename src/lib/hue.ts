@@ -6,8 +6,6 @@
 IMPORTS
 //////////////////////////////////////////////////*/
 
-// API
-
 // COMPONENTS
 import * as RadixColors from '@radix-ui/colors';
 import BezierEasing from 'bezier-easing';
@@ -20,12 +18,22 @@ import type { ArrayOf12, ColorGenOpts, ColorScales } from './types.js';
  * Returns an explicit hue when supplied, or a stable hue derived from a label.
  * Markdown filenames and display separators are normalized the same way as
  * Terra Docs tree labels before hashing, so every host gets the same palette.
+
+ * @param title - Markdown filename or display label used to derive the stable hue.
+ * @param hue - Optional explicit hue in degrees; when supplied, it is returned unchanged.
+ *
+ * @return An array of alpha-blended sRGB accent colors.
  */
 export function getHue(title: string, hue?: number): number {
 	if (typeof hue === 'number') return hue;
-	const normalizedTitle = title.replace(/\.pdf$/i, '').replace(/\.(?:md|mdx)$/i, '').replace(/^_+/, '').replace(/[-_]+/g, ' ').toLowerCase();
 	let result = 0;
-	for (const char of normalizedTitle) result = (result * 31 + char.charCodeAt(0)) | 0;
+	for (const char of title
+		.replace(/\.pdf$/i, '')
+		.replace(/\.(?:md|mdx)$/i, '')
+		.replace(/^_+/, '')
+		.replace(/[-_]+/g, ' ')
+		.toLowerCase())
+		result = (result * 31 + char.charCodeAt(0)) | 0;
 	return result % 300;
 }
 
@@ -61,7 +69,7 @@ HELPERS
 
 /**
  * Generates accent and gray color scales from a hue value with aesthetic filtering.
- *
+
  * @param hue - Hue value in degrees (0-360), or null for grayscale scales.
  * @param opts - Optional palette-generation settings such as contrast and filtering thresholds.
  *
@@ -87,15 +95,16 @@ export function colors(hue: number | null, opts: ColorGenOpts = {}): [ColorScale
 	if (normHue === null) {
 		/**
 		 * Converts a Radix color value to the RGB triplet format used by the theme.
+		 * @param val - Radix color value to convert to a space-delimited sRGB triplet.
 		 *
-		 * @param value - Radix color value to convert.
+		 * @return An array of alpha-blended sRGB accent colors.
 		 */
 		const toRgbTriplet = (val: string): string =>
 			new Color(val)
 				.to('srgb')
 				.toGamut({ method: 'css' })
-				.coords.map(c => Math.round(c * 255))
-				.map(c => Math.min(255, Math.max(0, c)))
+				.coords.map((c) => Math.round(c * 255))
+				.map((c) => Math.min(255, Math.max(0, c)))
 				.join(' ');
 		const grayscale: ColorScales = {
 			light: Object.values(RadixColors.grayP3).map(toRgbTriplet) as ArrayOf12<string>,
@@ -112,7 +121,6 @@ export function colors(hue: number | null, opts: ColorGenOpts = {}): [ColorScale
 	const accent = new Color('oklch', [accentLightness, accentChroma, normHue]).toString({ format: 'hex' });
 	const light = genRadixColors({ appearance: 'light', accent, gray, bg: '#FFFFFF', hoverLightnessShift, hoverChromaMultiplier });
 	const dark = genRadixColors({ appearance: 'dark', accent, gray, bg: '#111111', hoverLightnessShift, hoverChromaMultiplier });
-
 	const result: [ColorScales, ColorScales] = [
 		{ light: light.asRgb, dark: dark.asRgb },
 		{ light: light.gsRgb, dark: dark.gsRgb },
@@ -125,7 +133,7 @@ export function colors(hue: number | null, opts: ColorGenOpts = {}): [ColorScale
 
 /**
  * Inverts a hue value for complementary color generation.
- *
+
  * @param hue - Original hue value in degrees, or null for grayscale mode.
  *
  * @return The hue rotated by 150 degrees within the 0–300 scale, or `null` to preserve grayscale mode.
@@ -139,6 +147,8 @@ export function invert(hue: number | null): number | null {
 
 /**
  * Resolves the active document theme, allowing an explicit class to override the system preference.
+
+ * @param scope - Optional element whose descendants receive the generated hue variables.
  *
  * @return `true` when an explicit dark theme is active or the browser prefers dark mode; otherwise `false`.
  */
@@ -154,7 +164,7 @@ export function isDarkMode(scope?: HTMLElement): boolean {
 
 /**
  * Applies a hue palette to the current document or a scoped element and notifies live consumers.
- *
+
  * @param hue - Hue value in degrees, or null for the grayscale palette.
  * @param scope - Optional element whose palette should be updated without changing the host document theme.
  *
@@ -165,11 +175,7 @@ export function applyHue(hue: number | null, scope?: HTMLElement): void {
 	const [primary, baseGray] = colors(hue);
 	const [secondary, gray] = hue === null ? [baseGray, baseGray] : colors(invert(hue));
 	const darkMode = isDarkMode(scope);
-	const colorVars: Record<string, string> = {
-		...flattenColors('primary', primary, true),
-		...flattenColors('gray', gray, true),
-		...flattenColors('secondary', secondary, true),
-	};
+	const colorVars: Record<string, string> = { ...flattenColors('primary', primary, true), ...flattenColors('gray', gray, true), ...flattenColors('secondary', secondary, true) };
 	for (let i = 0; i < 12; i++) {
 		const step = i + 1;
 		colorVars[`--primary-${step}`] = (darkMode ? primary.dark : primary.light)[i]!;
@@ -180,16 +186,19 @@ export function applyHue(hue: number | null, scope?: HTMLElement): void {
 	const legacyTargets = scope
 		? Array.from(scope.querySelectorAll<HTMLElement>('[style*="--primaryLight1"]'))
 		: Array.from(document.querySelectorAll<HTMLElement>('[style*="--primaryLight1"]'));
-	const targets = scope ? [scope, ...legacyTargets] : [document.documentElement, ...(document.body ? [document.body] : []), ...legacyTargets];
-	new Set<HTMLElement>(targets).forEach(e => {
-		e.style.cssText = `${e.style.cssText.replace(/--(?:hue|(?:primary|gray|secondary)-\d+|(?:primary|gray|secondary)(?:Light|Dark)\d+)\s*:[^;]*;?/g, '')}; --hue: ${hue ?? 0}; ${Object.entries(colorVars).map(([k, v]) => `${k}: ${v};`).join('')}`;
+	new Set<HTMLElement>(scope ? [scope, ...legacyTargets] : [document.documentElement, ...(document.body ? [document.body] : []), ...legacyTargets]).forEach((e) => {
+		e.style.cssText = `${e.style.cssText.replace(/--(?:hue|(?:primary|gray|secondary)-\d+|(?:primary|gray|secondary)(?:Light|Dark)\d+)\s*:[^;]*;?/g, '')}; --hue: ${hue ?? 0}; ${Object.entries(
+			colorVars,
+		)
+			.map(([k, v]) => `${k}: ${v};`)
+			.join('')}`;
 	});
 	document.dispatchEvent(new CustomEvent('docs:hue-change', { detail: { hue } }));
 }
 
 /**
  * Flattens color scales into a flat object for CSS variable definition.
- *
+
  * @param scheme - Color scheme name prefix
  * @param colors - Color scales object containing light and dark themes
  * @param prefix - Prefix input supplied to flatten colors's operation.
@@ -201,7 +210,7 @@ export function flattenColors(scheme: string, colors: ColorScales, prefix: boole
 
 	/**
 	 * Flattens a color theme into CSS custom property names.
-	 *
+	 * Returns CSS custom properties for the supplied palette scale.
 	 * @param theme - Theme scale to flatten.
 	 * @param id - Palette suffix used in the generated variable names.
 	 *
@@ -218,7 +227,7 @@ export function flattenColors(scheme: string, colors: ColorScales, prefix: boole
 
 /**
  * Gets scales.
- *
+
  * @param theme - Theme input supplied to get scales's operation.
  * @param grayOnly - Gray only input supplied to get scales's operation.
  *
@@ -256,7 +265,7 @@ function getScales(theme: 'light' | 'dark', grayOnly = false) {
 					'yellow',
 					'amber',
 				] as const)
-		).map(name => [name, Object.values(RadixColors[`${name}${theme === 'light' ? 'P3' : 'DarkP3'}`] as Record<string, string>).map(color => new Color(color).to('oklch'))]),
+		).map((name) => [name, Object.values(RadixColors[`${name}${theme === 'light' ? 'P3' : 'DarkP3'}`] as Record<string, string>).map((color) => new Color(color).to('oklch'))]),
 	) as Record<string, ArrayOf12<Color>>;
 	SCALES_CACHE[key] = result;
 	return result;
@@ -265,7 +274,7 @@ function getScales(theme: 'light' | 'dark', grayOnly = false) {
 /**
  * Resolves the OKLab representation of a Color, caching the result to avoid
  * redundant color space conversions.
- *
+
  * @param color - Colour value converted into get oklab's displayed format.
  *
  * @return The cached OKLab color value used by perceptual-distance calculations.
@@ -283,7 +292,7 @@ function getOklab(color: Color): Color {
  * Calculates Delta E OK color difference between two colors using their OKLab coordinates.
  * This is mathematically equivalent to color.deltaEOK(other) but significantly faster
  * as it avoids repeated, expensive coordinate transformations on hot paths.
- *
+
  * @param c1 - C1 input supplied to delta eokfast's operation.
  * @param c2 - C2 input supplied to delta eokfast's operation.
  *
@@ -302,7 +311,7 @@ MAIN FUNCTION
 /**
  * Generates a complete color system based on Radix UI color scales with custom accent and gray
  * colors. Uses lazy getters to avoid expensive calculations for unused color variants.
- *
+
  * @param props - Appearance, accent, gray, background, and hover settings used to build the Radix-derived scales.
  *
  * @return Complete light/dark color scales with hex and wide-gamut variants, including text and hover colors.
@@ -325,7 +334,7 @@ function genRadixColors({
 
 	// ENFORCE TINT from the gray scale for when base is pure white or black
 	const accentBaseHex = accentBaseColor.to('srgb').toString({ format: 'hex' });
-	if (accentBaseHex === '#000' || accentBaseHex === '#fff') asColors = gsColors.map(c => c.clone()) as ArrayOf12<Color>;
+	if (accentBaseHex === '#000' || accentBaseHex === '#fff') asColors = gsColors.map((c) => c.clone()) as ArrayOf12<Color>;
 	const [accent9Color, accentContrastColor] = deltaEOKFast(accentBaseColor, asColors[0]) * 100 < 25 ? [asColors[8], getTextColor(asColors[8])] : [accentBaseColor, getTextColor(accentBaseColor)];
 	asColors[8] = accent9Color;
 	const [accentLightness, accentChroma, accentHue] = accent9Color.coords;
@@ -352,12 +361,12 @@ function genRadixColors({
 	asColors[11].coords[1] = Math.min(Math.max(asColors[8].coords[1], asColors[7].coords[1]), asColors[11].coords[1]);
 
 	// PRE-CALCULATE basic variants
-	const asHex = asColors.map(c => c.to('srgb').toString({ format: 'hex' })) as ArrayOf12<string>;
-	const gsHex = gsColors.map(c => c.to('srgb').toString({ format: 'hex' })) as ArrayOf12<string>;
+	const asHex = asColors.map((c) => c.to('srgb').toString({ format: 'hex' })) as ArrayOf12<string>;
+	const gsHex = gsColors.map((c) => c.to('srgb').toString({ format: 'hex' })) as ArrayOf12<string>;
 
 	/**
 	 * To rgb triplet.
-	 *
+	 * Converts a color to a clamped, space-delimited sRGB triplet.
 	 * @param c - C input supplied to to rgb triplet's operation.
 	 *
 	 * @return space-delimited RGB triplet string.
@@ -366,8 +375,8 @@ function genRadixColors({
 		return c
 			.to('srgb')
 			.toGamut({ method: 'css' })
-			.coords.map(v => Math.round(v * 255))
-			.map(v => Math.min(255, Math.max(0, v)))
+			.coords.map((v) => Math.round(v * 255))
+			.map((v) => Math.min(255, Math.max(0, v)))
 			.join(' ');
 	}
 	// RETURN with lazy getters for expensive variants
@@ -380,36 +389,42 @@ function genRadixColors({
 
 		/**
 		 * Returns alpha-blended sRGB accents.
+		 * @return An array of alpha-blended sRGB accent colors.
 		 */
 		get asAlpha() {
-			return asHex.map(c => getAlphaColorSrgb(c, bgHex)) as ArrayOf12<string>;
+			return asHex.map((c) => getAlphaColorSrgb(c, bgHex)) as ArrayOf12<string>;
 		},
 		/**
 		 * Returns wide-gamut accent tones in OKLCH form.
+		 * @return An array of accent colors encoded as OKLCH strings.
 		 */
 		get asWideGamut() {
 			return asColors.map(toOklchString) as ArrayOf12<string>;
 		},
 		/**
 		 * Returns alpha-blended wide-gamut accents.
+		 * @return An array of alpha-blended wide-gamut accent colors.
 		 */
 		get asAlphaWideGamut() {
-			return asHex.map(c => getAlphaColorP3(c, bgHex)) as ArrayOf12<string>;
+			return asHex.map((c) => getAlphaColorP3(c, bgHex)) as ArrayOf12<string>;
 		},
 		/**
 		 * Returns the accent contrast color.
+		 * @return A hex color selected for readable text on the accent palette.
 		 */
 		get accentContrast() {
 			return accentContrastColor.to('srgb').toString({ format: 'hex' });
 		},
 		/**
 		 * Returns a surface tint derived from the accent palette.
+		 * @return An sRGB surface tint blended with the palette background.
 		 */
 		get accentSurface() {
 			return appearance === 'light' ? getAlphaColorSrgb(asHex[1], bgHex, 0.8) : getAlphaColorSrgb(asHex[1], bgHex, 0.5);
 		},
 		/**
 		 * Returns a wide-gamut surface tint derived from the accent palette.
+		 * @return A Display P3 surface tint blended with the palette background.
 		 */
 		get accentSurfaceWideGamut() {
 			const asWideGamut = this.asWideGamut;
@@ -417,30 +432,35 @@ function genRadixColors({
 		},
 		/**
 		 * Returns alpha-blended gray scale swatches.
+		 * @return An array of alpha-blended sRGB gray colors.
 		 */
 		get gsAlpha() {
-			return gsHex.map(c => getAlphaColorSrgb(c, bgHex)) as ArrayOf12<string>;
+			return gsHex.map((c) => getAlphaColorSrgb(c, bgHex)) as ArrayOf12<string>;
 		},
 		/**
 		 * Returns wide-gamut gray scale swatches.
+		 * @return An array of gray colors encoded as OKLCH strings.
 		 */
 		get gsWideGamut() {
 			return gsColors.map(toOklchString) as ArrayOf12<string>;
 		},
 		/**
 		 * Returns alpha-blended wide-gamut gray scale swatches.
+		 * @return An array of alpha-blended wide-gamut gray colors.
 		 */
 		get gsAlphaWideGamut() {
-			return gsHex.map(c => getAlphaColorP3(c, bgHex)) as ArrayOf12<string>;
+			return gsHex.map((c) => getAlphaColorP3(c, bgHex)) as ArrayOf12<string>;
 		},
 		/**
 		 * Returns the default gray surface color.
+		 * @return A surface color for the active appearance.
 		 */
 		get graySurface() {
 			return appearance === 'light' ? '#ffffffcc' : 'rgba(0, 0, 0, 0.05)';
 		},
 		/**
 		 * Gets step9 colors.
+		 * @return A Display P3 gray surface color for the active appearance.
 		 */
 		get graySurfaceWideGamut() {
 			return appearance === 'light' ? 'color(display-p3 1 1 1 / 80%)' : 'color(display-p3 0 0 0 / 5%)';
@@ -450,7 +470,7 @@ function genRadixColors({
 
 /**
  * Derives a Radix scale that most closely matches a src color.
- *
+
  * @param src - Source string to normalize.
  * @param scales - Mapping of Radix scale names to their OKLCH representations.
  * @param bgColor - Bg color input supplied to get scale from color's operation.
@@ -483,7 +503,7 @@ function getScaleFromColor(src: Color, scales: Record<string, ArrayOf12<Color>>,
 	let min2: typeof min1 | null = null;
 	for (const item of list) {
 		if (item === min1) continue;
-		if (!list.every(i => gsNamesStr.includes(i.scale)) && gsNamesStr.includes(min1.scale) && gsNamesStr.includes(item.scale)) continue;
+		if (!list.every((i) => gsNamesStr.includes(i.scale)) && gsNamesStr.includes(min1.scale) && gsNamesStr.includes(item.scale)) continue;
 		if (min2 === null || item.dist < min2.dist) min2 = item;
 	}
 
@@ -511,7 +531,7 @@ function getScaleFromColor(src: Color, scales: Record<string, ArrayOf12<Color>>,
 	const scaleB = scales[colorB.scale];
 	if (!scaleA || !scaleB) throw new Error('Unable to resolve the source color scales.');
 	const scale = ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as const).map(
-		i => new Color(Color.mix(scaleA[i], scaleB[i], Math.min(0.5, Math.max(0, (cosA / Math.sin(Math.acos(cosA)) / (cosB / Math.sin(Math.acos(cosB)))) * 0.5))).to('oklch')),
+		(i) => new Color(Color.mix(scaleA[i], scaleB[i], Math.min(0.5, Math.max(0, (cosA / Math.sin(Math.acos(cosA)) / (cosB / Math.sin(Math.acos(cosB)))) * 0.5))).to('oklch')),
 	) as ArrayOf12<Color>;
 
 	// Get the closest color from the pre-mixed scale we created
@@ -531,12 +551,11 @@ function getScaleFromColor(src: Color, scales: Record<string, ArrayOf12<Color>>,
 	// Note the chroma difference between the src color and the base color
 	// Modify hue and chroma only when the base scale has chroma. A grayscale
 	// base has no hue to transfer, and dividing by its zero chroma would create NaN channels.
-	if (baseColor.coords[1] > Number.EPSILON) {
-		scale.forEach(c => {
+	if (baseColor.coords[1] > Number.EPSILON)
+		scale.forEach((c) => {
 			c.coords[1] = Math.min(src.coords[1] * 1.5, c.coords[1] * (src.coords[1] / baseColor.coords[1]));
 			c.coords[2] = src.coords[2];
 		});
-	}
 
 	// Light mode
 	if (bgColor.coords[0] > 0.5) {
@@ -572,7 +591,7 @@ function getScaleFromColor(src: Color, scales: Record<string, ArrayOf12<Color>>,
 
 /**
  * Resolves a legible text color against a given OKLCH bg.
- *
+
  * @param bg - Bg color to evaluate for contrast.
  *
  * @return resolved value.
@@ -591,7 +610,7 @@ function getTextColor(bg: Color) {
 // Expects 0-1 numbers for the RGB channels
 /**
  * Calcs a semi-transparent fg color that blends to a tgt RGB value.
- *
+
  * @param tRgb - TGT color expressed as RGB channel values.
  * @param bgRgb - Bg RGB values the color will be composited over.
  * @param rgbPrecision - Precision multiplier for RGB calculations (typically 255).
@@ -601,8 +620,8 @@ function getTextColor(bg: Color) {
  * @return resolved value.
  */
 function getAlphaColor(tRgb: number[], bgRgb: number[], rgbPrecision: number, alphaPrecision: number, tAlpha?: number) {
-	const [tr, tg, tb] = tRgb.map(c => Math.round(c * rgbPrecision));
-	const [br, bg, bb] = bgRgb.map(c => Math.round(c * rgbPrecision));
+	const [tr, tg, tb] = tRgb.map((c) => Math.round(c * rgbPrecision));
+	const [br, bg, bb] = bgRgb.map((c) => Math.round(c * rgbPrecision));
 	// prettier-ignore
 	if (tr === undefined || tg === undefined || tb === undefined || br === undefined || bg === undefined || bb === undefined ) throw Error('Color is undefined');
 	// Is the bg color lighter, RGB-wise, than tgt color?
@@ -619,14 +638,14 @@ function getAlphaColor(tRgb: number[], bgRgb: number[], rgbPrecision: number, al
 	const alphaB = (tb - bb) / (desiredRgb - bb);
 
 	// No need for precision gymnastics with pure grays, and we can get cleaner output
-	if (!tAlpha && [alphaR, alphaG, alphaB].every(a => a === alphaR)) {
+	if (!tAlpha && [alphaR, alphaG, alphaB].every((a) => a === alphaR)) {
 		// Convert back to 0-1 values
 		const V = desiredRgb / rgbPrecision;
 		return [V, V, V, alphaR] as const;
 	}
 	/**
 	 * Clamps rgb.
-	 *
+	 * Clamps a channel value to the supported RGB range.
 	 * @param n - N input supplied to clamp rgb's operation.
 	 *
 	 * @return Clamped numeric value.
@@ -667,7 +686,7 @@ function getAlphaColor(tRgb: number[], bgRgb: number[], rgbPrecision: number, al
 // transparent RGB bits over each other. It does NOT round the whole result altogether.
 /**
  * Blends a fg channel over a bg channel using the supplied alpha.
- *
+
  * @param fg - fg color channel value.
  * @param alpha - Alpha coefficient in the range 0–1.
  * @param bg - Bg color channel value.
@@ -682,7 +701,7 @@ function blendAlpha(fg: number, alpha: number, bg: number, round = true) {
 
 /**
  * Produces an sRGB hex string with alpha that visually matches the tgt on the bg.
- *
+
  * @param tColor - Hex color string to approximate with transparency.
  * @param bgColor - Bg color input supplied to get alpha color srgb's operation.
  * @param tAlpha - T alpha input supplied to get alpha color srgb's operation.
@@ -711,7 +730,7 @@ function getAlphaColorSrgb(tColor: string, bgColor: string, tAlpha?: number) {
 
 /**
  * Produces a Display-P3 color string with alpha that matches the tgt on the bg.
- *
+
  * @param tColor - Display-P3 color string to approximate.
  * @param bgColor - Bg color input supplied to get alpha color p3's operation.
  * @param tAlpha - T alpha input supplied to get alpha color p3's operation.
@@ -735,7 +754,7 @@ function getAlphaColorP3(tColor: string, bgColor: string, tAlpha?: number) {
 
 /**
  * Transposes a numeric progression to start from a different value using a bezier curve.
- *
+
  * @param to - TGT starting value
  * @param arr - Array of numeric values to transpose
  * @param curve - Bezier curve control points
@@ -755,7 +774,7 @@ function transposeProgressionStart(to: number, arr: number[], curve: [number, nu
 // https://github.com/radix-ui/themes/issues/420
 /**
  * Formats an OKLCH color instance into a CSS-ready string with percent lightness.
- *
+
  * @param c - OKLCH color to convert.
  *
  * @return Oklch String.

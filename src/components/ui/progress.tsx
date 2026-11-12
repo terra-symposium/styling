@@ -23,7 +23,7 @@ COMPONENTS
 
 /**
  * Shadcn-style progress primitive.
- *
+
  * @param props - Props object containing the inputs required by progress.
  *
  * @return Progress bar whose indicator reflects the supplied numeric value.

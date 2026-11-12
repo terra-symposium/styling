@@ -25,7 +25,7 @@ const DrawerClose = DrawerPrimitive.Close;
 
 /**
  * Drawer backdrop overlay element.
- *
+
  * @param className - Optional style class name applied to the overlay backdrop.
  * @param props - Additional props forwarded to DrawerPrimitive.Overlay.
  */
@@ -35,7 +35,7 @@ const DrawerOverlay = React.forwardRef<React.ElementRef<typeof DrawerPrimitive.O
 
 /**
  * Drawer container content element rendered inside portal with overlay.
- *
+
  * @param className - Optional style class name applied to the content container.
  * @param children - Drawer content elements.
  * @param props - Additional props forwarded to DrawerPrimitive.Content.
@@ -58,7 +58,7 @@ const DrawerContent = React.forwardRef<React.ElementRef<typeof DrawerPrimitive.C
 
 /**
  * Drawer accessible title heading primitive.
- *
+
  * @param className - Optional class name applied to the title heading.
  * @param props - Additional props forwarded to DrawerPrimitive.Title.
  */
@@ -68,7 +68,7 @@ const DrawerTitle = React.forwardRef<React.ElementRef<typeof DrawerPrimitive.Tit
 
 /**
  * Drawer accessible description text primitive.
- *
+
  * @param className - Optional class name applied to the description paragraph.
  * @param props - Additional props forwarded to DrawerPrimitive.Description.
  */
@@ -82,7 +82,7 @@ COMPONENTS
 
 /**
  * Renders the drawer component root primitive.
- *
+
  * @param shouldScaleBackground - Whether background scales down when open.
  * @param props - Open state, event callbacks, and supported root attributes forwarded to the drawer primitive.
  *
@@ -94,7 +94,7 @@ function Drawer({ shouldScaleBackground = true, ...props }: React.ComponentProps
 
 /**
  * Drawer header container.
- *
+
  * @param className - Class name applied to the header container element.
  * @param props - HTML attributes for the header container.
  *
@@ -106,7 +106,7 @@ function DrawerHeader({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
 
 /**
  * Drawer footer container.
- *
+
  * @param className - Class name applied to the footer container element.
  * @param props - HTML attributes for the footer container.
  *
@@ -117,11 +117,11 @@ function DrawerFooter({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
 }
 
 Drawer.displayName = 'Drawer';
-DrawerOverlay.displayName = DrawerPrimitive.Overlay.displayName;
+DrawerOverlay.displayName = 'DrawerOverlay';
 DrawerContent.displayName = 'DrawerContent';
 DrawerHeader.displayName = 'DrawerHeader';
-DrawerTitle.displayName = DrawerPrimitive.Title.displayName;
-DrawerDescription.displayName = DrawerPrimitive.Description.displayName;
+DrawerTitle.displayName = 'DrawerTitle';
+DrawerDescription.displayName = 'DrawerDescription';
 
 // EXPORTS
 export { Drawer, DrawerPortal, DrawerOverlay, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerFooter, DrawerTitle, DrawerDescription };

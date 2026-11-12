@@ -35,7 +35,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, Omit<InputProps,
 				aria-pressed={visible}
 				className='absolute right-1 size-8 text-primary-11 hover:text-primary-12'
 				onClick={() => {
-					setVisible(val => !val);
+					setVisible((val) => !val);
 				}}
 				title={label}
 				type='button'

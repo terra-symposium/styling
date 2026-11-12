@@ -193,13 +193,7 @@ export const TOGGLE_VARIANTS = cva(cn(ACTION_BASE, 'border border-primary-6'), {
 			tonal: TOGGLE_MATRIX_VALUES['primary-tonal'],
 			'ghost-destructive': cn(ACTION_MATRIX_VALUES['destructive-ghost'], TOGGLE_SELECTED_COLORS.destructive),
 		},
-		size: {
-			xs: ACTION_SIZE_VALUES.xs,
-			sm: ACTION_SIZE_VALUES.sm,
-			md: ACTION_SIZE_VALUES.md,
-			lg: ACTION_SIZE_VALUES.lg,
-			xl: ACTION_SIZE_VALUES.xl,
-		} as const satisfies Record<UiSize, string>,
+		size: { xs: ACTION_SIZE_VALUES.xs, sm: ACTION_SIZE_VALUES.sm, md: ACTION_SIZE_VALUES.md, lg: ACTION_SIZE_VALUES.lg, xl: ACTION_SIZE_VALUES.xl } as const satisfies Record<UiSize, string>,
 	},
 	defaultVariants: { variant: 'primary', size: 'md' },
 });
@@ -300,13 +294,10 @@ export const FORM_CONTROL_VARIANTS = cva(
 	{
 		variants: {
 			variant: { ...FORM_CONTROL_MATRIX_VALUES, ghost: FORM_CONTROL_MATRIX_VALUES['primary-ghost'] },
-			size: {
-				xs: 'h-6 px-2 py-1 text-xs',
-				sm: 'h-9 px-3 py-1.5 text-sm',
-				md: 'h-10 px-3 py-2 text-base',
-				lg: 'h-11 px-4 py-3 text-lg',
-				xl: 'h-14 px-4 py-3 text-lg',
-			} as const satisfies Record<UiSize, string>,
+			size: { xs: 'h-6 px-2 py-1 text-xs', sm: 'h-9 px-3 py-1.5 text-sm', md: 'h-10 px-3 py-2 text-base', lg: 'h-11 px-4 py-3 text-lg', xl: 'h-14 px-4 py-3 text-lg' } as const satisfies Record<
+				UiSize,
+				string
+			>,
 		},
 		defaultVariants: { variant: 'primary', size: 'md' },
 	},
@@ -329,12 +320,7 @@ export const RADIX_SIDE_POSITION_VARIANTS = cva(
 
 /** Shared destructive tone for dropdown and context-menu items. */
 export const menuItemVariants = cva('', {
-	variants: {
-		intent: {
-			default: '',
-			destructive: 'text-red-600 data-[highlighted]:bg-red-100/80 dark:text-red-400 dark:data-[highlighted]:bg-red-950 dark:data-[highlighted]:text-red-100',
-		},
-	},
+	variants: { intent: { default: '', destructive: 'text-red-600 data-[highlighted]:bg-red-100/80 dark:text-red-400 dark:data-[highlighted]:bg-red-950 dark:data-[highlighted]:text-red-100' } },
 	defaultVariants: { intent: 'default' },
 });
 /** Shared highlighted state for menu items. */

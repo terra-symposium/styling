@@ -29,7 +29,7 @@ const Sheet = SheetPrimitive.Root;
 const SheetTrigger = SheetPrimitive.Trigger;
 /**
  * Dimmed background overlay element for the sheet dialog.
- *
+
  * @param className - Optional style overrides for the overlay element.
  * @param props - Forwarded primitive properties for the sheet overlay.
  * @param ref - Forwarded reference to the underlying DOM element.
@@ -47,7 +47,7 @@ const SheetOverlay = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Ove
 );
 /**
  * Core content region of the sheet, responsible for layout and close affordance.
- *
+
  * @param side - Screen edge from which the sheet should appear.
  * @param className - Optional style overrides for the content surface.
  * @param children - Arbitrary content rendered inside the sheet.
@@ -90,7 +90,7 @@ const SheetContent = React.forwardRef<
 ));
 /**
  * Header region for sheet content, typically containing title and description.
- *
+
  * @param className - Optional style overrides for the header container.
  *
  * @param props - Additional sheet props forwarded to the primitive.
@@ -102,7 +102,7 @@ const SheetHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
 );
 /**
  * Footer region for sheet content, usually hosting primary and secondary actions.
- *
+
  * @param className - Optional style overrides for the footer container.
  *
  * @param props - Additional sheet props forwarded to the primitive.
@@ -114,7 +114,7 @@ const SheetFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
 );
 /**
  * Title text for the sheet dialog.
- *
+
  * @param className - Optional style overrides for the title el.
  *
  * @returns A styled heading el representing the sheet title.
@@ -124,7 +124,7 @@ const SheetTitle = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Title
 ));
 /**
  * Supporting description text for the sheet dialog.
- *
+
  * @param className - Optional style overrides for the description el.
  *
  * @returns A styled paragraph el providing additional ctx.
@@ -133,12 +133,12 @@ const SheetDescription = React.forwardRef<React.ElementRef<typeof SheetPrimitive
 	({ className, ...props }, ref): React.JSX.Element => <SheetPrimitive.Description ref={ref} className={cn('text-sm text-primary-11', className)} {...props} />,
 );
 SheetTrigger.displayName = SheetPrimitive.Trigger.displayName;
-SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
-SheetContent.displayName = SheetPrimitive.Content.displayName;
+SheetOverlay.displayName = 'SheetOverlay';
+SheetContent.displayName = 'SheetContent';
 SheetHeader.displayName = 'SheetHeader';
 SheetFooter.displayName = 'SheetFooter';
-SheetTitle.displayName = SheetPrimitive.Title.displayName;
-SheetDescription.displayName = SheetPrimitive.Description.displayName;
+SheetTitle.displayName = 'SheetTitle';
+SheetDescription.displayName = 'SheetDescription';
 
 // prettier-ignore
 export { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription };

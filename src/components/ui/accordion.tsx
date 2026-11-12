@@ -37,7 +37,7 @@ VariantCtx.displayName = 'AccordionVariantContext';
 
 /**
  * Accordion item container primitive with size variant context support.
- *
+
  * @param className - Optional class name applied to the item element.
  * @param variant - Optional size variant override ('default', 'sm', or 'xs').
  * @param props - Additional props forwarded to AccordionPrimitive.Item.
@@ -60,7 +60,7 @@ const AccordionItem = React.forwardRef<React.ElementRef<typeof AccordionPrimitiv
 
 /**
  * Accordion trigger header primitive with size variant context support.
- *
+
  * @param className - Optional class name applied to the trigger container.
  * @param children - Trigger label and interactive content.
  * @param variant - Optional size variant override ('default', 'sm', or 'xs').
@@ -88,7 +88,7 @@ const AccordionTrigger = React.forwardRef<React.ElementRef<typeof AccordionPrimi
 
 /**
  * Accordion content container primitive with size variant context support.
- *
+
  * @param className - Optional class name applied to the content inner wrapper.
  * @param children - Collapsible accordion content elements.
  * @param variant - Optional size variant override ('default', 'sm', or 'xs').
@@ -117,7 +117,7 @@ HELPERS
 
 /**
  * Renders an accordion root with optional size variant ctx.
- *
+
  * @param props - Root accordion behavior and HTML attributes, plus the optional style variant shared with child items.
  * @param variant - Size variant applied to child items ('default', 'sm', or 'xs').
  * @param className - Optional class name applied to the accordion root container.
@@ -133,6 +133,6 @@ function Accordion({ variant = 'default', className, ...props }: React.Component
 }
 const AccordionHeader = AccordionPrimitive.Header;
 AccordionItem.displayName = 'AccordionItem';
-AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
-AccordionContent.displayName = AccordionPrimitive.Content.displayName;
+AccordionTrigger.displayName = 'AccordionTrigger';
+AccordionContent.displayName = 'AccordionContent';
 export { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionContent };

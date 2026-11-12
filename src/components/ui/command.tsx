@@ -1,5 +1,5 @@
 /**
- * astro/src/components/ui/command.tsx
+ * src/components/ui/command.tsx
  * https://ui.shadcn.com/docs/components/command
  */
 
@@ -17,7 +17,6 @@ import { Command as CommandPrimitive } from 'cmdk';
 import { Dialog, DialogContent } from './dialog.js';
 
 // TYPES
-// TYPES
 import type { CommandDialogProps, CommandInputProps } from './types.js';
 
 /*//////////////////////////////////////////////////
@@ -33,11 +32,13 @@ const Command = React.forwardRef<React.ElementRef<typeof CommandPrimitive>, Reac
 
 /**
  * Command dialog.
- *
+
+ * @param props - Additional command props forwarded to the primitive.
  * @param className - Optional class name applied to the command element.
  * @param children - Command content rendered inside the control.
  * @param size - Command size variant used by the control.
- * @param props - Additional command props forwarded to the primitive.
+ *
+ * @return The React element rendered by this component.
  */
 const CommandDialog = ({ className, children, size, ...props }: CommandDialogProps): React.JSX.Element => {
 	return (
@@ -152,7 +153,7 @@ const CommandItem = React.forwardRef<React.ElementRef<typeof CommandPrimitive.It
 
 /**
  * Command shortcut indicator text.
- *
+
  * @param className - Optional class name applied to the command element.
  * @param props - Additional command props forwarded to the primitive.
  */
@@ -169,7 +170,7 @@ HELPERS
 
 /**
  * Renders the generic empty state for search surfaces.
- *
+
  * @param props - Search query displayed in the empty-results message.
  *
  * @return Accessible empty-results message with guidance for the user.
@@ -197,7 +198,7 @@ export function SearchEmpty({ query }: { query: string }): React.JSX.Element {
 
 /**
  * Searchable command dialog with a shared empty-results fallback.
- *
+
  * @param props - Props object containing the inputs required by search dialog.
  *
  * @return Command dialog with its header, input, toolbar, and result list.
@@ -233,12 +234,12 @@ Omit<CommandDialogProps, 'children'> & {
 		</CommandDialog>
 	);
 }
-Command.displayName = CommandPrimitive.displayName;
+Command.displayName = 'Command';
 CommandDialog.displayName = 'CommandDialog';
 SearchDialog.displayName = 'SearchDialog';
-CommandInput.displayName = CommandPrimitive.Input.displayName;
-CommandList.displayName = CommandPrimitive.List.displayName;
-CommandEmpty.displayName = CommandPrimitive.Empty.displayName;
-CommandGroup.displayName = CommandPrimitive.Group.displayName;
-CommandItem.displayName = CommandPrimitive.Item.displayName;
+CommandInput.displayName = 'CommandInput';
+CommandList.displayName = 'CommandList';
+CommandEmpty.displayName = 'CommandEmpty';
+CommandGroup.displayName = 'CommandGroup';
+CommandItem.displayName = 'CommandItem';
 export { Command, CommandDialog, SearchDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandSeparator, CommandItem, CommandShortcut };

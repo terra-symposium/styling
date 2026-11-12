@@ -27,7 +27,7 @@ const CarouselCtx = React.createContext<CarouselCtxProps | null>(null);
 CarouselCtx.displayName = 'CarouselContext';
 /**
  * Root carousel container that wires up Embla and exposes navigation state.
- *
+
  * @param orientation - Scroll axis, either horizontal or vertical.
  * @param opts - Embla carousel cfg opts.
  * @param setApi - Optional callback to expose the Embla API to callers.
@@ -95,7 +95,7 @@ const Carousel = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEl
 );
 /**
  * Container for all carousel items, responsible for overflow and track layout.
- *
+
  * @param className - Optional style overrides applied to the track.
  *
  * @returns A scrollable track region controlled by Embla.
@@ -110,7 +110,7 @@ const CarouselContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HT
 });
 /**
  * Single slide within the carousel.
- *
+
  * @param className - Optional style overrides for the slide container.
  *
  * @returns A group element representing an individual slide.
@@ -121,7 +121,7 @@ const CarouselItem = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLD
 });
 /**
  * Button control for navigating to the prev carousel slide.
- *
+
  * @param className - Optional style overrides for the btn.
  * @param variant - Button variant used for the control.
  * @param size - Button size used for the control.
@@ -149,7 +149,7 @@ const CarouselPrevious = React.forwardRef<HTMLButtonElement, React.ComponentProp
 );
 /**
  * Button control for navigating to the next carousel slide.
- *
+
  * @param className - Optional style overrides for the btn.
  * @param variant - Button variant used for the control.
  * @param size - Button size used for the control.
@@ -182,7 +182,7 @@ COMPONENTS
 
 /**
  * Shared hook for accessing the cur carousel ctx.
- *
+
  * @return active carousel ctx, including API and helpers.
  *
  * @throws If used outside of a mounted `Carousel` provider.

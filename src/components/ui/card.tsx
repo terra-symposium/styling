@@ -35,7 +35,7 @@ COMPONENTS
 
 /**
  * Card container component.
- *
+
  * Renders a `<div>` by default, and upgrades to an `<a>` element when an
  * `href` is supplied.
  */

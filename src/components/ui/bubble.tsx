@@ -45,7 +45,7 @@ COMPONENTS
 
 /**
  * Renders the bubble component.
- *
+
  * @param props - Props object containing the inputs required by bubble.
  *
  * @return Styled message bubble aligned according to the supplied props.
@@ -56,7 +56,7 @@ function Bubble({ variant = 'default', align = 'start', className, ...props }: R
 
 /**
  * Renders the bubble content component.
- *
+
  * @param props - Props object containing the inputs required by bubble content.
  *
  * @return Bubble content container for message body elements.

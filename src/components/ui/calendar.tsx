@@ -19,7 +19,7 @@ import { ChevronDown as ChevronDownIcon, ChevronLeft as ChevronLeftIcon, Chevron
 import { DayPicker } from 'react-day-picker';
 
 // TYPES
-import type { ButtonVariantProps, DefaultClassNames } from './types.js';
+import type { ButtonVariantProps } from './types.js';
 import type { CompactSize } from './types.js';
 import type { DayButton } from 'react-day-picker';
 
@@ -29,7 +29,7 @@ INTERNAL HELPERS
 
 /**
  * Computes the navigation button class name for the calendar.
- *
+
  * @param variant - Visual variant controlling get nav button class name's presentation.
  *
  * @return merged class name string.
@@ -62,7 +62,7 @@ COMPONENT
 /**
  * Renders a calendar component based on React DayPicker. Supports fixed-width ('xs', 'sm', 'md',
  * 'lg') and fluid-width ('responsive') layouts. Cell and text size scale based on the 'size' prop.
- *
+
  * The `classNames.table` property is handled by explicitly indexing into the
  * `defaultClassNames` object with a union of known keys. We avoid directly
  * accessing `defaultClassNames.table` in a way that would be incompatible
@@ -86,7 +86,7 @@ function Calendar({
 	...props
 }: React.ComponentProps<typeof DayPicker> & { buttonVariant?: ButtonVariantProps; size?: CompactSize | 'responsive' }): React.JSX.Element {
 	// cache default class names from DayPicker (typed as a simple rec)
-	const defaultClassNames: DefaultClassNames = getDefaultClassNames();
+	const defaultClassNames: Record<string, string> = getDefaultClassNames();
 
 	// LOGIC HELPERS
 	// 'xs' is the only layout using compact nav buttons
@@ -114,7 +114,7 @@ function Calendar({
 				className,
 			)}
 			captionLayout={captionLayout}
-			formatters={{ formatMonthDropdown: date => date.toLocaleString('default', { month: 'short' }), ...formatters }}
+			formatters={{ formatMonthDropdown: (date) => date.toLocaleString('default', { month: 'short' }), ...formatters }}
 			classNames={{
 				root: cn(isResponsive ? 'w-full' : 'w-fit', defaultClassNames.root),
 				months: cn('relative flex flex-col gap-4 md:flex-row', defaultClassNames.months),
@@ -247,7 +247,7 @@ function Calendar({
 
 /**
  * Renders the btn for a single day in the calendar.
- *
+
  * @param props - Props object containing the inputs required by calendar day button.
  *
  * @return A React btn component for a calendar day.

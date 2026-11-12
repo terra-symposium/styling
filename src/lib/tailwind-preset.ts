@@ -1,16 +1,12 @@
 /**
- * tailwind.preset.ts
- *
+ * src/lib/tailwind-preset.ts
  * @file Tailwind CSS Preset
- *
  * This file defines a reusable Tailwind CSS config preset.
  * It includes a custom theme with color palettes, font families,
  * animations, and other design tokens. It also configures several
  * Tailwind CSS plugins to extend the framework's functionality.
- *
  * This preset is intended to be used in the main `tailwind.config.js`
  * file to ensure a consistent design system across the project.
- *
  * @see https://tailwindcss.com/docs/presets
  */
 
@@ -19,35 +15,34 @@ IMPORTS
 //////////////////////////////////////////////////*/
 
 // API
-import headlessui from '@headlessui/tailwindcss';
-import typography from '@tailwindcss/typography';
 import animate from 'tailwindcss-animate';
-import scrimGradients from 'tailwindcss-scrim-gradients';
+import headlessui from '@headlessui/tailwindcss';
 import plugin from 'tailwindcss/plugin.js';
+import scrimGradients from 'tailwindcss-scrim-gradients';
+import typography from '@tailwindcss/typography';
 
 // TYPES
 import type { Config } from 'tailwindcss';
 
 /*//////////////////////////////////////////////////
-HELPERS
+CONFIG
 //////////////////////////////////////////////////*/
 
 /**
  * Applies the apply Opacity Value.
- *
+
  * @param variable - The variable to inspect.
+ *
+ * @return A function that formats an opacity-aware CSS color value.
  */
 const applyOpacityValue = (variable: string) => {
 	return (prop: Partial<{ opacityVariable: string; opacityValue: number }>) => {
-		const opacityValue = prop?.opacityValue;
-		return `rgb(var(${variable}) / ${opacityValue || '100'})`;
+		return `rgb(var(${variable}) / ${prop?.opacityValue || '100'})`;
 	};
 };
-
 const transform =
 	'translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)) ';
-
-const preset: Omit<Config, 'content'> = {
+export default {
 	darkMode: ['variant', ['@media (prefers-color-scheme: dark) { &:not(.light *, .light) }', '&:is(.dark *, .dark)']],
 	theme: {
 		extend: {
@@ -57,18 +52,9 @@ const preset: Omit<Config, 'content'> = {
 					'0%, 20%': { maskPosition: '0 0', backgroundClip: 'text', maskImage: 'linear-gradient(110deg,white,45%,rgba(0,0,0,0.6),55%,white)', maskSize: '250% 100%' },
 					'80%, 100%': { maskPosition: '-200% 0', backgroundClip: 'text', maskImage: 'linear-gradient(110deg,white,45%,rgba(0,0,0,0.6),55%,white)', maskSize: '250% 100%' },
 				},
-				wiggle: {
-					'0%, 100%': { transform: transform + 'rotate(-2deg)' },
-					'50%': { transform: transform + 'rotate(2deg)' },
-				},
-				blink: {
-					'0%,70%,100%': { opacity: '1' },
-					'20%,50%': { opacity: '0' },
-				},
-				scaleIn: {
-					'0%': { transform: transform + 'scale(0.95)', opacity: '0' },
-					'100%': { transform: transform + 'scale(1)', opacity: '1' },
-				},
+				wiggle: { '0%, 100%': { transform: transform + 'rotate(-2deg)' }, '50%': { transform: transform + 'rotate(2deg)' } },
+				blink: { '0%,70%,100%': { opacity: '1' }, '20%,50%': { opacity: '0' } },
+				scaleIn: { '0%': { transform: transform + 'scale(0.95)', opacity: '0' }, '100%': { transform: transform + 'scale(1)', opacity: '1' } },
 				error: {
 					'10%, 90%': { transform: transform + 'translateX(-1px)' },
 					'20%, 80%': { transform: transform + 'translateX(2px)' },
@@ -89,26 +75,21 @@ const preset: Omit<Config, 'content'> = {
 			// prettier-ignore
 			transitionTimingFunction: {'quad-in-out': 'cubic-bezier(0.46,0.03,0.52,0.96);'},
 			// prettier-ignore
-			fontFamily: {
-				sans: [ 'Authentic Sans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Oxygen-Sans', 'Ubuntu', 'Cantarell', 'Helvetica Neue', 'sans-serif', ],
-				serif: [ 'Avara', 'Authentic Sans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Oxygen-Sans', 'Ubuntu', 'Cantarell', 'Helvetica Neue', 'sans-serif', ],
-			},
+			fontFamily: { sans: [ 'Authentic Sans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Oxygen-Sans', 'Ubuntu', 'Cantarell', 'Helvetica Neue', 'sans-serif', ], serif: [ 'Avara', 'Authentic Sans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Oxygen-Sans', 'Ubuntu', 'Cantarell', 'Helvetica Neue', 'sans-serif', ], },
 			borderRadius: { 100: '100%' },
 			colors: {
 				primary: (() => {
-					const legacy = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
-					const scale = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-					return Object.fromEntries([...legacy.map(n => [n, applyOpacityValue(`--primary${n}`)]), ...scale.map(n => [n, applyOpacityValue(`--primary-${n}`)])] as (
-						number | ReturnType<typeof applyOpacityValue>
-					)[][]) as Record<number, ReturnType<typeof applyOpacityValue>>;
+					return Object.fromEntries([
+						...[50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((n) => [n, applyOpacityValue(`--primary${n}`)]),
+						...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => [n, applyOpacityValue(`--primary-${n}`)]),
+					] as (number | ReturnType<typeof applyOpacityValue>)[][]) as Record<number, ReturnType<typeof applyOpacityValue>>;
 				})(),
-				gray: Object.fromEntries([...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => [n, applyOpacityValue(`--gray-${n}`)])]) as Record<number, ReturnType<typeof applyOpacityValue>>,
+				gray: Object.fromEntries([...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => [n, applyOpacityValue(`--gray-${n}`)])]) as Record<number, ReturnType<typeof applyOpacityValue>>,
 				secondary: (() => {
-					const legacy = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
-					const scale = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
-					return Object.fromEntries([...legacy.map(n => [n, applyOpacityValue(`--secondary${n}`)]), ...scale.map(n => [n, applyOpacityValue(`--secondary-${n}`)])] as (
-						number | ReturnType<typeof applyOpacityValue>
-					)[][]) as Record<number, ReturnType<typeof applyOpacityValue>>;
+					return Object.fromEntries([
+						...[50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((n) => [n, applyOpacityValue(`--secondary${n}`)]),
+						...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => [n, applyOpacityValue(`--secondary-${n}`)]),
+					] as (number | ReturnType<typeof applyOpacityValue>)[][]) as Record<number, ReturnType<typeof applyOpacityValue>>;
 				})(),
 				accent: applyOpacityValue('--accent'),
 				'accent-foreground': applyOpacityValue('--accent-foreground'),
@@ -118,9 +99,7 @@ const preset: Omit<Config, 'content'> = {
 			ringColor: { ring: applyOpacityValue('--ring') },
 			ringOffsetColor: { background: applyOpacityValue('--background') },
 			scale: { 175: '1.75', 200: '2' },
-			minWidth: ({ theme }: { theme: (path: string) => unknown }) => ({
-				...(theme('maxWidth') as Record<string, string>),
-			}),
+			minWidth: ({ theme }: { theme: (path: string) => unknown }) => ({ ...(theme('maxWidth') as Record<string, string>) }),
 			// Simple 20 column grid
 			gridTemplateColumns: { 20: 'repeat(20, minmax(0, 1fr))' },
 			// Simple 20 row grid
@@ -181,12 +160,7 @@ const preset: Omit<Config, 'content'> = {
 						'code::before': false,
 						'code::after': false,
 						strong: { color: 'inherit' },
-						a: {
-							position: 'relative',
-							fontWeight: theme('fontWeight.semibold'),
-							textDecoration: 'underline',
-							textUnderlineOffset: '3px',
-						},
+						a: { position: 'relative', fontWeight: theme('fontWeight.semibold'), textDecoration: 'underline', textUnderlineOffset: '3px' },
 						h1: { color: 'inherit' },
 						h2: { color: 'inherit' },
 						h3: { color: 'inherit' },
@@ -212,9 +186,7 @@ const preset: Omit<Config, 'content'> = {
 			addVariant('hocus-visible', ['&:hover', '&:focus-visible']);
 			addVariant('enabled', '&:not(:disabled)');
 			// Default value for `child:`
-			matchVariant('*', value => `:where(& > ${value.replace(/_/g, ' ')})`, { values: { DEFAULT: '*' } });
+			matchVariant('*', (value) => `:where(& > ${value.replace(/_/g, ' ')})`, { values: { DEFAULT: '*' } });
 		}),
 	],
-};
-
-export default preset;
+} as Omit<Config, 'content'>;

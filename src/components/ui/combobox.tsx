@@ -26,7 +26,7 @@ HELPERS
 
 /**
  * Renders a searchable option picker with optional custom option rendering.
- *
+
  * @param props - Combobox configuration, options, and selection callbacks.
  *
  * @return The combobox control and its option list.
@@ -65,8 +65,8 @@ export function Combobox({
 	// Ternary prevents uncontrolled value being used as fallback
 	const sel =
 		valueProp !== undefined
-			? (opts?.find(o => o.value === valueProp) ?? null)
-			: /* Ensure internalValue is inside opts array (will invalidate selection when opts change) */ (opts?.find(o => o.value === internalValue) ?? null);
+			? (opts?.find((o) => o.value === valueProp) ?? null)
+			: /* Ensure internalValue is inside opts array (will invalidate selection when opts change) */ (opts?.find((o) => o.value === internalValue) ?? null);
 	// store prev value to prevent repeated calls with null
 	const prevSelection = React.useRef(sel);
 	// effect necessary to avoid violating rules of hooks
@@ -101,13 +101,13 @@ export function Combobox({
 					<CommandList>
 						<CommandEmpty>{emptyMessage ?? `No ${noun.plural} found`}</CommandEmpty>
 						<CommandGroup>
-							{opts?.map(opt => (
+							{opts?.map((opt) => (
 								<CommandItem
 									className='gap-0'
 									key={opt.value}
 									value={opt.value}
 									keywords={[transformChildrenToString(opt.label)]}
-									onSelect={v => {
+									onSelect={(v) => {
 										// Unset value on reselection of cur opt
 										onValueChange(v === sel?.value ? null : v);
 										setInternalValue(v === sel?.value ? null : v);

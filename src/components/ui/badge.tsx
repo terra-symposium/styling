@@ -26,7 +26,7 @@ COMPONENT
 
 /**
  * Renders a badge using the selected palette, size, and shape.
- *
+
  * @param props - Badge styles and element attributes.
  *
  * @return The styled badge element.

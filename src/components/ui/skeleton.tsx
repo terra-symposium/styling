@@ -16,7 +16,7 @@ COMPONENTS
 
 /**
  * Generic loading skeleton block used to indicate content is being fetched.
- *
+
  * This component:
  * - Renders a rounded, pulsing div that adapts to its container size.
  * - Inherits additional class names so it can be shaped as text, cards, avatars, etc.

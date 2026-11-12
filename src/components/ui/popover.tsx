@@ -35,10 +35,10 @@ const PopoverContent = React.forwardRef<React.ElementRef<typeof PopoverPrimitive
 				align={align}
 				sideOffset={sideOffset}
 				collisionPadding={collisionPadding}
-				onWheel={e => {
+				onWheel={(e) => {
 					e.stopPropagation();
 				}}
-				onTouchMove={e => {
+				onTouchMove={(e) => {
 					e.stopPropagation();
 				}}
 				className={cn(
@@ -53,5 +53,5 @@ const PopoverContent = React.forwardRef<React.ElementRef<typeof PopoverPrimitive
 		</PopoverPrimitive.Portal>
 	),
 );
-PopoverContent.displayName = PopoverPrimitive.Content.displayName;
+PopoverContent.displayName = 'PopoverContent';
 export { Popover, PopoverContent, PopoverTrigger };

@@ -20,7 +20,7 @@ COMPONENTS
 
 /**
  * Separator primitive component.
- *
+
  * @param className - Optional class name applied to the separator element.
  * @param orientation - Visual orientation of the divider ('horizontal' or 'vertical').
  * @param decorative - Whether the separator is decorative or structural for screen readers.
@@ -38,6 +38,6 @@ const Separator = React.forwardRef<React.ElementRef<typeof SeparatorPrimitive.Ro
 	),
 );
 
-Separator.displayName = SeparatorPrimitive.Root.displayName;
+Separator.displayName = 'Separator';
 
 export { Separator };

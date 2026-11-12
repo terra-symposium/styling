@@ -155,7 +155,7 @@ const ContextMenuSeparator = React.forwardRef<React.ElementRef<typeof ContextMen
 
 /**
  * Context menu shortcut indicator.
- *
+
  * @param className - Optional class name applied to the context menu shortcut element.
  * @param props - Additional context-menu shortcut props forwarded to span.
  *
@@ -170,11 +170,11 @@ const ContextMenuShortcut = Object.assign(
 
 ContextMenuTrigger.displayName = ContextMenuPrimitive.Trigger.displayName;
 ContextMenuSub.displayName = ContextMenuPrimitive.Sub.displayName;
-ContextMenuSubTrigger.displayName = ContextMenuPrimitive.SubTrigger.displayName;
-ContextMenuSubContent.displayName = ContextMenuPrimitive.SubContent.displayName;
-ContextMenuContent.displayName = ContextMenuPrimitive.Content.displayName;
-ContextMenuItem.displayName = ContextMenuPrimitive.Item.displayName;
-ContextMenuSeparator.displayName = ContextMenuPrimitive.Separator.displayName;
+ContextMenuSubTrigger.displayName = 'ContextMenuSubTrigger';
+ContextMenuSubContent.displayName = 'ContextMenuSubContent';
+ContextMenuContent.displayName = 'ContextMenuContent';
+ContextMenuItem.displayName = 'ContextMenuItem';
+ContextMenuSeparator.displayName = 'ContextMenuSeparator';
 
 export {
 	ContextMenu,

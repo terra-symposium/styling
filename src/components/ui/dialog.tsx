@@ -1,5 +1,5 @@
 /**
- * astro/src/components/ui/dialog.tsx
+ * src/components/ui/dialog.tsx
  * https://ui.shadcn.com/docs/components/dialog
  */
 
@@ -35,7 +35,7 @@ const Dialog = DialogPrimitive.Root;
 const DialogTrigger = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Trigger>, React.ComponentPropsWithoutRef<typeof DialogPrimitive.Trigger>>(
 	({ className, ...props }, ref): React.JSX.Element => <DialogPrimitive.Trigger ref={ref} className={className} {...props} />,
 );
-DialogTrigger.displayName = DialogPrimitive.Trigger.displayName;
+DialogTrigger.displayName = 'DialogTrigger';
 
 // PORTAL
 const DialogPortal = DialogPrimitive.Portal;
@@ -61,7 +61,7 @@ const DialogOverlay = React.forwardRef<React.ElementRef<typeof DialogPrimitive.O
 		/>
 	),
 );
-DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
+DialogOverlay.displayName = 'DialogOverlay';
 
 // CONTENT
 /**
@@ -134,14 +134,16 @@ const DialogContent = React.forwardRef<
 		</DialogPrimitive.Content>
 	</DialogPortal>
 ));
-DialogContent.displayName = DialogPrimitive.Content.displayName;
+DialogContent.displayName = 'DialogContent';
 
 // HEADER
 /**
  * Dialog header.
- *
- * @param className - Optional class name applied to the dialog element.
+
  * @param props - Additional dialog props forwarded to the primitive.
+ * @param className - Optional class name applied to the dialog element.
+ *
+ * @return The React element rendered by this component.
  */
 const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element => <div className={cn('mb-4 flex flex-col text-center sm:text-left', className)} {...props} />;
 DialogHeader.displayName = 'DialogHeader';
@@ -149,9 +151,11 @@ DialogHeader.displayName = 'DialogHeader';
 // FOOTER
 /**
  * Dialog footer.
- *
- * @param className - Optional class name applied to the dialog element.
+
  * @param props - Additional dialog props forwarded to the primitive.
+ * @param className - Optional class name applied to the dialog element.
+ *
+ * @return The React element rendered by this component.
  */
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element => (
 	<div className={cn('mt-2 flex flex-col-reverse gap-2 bg-primary-1 sm:flex-row sm:justify-end', className)} {...props} />
@@ -165,7 +169,7 @@ DialogFooter.displayName = 'DialogFooter';
 const DialogTitle = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Title>, React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>>(
 	({ className, ...props }, ref): React.JSX.Element => <DialogPrimitive.Title ref={ref} className={cn('text-lg font-semibold leading-none tracking-tight', className)} {...props} />,
 );
-DialogTitle.displayName = DialogPrimitive.Title.displayName;
+DialogTitle.displayName = 'DialogTitle';
 
 // DESCRIPTION
 /**
@@ -174,7 +178,7 @@ DialogTitle.displayName = DialogPrimitive.Title.displayName;
 const DialogDescription = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Description>, React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>>(
 	({ className, ...props }, ref): React.JSX.Element => <DialogPrimitive.Description ref={ref} className={cn('text-sm text-primary-10', className)} {...props} />,
 );
-DialogDescription.displayName = DialogPrimitive.Description.displayName;
+DialogDescription.displayName = 'DialogDescription';
 
 // EXPORTS
 export { Dialog, DialogClose, DialogTrigger, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription };

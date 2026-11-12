@@ -25,5 +25,5 @@ const Toggle = React.forwardRef<
 	React.ElementRef<typeof TogglePrimitive.Root>,
 	React.ComponentPropsWithoutRef<typeof TogglePrimitive.Root> & import('class-variance-authority').VariantProps<typeof TOGGLE_VARIANTS>
 >(({ className, variant, size, ...props }, ref): React.JSX.Element => <TogglePrimitive.Root ref={ref} className={cn(TOGGLE_VARIANTS({ variant, size }), className)} {...props} />);
-Toggle.displayName = TogglePrimitive.Root.displayName;
+Toggle.displayName = 'Toggle';
 export { Toggle };

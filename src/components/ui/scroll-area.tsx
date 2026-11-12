@@ -22,7 +22,7 @@ COMPONENTS
 
 /**
  * ScrollArea primitive component that partitions root and viewport layout classes.
- *
+
  * @param className - Class name string applied to the scroll area.
  * @param children - ScrollArea content elements.
  * @param viewportClassName - Additional class name applied specifically to the viewport.
@@ -70,7 +70,7 @@ const ScrollArea = React.forwardRef<
 
 /**
  * ScrollBar primitive thumb/track component for the ScrollArea.
- *
+
  * @param className - Class name string applied to the scrollbar.
  * @param orientation - Scrollbar orientation ('vertical' or 'horizontal').
  * @param props - Additional props forwarded to ScrollAreaScrollbar.
@@ -93,7 +93,7 @@ const ScrollBar = React.forwardRef<React.ElementRef<typeof ScrollAreaPrimitive.S
 	),
 );
 
-ScrollArea.displayName = ScrollAreaPrimitive.Root.displayName;
-ScrollBar.displayName = ScrollAreaPrimitive.ScrollAreaScrollbar.displayName;
+ScrollArea.displayName = 'ScrollArea';
+ScrollBar.displayName = 'ScrollBar';
 
 export { ScrollArea, ScrollBar };

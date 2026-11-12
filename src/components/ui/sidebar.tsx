@@ -41,7 +41,7 @@ const SidebarCtx = React.createContext<SidebarCtxProps | null>(null);
 
 /**
  * Shared hook for accessing the current sidebar context.
- *
+
  * @return Current sidebar context values and helpers.
  *
  * @throws If used outside of a mounted `SidebarProvider`.
@@ -102,8 +102,8 @@ const SidebarProvider = React.forwardRef<
 
 	// handles toggle based on device type
 	const toggleSidebar = React.useCallback(() => {
-		if (isMobile) setOpenMobile(o => !o);
-		else setOpen(o => !o);
+		if (isMobile) setOpenMobile((o) => !o);
+		else setOpen((o) => !o);
 	}, [isMobile, setOpen, setOpenMobile]);
 
 	// EFFECTS
@@ -111,7 +111,7 @@ const SidebarProvider = React.forwardRef<
 	React.useEffect(() => {
 		/**
 		 * Handles key down event.
-		 *
+		 * Toggles the sidebar when the platform shortcut is pressed.
 		 * @param e - KeyboardEvent instance.
 		 */
 		const handleKeyDown = (e: KeyboardEvent) => {
@@ -157,7 +157,7 @@ SidebarProvider.displayName = 'SidebarProvider';
 
 /**
  * Main visual container for the sidebar.
- *
+
  * Hidden automatically in print across all variants.
  */
 const Sidebar = React.forwardRef<
@@ -251,7 +251,7 @@ Sidebar.displayName = 'Sidebar';
 
 /**
  * Button used to toggle the sidebar open and closed.
- *
+
  * Hidden when printing.
  *
  * @param className - Optional style overrides for the trigger button.
@@ -269,7 +269,7 @@ const SidebarTrigger = React.forwardRef<React.ElementRef<typeof Button>, React.C
 				variant='ghost'
 				size='icon'
 				className={cn('size-7 print:hidden', className)}
-				onClick={e => {
+				onClick={(e) => {
 					onClick?.(e);
 					toggleSidebar();
 				}}
@@ -285,7 +285,7 @@ SidebarTrigger.displayName = 'SidebarTrigger';
 
 /**
  * Narrow rail hit-area used to toggle the sidebar state.
- *
+
  * Hidden when printing.
  */
 const SidebarRail = React.forwardRef<HTMLButtonElement, React.ComponentProps<'button'>>(({ className, ...props }, ref): React.JSX.Element => {
@@ -412,7 +412,7 @@ const SidebarContent = React.forwardRef<HTMLDivElement, React.ComponentProps<'di
 				// - Handles the actual scrolling.
 				// - Receives the ref (so you can control scroll position).
 				// - Holds the content and padding.
-				ref={node => {
+				ref={(node) => {
 					scrollRef.current = node;
 					// Forward the ref to the user
 					if (typeof ref === 'function') ref(node);

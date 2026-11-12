@@ -2,7 +2,9 @@ body:has(.styling-showcase) {
 	margin: 0;
 	background: rgb(var(--primary-1));
 	color: rgb(var(--primary-12));
-	font: 16px/1.5 system-ui, sans-serif;
+	font:
+		16px/1.5 system-ui,
+		sans-serif;
 }
 
 .styling-showcase {
@@ -37,7 +39,10 @@ body:has(.styling-showcase) {
 
 .styling-showcase-header h1 {
 	margin: 0 0 12px;
-	font: italic 500 clamp(2.25rem, 5vw, 3.5rem)/1.12 Avara, Georgia, serif;
+	font:
+		italic 500 clamp(2.25rem, 5vw, 3.5rem)/1.12 Avara,
+		Georgia,
+		serif;
 	letter-spacing: -0.035em;
 }
 

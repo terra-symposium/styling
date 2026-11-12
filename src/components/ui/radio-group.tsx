@@ -50,7 +50,7 @@ COMPONENTS
 
 /**
  * RadioGroup root container primitive.
- *
+
  * @param className - Optional class name applied to the group container.
  * @param props - Additional props forwarded to RadioGroupPrimitive.Root.
  */
@@ -60,7 +60,7 @@ const RadioGroup = React.forwardRef<React.ElementRef<typeof RadioGroupPrimitive.
 
 /**
  * RadioGroup item primitive control.
- *
+
  * @param className - Optional class name applied to the item element.
  * @param variant - Optional color scheme variant ('primary' or 'secondary').
  * @param props - Additional props forwarded to RadioGroupPrimitive.Item.
@@ -90,7 +90,7 @@ const RadioGroupItem = React.forwardRef<React.ElementRef<typeof RadioGroupPrimit
 
 /**
  * RadioGroup card item component for selectable card UI.
- *
+
  * @param className - Optional class name applied to the card item element.
  * @param variant - Card color and state variant.
  * @param size - Card padding and text size variant.
@@ -123,7 +123,7 @@ const RadioGroupCard = React.forwardRef<
 
 /**
  * RadioGroup indicator component.
- *
+
  * @param className - Optional class name applied to the indicator element.
  * @param props - Additional props forwarded to RadioGroupPrimitive.Indicator.
  */
@@ -134,8 +134,8 @@ const RadioGroupIndicator = Object.assign(
 	{ displayName: RadioGroupPrimitive.Indicator.displayName },
 );
 
-RadioGroup.displayName = RadioGroupPrimitive.Root.displayName;
-RadioGroupItem.displayName = RadioGroupPrimitive.Item.displayName;
+RadioGroup.displayName = 'RadioGroup';
+RadioGroupItem.displayName = 'RadioGroupItem';
 RadioGroupCard.displayName = 'RadioGroupCard';
 
 export { RadioGroup, RadioGroupItem, RadioGroupCard, RadioGroupIndicator };

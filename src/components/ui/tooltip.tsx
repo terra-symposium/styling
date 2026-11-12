@@ -77,11 +77,11 @@ const TooltipContent = React.forwardRef<React.ElementRef<typeof TooltipPrimitive
 		</TooltipPrimitive.Portal>
 	),
 );
-TooltipContent.displayName = TooltipPrimitive.Content.displayName;
+TooltipContent.displayName = 'TooltipContent';
 
 /**
  * Renders the text tooltip component.
- *
+
  * @param content - Content input supplied to text tooltip's operation.
  * @param side - Side input supplied to text tooltip's operation.
  * @param align - Align input supplied to text tooltip's operation.
@@ -132,7 +132,7 @@ export default function TextTooltip({
 // Stolen from Sanity UI
 /**
  * Renders the arrow component.
- *
+
  * @param props - Component props.
  *
  * @return SVG Arrow element.

@@ -34,7 +34,7 @@ COMPONENTS
 
 /**
  * Root select component that manages open state and value.
- *
+
  * @param props - Select component props including size variant.
  * @param size - Visual size variant applied to the select trigger and its option list.
  *
@@ -50,21 +50,21 @@ function Select({ size = 'default', ...props }: React.ComponentPropsWithoutRef<t
 
 /**
  * Group wrapper for related select items.
- *
+
  * @returns A labeled grouping element for select opts.
  */
 const SelectGroup = SelectPrimitive.Group;
 
 /**
  * Displays the currently selected value inside the trigger.
- *
+
  * @returns A read-only value container for the active opt.
  */
 const SelectValue = SelectPrimitive.Value;
 
 /**
  * Clickable trigger that opens the select content.
- *
+
  * @param className - Optional style overrides for the trigger.
  * @param children - Trigger label and value content.
  *
@@ -102,7 +102,7 @@ const SelectTrigger = React.forwardRef<
 
 /**
  * Scroll control displayed at the top of the select content.
- *
+
  * @param className - Optional style overrides for the scroll btn.
  *
  * @returns A btn that scrolls the opt list upwards.
@@ -117,7 +117,7 @@ const SelectScrollUpButton = React.forwardRef<React.ElementRef<typeof SelectPrim
 
 /**
  * Scroll control displayed at the bottom of the select content.
- *
+
  * @param className - Optional style overrides for the scroll btn.
  *
  * @returns A btn that scrolls the opt list downwards.
@@ -132,7 +132,7 @@ const SelectScrollDownButton = React.forwardRef<React.ElementRef<typeof SelectPr
 
 /**
  * Overlay panel that renders the select opts.
- *
+
  * @param className - Optional style overrides for the content surface.
  * @param children - Option groups and items to render.
  * @param position - Positioning strategy for the content (default: 'popper').
@@ -169,7 +169,7 @@ const SelectContent = React.forwardRef<React.ElementRef<typeof SelectPrimitive.C
 
 /**
  * Text label used to describe a group of select items.
- *
+
  * @param className - Optional style overrides for the label.
  *
  * @returns A styled label element inside the opt list.
@@ -180,7 +180,7 @@ const SelectLabel = React.forwardRef<React.ElementRef<typeof SelectPrimitive.Lab
 
 /**
  * Single opt within the select menu.
- *
+
  * @param className - Optional style overrides for the opt row.
  * @param children - Human-readable opt label.
  *
@@ -223,7 +223,7 @@ const SelectItem = React.forwardRef<
 
 /**
  * Visual divider used to separate logical groups of opts.
- *
+
  * @param className - Optional style overrides for the separator.
  *
  * @returns A horizontal rule inside the opt list.
@@ -234,11 +234,11 @@ const SelectSeparator = React.forwardRef<React.ElementRef<typeof SelectPrimitive
 
 SelectGroup.displayName = SelectPrimitive.Group.displayName;
 SelectValue.displayName = SelectPrimitive.Value.displayName;
-SelectTrigger.displayName = SelectPrimitive.Trigger.displayName;
-SelectScrollUpButton.displayName = SelectPrimitive.ScrollUpButton.displayName;
-SelectScrollDownButton.displayName = SelectPrimitive.ScrollDownButton.displayName;
-SelectContent.displayName = SelectPrimitive.Content.displayName;
-SelectLabel.displayName = SelectPrimitive.Label.displayName;
-SelectItem.displayName = SelectPrimitive.Item.displayName;
-SelectSeparator.displayName = SelectPrimitive.Separator.displayName;
+SelectTrigger.displayName = 'SelectTrigger';
+SelectScrollUpButton.displayName = 'SelectScrollUpButton';
+SelectScrollDownButton.displayName = 'SelectScrollDownButton';
+SelectContent.displayName = 'SelectContent';
+SelectLabel.displayName = 'SelectLabel';
+SelectItem.displayName = 'SelectItem';
+SelectSeparator.displayName = 'SelectSeparator';
 export { Select, SelectGroup, SelectValue, SelectTrigger, SelectContent, SelectLabel, SelectItem, SelectSeparator };

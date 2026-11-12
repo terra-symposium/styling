@@ -23,7 +23,7 @@ COMPONENTS
 
 /**
  * Visual container for contextual feedback msgs.
- *
+
  * @param className - Optional style overrides.
  * @param variant - Visual variant for the alert.
  *
@@ -46,7 +46,7 @@ const Alert = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEleme
 
 /**
  * Heading text for an alert, used to summarise the msg content.
- *
+
  * @param className - Optional style overrides.
  *
  * @returns A styled heading el for the alert.
@@ -57,7 +57,7 @@ const AlertTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<H
 
 /**
  * Supporting body content for an alert, providing detailed ctx.
- *
+
  * @param className - Optional style overrides.
  *
  * @returns A styled container for alert description text.
@@ -73,7 +73,7 @@ HELPERS
 // VARIANT
 /**
  * Renders a destructive alert for error states.
- *
+
  * @param props - Alert title, description, and optional class name.
  *
  * @return A destructive alert element.

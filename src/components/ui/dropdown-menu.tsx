@@ -150,7 +150,7 @@ const DropdownMenuSeparator = React.forwardRef<React.ElementRef<typeof DropdownM
 
 /**
  * Keyboard shortcut indicator label aligned to the trailing side of a menu item.
- *
+
  * @param className - Optional class name applied to the dropdown element.
  * @param props - Additional dropdown props forwarded to the primitive.
  */
@@ -164,12 +164,12 @@ const DropdownMenuShortcut = Object.assign(
 DropdownMenuTrigger.displayName = DropdownMenuPrimitive.Trigger.displayName;
 DropdownMenuGroup.displayName = DropdownMenuPrimitive.Group.displayName;
 DropdownMenuSub.displayName = DropdownMenuPrimitive.Sub.displayName;
-DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName;
-DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayName;
-DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
-DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
-DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label.displayName;
-DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName;
+DropdownMenuSubTrigger.displayName = 'DropdownMenuSubTrigger';
+DropdownMenuSubContent.displayName = 'DropdownMenuSubContent';
+DropdownMenuContent.displayName = 'DropdownMenuContent';
+DropdownMenuItem.displayName = 'DropdownMenuItem';
+DropdownMenuLabel.displayName = 'DropdownMenuLabel';
+DropdownMenuSeparator.displayName = 'DropdownMenuSeparator';
 
 export {
 	DropdownMenu,

@@ -25,7 +25,7 @@ COMPONENTS
 
 /**
  * Wrapper around the Radix `Slider` primitive with sensible defaults.
- *
+
  * This component:
  * - Supports both controlled (`value`) and uncontrolled (`defaultValue`) usage.
  * - Automatically determines how many thumbs to render based on `value`/`defaultValue`.
@@ -88,7 +88,7 @@ function Slider({
 
 /**
  * Slider track primitive container.
- *
+
  * @param className - Optional class name applied to the track.
  * @param props - Additional props forwarded to SliderPrimitive.Track.
  */
@@ -101,7 +101,7 @@ const SliderTrack = Object.assign(
 
 /**
  * Slider range primitive fill indicator.
- *
+
  * @param className - Optional class name applied to the range element.
  * @param props - Additional props forwarded to SliderPrimitive.Range.
  */
@@ -114,7 +114,7 @@ const SliderRange = Object.assign(
 
 /**
  * Slider thumb primitive handle.
- *
+
  * @param className - Optional class name applied to the thumb element.
  * @param props - Additional props forwarded to SliderPrimitive.Thumb.
  */

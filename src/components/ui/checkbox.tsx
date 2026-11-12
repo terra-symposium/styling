@@ -22,7 +22,7 @@ COMPONENTS
 
 /**
  * Styled checkbox component built on top of Radix UI's checkbox primitive.
- *
+
  * @param className - Optional style overrides for the checkbox root.
  * @param props - Additional props forwarded to CheckboxPrimitive.Root.
  *
@@ -51,7 +51,7 @@ const Checkbox = React.forwardRef<React.ElementRef<typeof CheckboxPrimitive.Root
 
 /**
  * Checkbox indicator component for custom icon or mark rendering.
- *
+
  * @param className - Optional style overrides for the indicator container.
  * @param props - Additional props forwarded to CheckboxPrimitive.Indicator.
  */
@@ -62,6 +62,6 @@ const CheckboxIndicator = Object.assign(
 	{ displayName: CheckboxPrimitive.Indicator.displayName },
 );
 
-Checkbox.displayName = CheckboxPrimitive.Root.displayName;
+Checkbox.displayName = 'Checkbox';
 
 export { Checkbox, CheckboxIndicator };

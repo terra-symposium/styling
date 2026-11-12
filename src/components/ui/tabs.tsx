@@ -23,7 +23,7 @@ const Tabs = TabsPrimitive.Root;
 
 /**
  * Tabs list container primitive.
- *
+
  * @param className - Optional class name applied to the tabs list.
  * @param props - Additional tab list props forwarded to the primitive.
  */
@@ -33,7 +33,7 @@ const TabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, R
 
 /**
  * Tabs trigger button primitive.
- *
+
  * @param className - Optional class name applied to the tabs trigger.
  * @param props - Additional tab trigger props forwarded to the primitive.
  */
@@ -55,7 +55,7 @@ const TabsTrigger = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Trigg
 
 /**
  * Tabs content panel primitive.
- *
+
  * @param className - Optional class name applied to the tabs content panel.
  * @param props - Additional tab content props forwarded to the primitive.
  */
@@ -69,8 +69,8 @@ const TabsContent = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Conte
 	),
 );
 
-TabsList.displayName = TabsPrimitive.List.displayName;
-TabsTrigger.displayName = TabsPrimitive.Trigger.displayName;
-TabsContent.displayName = TabsPrimitive.Content.displayName;
+TabsList.displayName = 'TabsList';
+TabsTrigger.displayName = 'TabsTrigger';
+TabsContent.displayName = 'TabsContent';
 
 export { Tabs, TabsList, TabsTrigger, TabsContent };

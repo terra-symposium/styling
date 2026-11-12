@@ -36,7 +36,7 @@ COMPONENTS
 
 /**
  * Group wrapper for a set of related buttons.
- *
+
  * This component:
  * - Applies shared layout and border-radius styles to adjacent buttons.
  * - Sets appropriate ARIA roles for grouped controls.

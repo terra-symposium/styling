@@ -33,7 +33,7 @@ const ToggleGroupCtx = React.createContext<Required<VariantProps<typeof TOGGLE_V
 /**
  * The container for a set of toggle buttons. It accepts variants to style all its child items
  * consistently.
- *
+
  * @param className - Optional class name applied to the group container.
  * @param variant - Optional style variant for all child toggle items.
  * @param size - Optional size variant for all child toggle items.
@@ -51,7 +51,7 @@ const ToggleGroup = React.forwardRef<React.ElementRef<typeof ToggleGroupPrimitiv
 /**
  * An individual toggle item that derives its styling from the local TOGGLE_VARIANTS, making it a
  * self-contained component.
- *
+
  * @param className - Optional class name applied to the item element.
  * @param children - Item content.
  * @param variant - Style variant override.

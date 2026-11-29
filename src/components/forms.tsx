@@ -22,6 +22,7 @@ import { FormSelect } from './ui/form-select.js';
 import { Input } from './ui/input.js';
 import { Label } from './ui/label.js';
 import { RadioGroup, RadioGroupItem } from './ui/radio-group.js';
+import { Slider } from './ui/slider.js';
 import { Textarea } from './ui/textarea.js';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip.js';
 
@@ -67,6 +68,7 @@ type MappedFormFieldBase = {
 	className?: string;
 	controlClassName?: string;
 	labelClassName?: string;
+	descriptionClassName?: string;
 	required?: boolean;
 	description?: ReactNode;
 	helper?: ReactNode;
@@ -145,6 +147,18 @@ export type MappedFormField =
 			disabled?: boolean;
 			control?: never;
 	  })
+	| (MappedFormFieldBase & {
+			type: 'slider';
+			name?: string;
+			min?: number;
+			max?: number;
+			step?: number;
+			defaultValue?: number;
+			value?: number;
+			disabled?: boolean;
+			onValueChange?: (value: number) => void;
+			control?: never;
+	  })
 	| MappedCheckboxFormField
 	| (MappedFormFieldBase & {
 			type: 'radio';
@@ -164,6 +178,26 @@ export type MappedFormField =
 			disabled?: boolean;
 			control?: never;
 	  });
+
+/**
+ * Describes one titled section in a mapped form.
+ */
+export type MappedFormFieldGroup = {
+	title: ReactNode;
+	fields: readonly MappedFormField[];
+	grid?: string;
+	layout?: FormLayout;
+	className?: string;
+	titleClassName?: string;
+	groupClassName?: string;
+};
+
+/**
+ * Groups several field sections under one MappedFormFields data prop.
+ */
+export type MappedFormFieldsData = {
+	groups: readonly MappedFormFieldGroup[];
+};
 
 /*//////////////////////////////////////////////////
 CONFIG
@@ -214,6 +248,7 @@ COMPONENTS
  * @param children The field control rendered beside the label.
  * @param className Optional classes for the field layout container.
  * @param labelClassName Optional classes applied to the label.
+ * @param descriptionClassName Optional classes applied to the description.
  * @param required Shows a required marker and screen-reader announcement.
  * @param htmlFor Control id used by the label and feedback descriptions.
  * @param orientation Places the control beside or beneath its label.
@@ -228,6 +263,7 @@ export function FormFieldLayout({
 	children,
 	className,
 	labelClassName,
+	descriptionClassName,
 	required = false,
 	htmlFor,
 	orientation = 'vertical',
@@ -239,6 +275,7 @@ export function FormFieldLayout({
 	children: ReactNode;
 	className?: string;
 	labelClassName?: string;
+	descriptionClassName?: string;
 	required?: boolean;
 	htmlFor?: string;
 	orientation?: MappedFormFieldOrientation;
@@ -290,7 +327,7 @@ export function FormFieldLayout({
 				</Label>
 				{helperContent && <div className='col-start-2'>{helperContent}</div>}
 				{desc && (
-					<p id={descId} className={cn(TEXT_VARIANTS({ tone: 'muted', size: 'sm' }), 'col-start-2')}>
+					<p id={descId} className={cn(TEXT_VARIANTS({ tone: 'muted', size: 'sm' }), 'col-start-2', descriptionClassName)}>
 						{desc}
 					</p>
 				)}
@@ -310,7 +347,7 @@ export function FormFieldLayout({
 			{children}
 			{helperContent}
 			{desc && (
-				<p id={descId} className={TEXT_VARIANTS({ tone: 'muted', size: 'sm' })}>
+				<p id={descId} className={cn(TEXT_VARIANTS({ tone: 'muted', size: 'sm' }), descriptionClassName)}>
 					{desc}
 				</p>
 			)}
@@ -475,6 +512,34 @@ export function MappedFormControl({ field, id: suppliedId }: { field: MappedForm
 			/>
 		);
 	}
+	if (f.type === 'slider') {
+		// hygiene-ignore single-use -- Capture this slider callback at render time so a later field-object mutation cannot change its event handler.
+		const onValueChange = f.onValueChange;
+		// hygiene-ignore single-use -- Keep handleSliderChange as a named declaration so its authored TSDoc stays attached. TSDoc: Forwards the single slider value to the field's value-change handler.
+		/**
+		 * Forwards the first slider thumb value to the field's value-change handler.
+		 *
+		 * @param values - Current slider thumb values.
+		 */
+		function handleSliderChange(values: number[]): void {
+			const value = values[0];
+			if (value !== undefined) onValueChange?.(value);
+		}
+		return (
+			<Slider
+				{...shared}
+				name={f.name}
+				min={f.min}
+				max={f.max}
+				step={f.step}
+				value={f.value === undefined ? undefined : [f.value]}
+				defaultValue={f.defaultValue === undefined ? undefined : [f.defaultValue]}
+				disabled={f.disabled}
+				onValueChange={handleSliderChange}
+				className={f.controlClassName}
+			/>
+		);
+	}
 	if (f.type === 'checkbox') {
 		// hygiene-ignore single-use -- Capture this checkbox callback at render time so a later field-object mutation cannot change its event handler.
 		const onCheckedChange = f.onCheckedChange;
@@ -531,14 +596,18 @@ export function MappedFormControl({ field, id: suppliedId }: { field: MappedForm
 /**
  * Renders field definitions as a consistent grid of labelled controls.
  *
- * @param data Optional field definitions; takes precedence over `fields`.
+ * @param data Optional field definitions or a collection of titled field groups; takes precedence over `fields`.
  * @param fields Alternate field definitions used when `data` is absent.
  * @param fieldClassName Optional classes applied to each field wrapper.
  * @param labelClassName Default label classes used when a field has no override.
  * @param className Optional classes applied to the grid container.
  * @param layout Named layout preset used to arrange the fields.
+ * @param grid Optional grid classes that override the named layout preset.
+ * @param title Optional visible title that labels the field group.
+ * @param titleClassName Optional classes applied to the group title.
+ * @param groupClassName Optional classes applied to the titled group wrapper.
  *
- * @return A grid containing the labelled field controls.
+ * @return The labelled field controls, optionally arranged into titled groups.
  */
 export function MappedFormFields({
 	data,
@@ -547,13 +616,21 @@ export function MappedFormFields({
 	labelClassName = '',
 	className,
 	layout = 'stacked',
+	grid,
+	title,
+	titleClassName,
+	groupClassName,
 }: {
-	data?: readonly MappedFormField[];
+	data?: readonly MappedFormField[] | MappedFormFieldsData;
 	fields?: readonly MappedFormField[];
 	fieldClassName?: string;
 	labelClassName?: string;
 	className?: string;
 	layout?: FormLayout;
+	grid?: string;
+	title?: React.ReactNode;
+	titleClassName?: string;
+	groupClassName?: string;
 }): React.JSX.Element {
 	// hygiene-ignore single-use -- Preserve this useId call at the same hook position for every MappedFormFields render.
 	const genId = React.useId();
@@ -565,12 +642,12 @@ export function MappedFormFields({
 	 *
 	 * @return A labelled field layout containing the mapped control.
 	 */
-	function renderField(f: MappedFormField, i: number): React.JSX.Element {
+	function renderField(f: MappedFormField, i: number, idSuffix?: string): React.JSX.Element {
 		// hygiene-ignore single-use -- Capture the caller's ID before reading the custom control so ID getter order stays unchanged.
 		const suppliedId = f.id ?? ('name' in f ? f.name : undefined);
 		// hygiene-ignore single-use -- Read the custom control even when an ID is supplied; inlining under ?? would skip that access.
 		const hasCustomControl = 'control' in f && f.control !== undefined;
-		const id = suppliedId ?? (hasCustomControl ? undefined : `${genId}-${i}`);
+		const id = suppliedId ?? (hasCustomControl ? undefined : `${genId}-${idSuffix ?? i}`);
 		return (
 			<FormFieldLayout
 				key={f.key ?? `${String(f.label)}-${i}`}
@@ -579,6 +656,7 @@ export function MappedFormFields({
 				htmlFor={id}
 				className={cn(fieldClassName, f.className)}
 				labelClassName={f.labelClassName ?? labelClassName}
+				descriptionClassName={f.descriptionClassName}
 				orientation={f.type === 'checkbox' ? (f as MappedCheckboxFormField).orientation : undefined}
 				description={f.description}
 				helper={f.helper}
@@ -588,7 +666,42 @@ export function MappedFormFields({
 			</FormFieldLayout>
 		);
 	}
-	return <div className={cn(formLayoutClassName(layout), className)}>{(data ?? fields ?? []).map(renderField)}</div>;
+	const renderGroup = (
+		groupFields: readonly MappedFormField[],
+		groupIndex: number,
+		groupOptions: {
+			title?: React.ReactNode;
+			grid?: string;
+			layout?: FormLayout;
+			className?: string;
+			titleClassName?: string;
+			groupClassName?: string;
+		},
+		multipleGroups: boolean,
+	): React.JSX.Element => {
+		const { title: groupTitle, grid: groupGrid, layout: groupLayout, className: groupFieldsClassName, titleClassName: groupTitleClassName, groupClassName: groupWrapperClassName } = groupOptions;
+		const fieldElements = groupFields.map((field, index) => renderField(field, index, multipleGroups ? `${groupIndex}-${index}` : undefined));
+		const fieldsElement = (
+			<div key={`fields-${groupIndex}`} className={cn(groupGrid ? `grid ${groupGrid}` : formLayoutClassName(groupLayout ?? layout), groupFieldsClassName ?? className)}>
+				{fieldElements}
+			</div>
+		);
+		if (groupTitle === undefined) return fieldsElement;
+		const titleId = `${genId}-${groupIndex}-title`;
+		return (
+			<div key={`group-${groupIndex}`} role='group' aria-labelledby={titleId} className={cn('space-y-3', groupWrapperClassName ?? groupClassName)}>
+				<h4 id={titleId} className={groupTitleClassName ?? titleClassName}>
+					{groupTitle}
+				</h4>
+				{fieldsElement}
+			</div>
+		);
+	};
+	const mappedData = data ?? fields ?? [];
+	if ('groups' in mappedData) {
+		return <>{mappedData.groups.map((group, index) => renderGroup(group.fields, index, group, true))}</>;
+	}
+	return renderGroup(mappedData, 0, { title, grid, layout, className, titleClassName, groupClassName }, false);
 }
 
 // CONFIRMATION ACTIONS

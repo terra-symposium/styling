@@ -20,7 +20,7 @@ CONFIG
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const manifest = JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8'));
-const output = resolve(root, manifest.docs?.out ?? 'dist/docs');
+const output = resolve(root, manifest.docs?.out ?? 'dist/site');
 const base = `/${(manifest.docs?.base ?? '/').replace(/^\/+|\/+$/g, '')}/`.replace('//', '/');
 const port = Number(process.argv[2] ?? '2030');
 // hygiene-ignore single-use -- Keep MIME lookup at module scope so each preview request reuses the same immutable mapping.

@@ -22,6 +22,54 @@ TESTS
 
 test.describe('mapped checkbox field accessibility', mappedCheckboxAccessibility);
 
+test('mapped fields render a titled group with caller-provided grid classes', mappedFieldsRenderTitledGrid);
+test('mapped fields render several titled groups from one data object', mappedFieldsRenderGroupsFromOneDataObject);
+
+/**
+ * A title labels the mapped fields group and grid classes replace the preset layout.
+ */
+function mappedFieldsRenderTitledGrid(): void {
+	const markup = renderToStaticMarkup(
+		React.createElement(MappedFormFields, {
+			data: [{ type: 'checkbox', label: 'Include metadata', name: 'metadata' }],
+			title: 'Processing Options',
+			titleClassName: 'text-sm font-medium',
+			grid: 'grid-cols-1 gap-3',
+			className: 'custom-grid',
+		}),
+	);
+	const group = markup.match(/<div role="group"[^>]*>/)?.[0];
+
+	assert.ok(group);
+	assert.match(group, /aria-labelledby="[^"]+-title"/);
+	assert.match(markup, /<h4 id="[^"]+-title" class="text-sm font-medium">Processing Options<\/h4>/);
+	assert.match(markup, /class="grid grid-cols-1 gap-3 custom-grid"/);
+}
+
+/**
+ * One data object can configure each titled field group and its grid.
+ */
+function mappedFieldsRenderGroupsFromOneDataObject(): void {
+	const markup = renderToStaticMarkup(
+		React.createElement(MappedFormFields, {
+			data: {
+				groups: [
+					{ title: 'Include Content', fields: [{ type: 'checkbox', label: 'Text' }], grid: 'grid-cols-2 gap-3' },
+					{ title: 'Processing Options', fields: [{ type: 'checkbox', label: 'Flatten' }], grid: 'grid-cols-1 gap-3' },
+				],
+			},
+		}),
+	);
+
+	assert.equal((markup.match(/role="group"/g) ?? []).length, 2);
+	assert.match(markup, /Include Content/);
+	assert.match(markup, /Processing Options/);
+	assert.match(markup, /class="grid grid-cols-2 gap-3"/);
+	assert.match(markup, /class="grid grid-cols-1 gap-3"/);
+	assert.match(markup, /id="[^\"]+-0-0"/);
+	assert.match(markup, /id="[^\"]+-1-0"/);
+}
+
 // hygiene-ignore single-use -- Keep mappedCheckboxAccessibility as a named declaration so its authored TSDoc stays attached. TSDoc: Registers checkbox orientation and generated-label association contracts.
 /**
  * Registers checkbox orientation and generated-label association contracts.

@@ -1,7 +1,5 @@
 /**
  * src/lib/avatar.ts
- */
-/**
  * Return the first available identity initial, matching the original Terra UI helper.
  *
  * @param identity - Names and email available for the fallback initial.

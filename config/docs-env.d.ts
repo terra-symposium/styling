@@ -1,8 +1,6 @@
 /**
  * config/docs-env.d.ts
  * Vite module discovery used by the component documentation.
- */
-/**
  * Supplies Vite's eager asset discovery and base URL to the documentation build.
  */
 interface ImportMeta {

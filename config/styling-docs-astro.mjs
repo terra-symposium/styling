@@ -35,7 +35,7 @@ const stylingAliases = [
 ];
 export default {
 	...docsConfig,
-	srcDir: resolve(projectRoot, 'site/src'),
+	 srcDir: resolve(projectRoot, 'docs-site-src'),
 	vite: {
 		...docsConfig.vite,
 		ssr: {

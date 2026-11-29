@@ -1,11 +1,4 @@
 ---
-/**
- * site/src/pages/index.astro
- */
-/*//////////////////////////////////////////////////
-IMPORTS
-//////////////////////////////////////////////////*/
-
 import { firstAvailableLeafHref } from '@terra-symposium/docs-site-catalog';
 
 const dest = firstAvailableLeafHref();
@@ -21,12 +14,6 @@ const title = import.meta.env.PUBLIC_DOCS_TITLE ?? 'Styling';
 		<title>{dest ? 'Redirecting' : 'No pages available'} · {title}</title>
 	</head>
 	<body>
-		{dest ? (
-			<p>
-				Redirecting to <a href={dest}>the first available page</a>.
-			</p>
-		) : (
-			<p>No documentation pages are available.</p>
-		)}
+		{dest ? <p>Redirecting to <a href={dest}>the first available page</a>.</p> : <p>No documentation pages are available.</p>}
 	</body>
 </html>

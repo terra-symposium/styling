@@ -3,7 +3,7 @@ title: Development
 description: Build, test, document, and contribute to the Styling repository.
 ---
 
-This guide is for contributors working on `@terra-symposium/styling`. The repository builds the publishable library from `src/` and the Styling reference site from `docs/styling/` and `site/`.
+This guide is for contributors working on `@terra-symposium/styling`. The repository builds the publishable library from `src/` and the Styling reference site from `docs/styling/` and `docs-site-src/`.
 
 Agent workflows: [Styling](https://github.com/Terra-Symposium/styling/blob/development/.agents/skills/ui/SKILL.md) and [UI variants](https://github.com/Terra-Symposium/styling/blob/development/.agents/skills/ui-variants/SKILL.md).
 
@@ -17,7 +17,7 @@ src/
   lib/                Hue utilities, types, and Tailwind preset
   styles/             Tokens and source stylesheets
 docs/styling/          Markdown, MDX, and interactive documentation examples
-site/src/pages/       Astro routes, including the generated component detail route
+docs-site-src/        Astro routes, including the generated component detail route
 scripts/              Build, Docs, and TypeScript reference generation
 tests/                Component and library checks
 ```
@@ -48,7 +48,7 @@ pnpm run docs
 pnpm run docs:build
 ```
 
-`pnpm run docs` builds the package, then starts the local Astro Docs site. `pnpm run docs:build` builds the package, checks the documentation, and writes the static site to `dist/docs/`.
+`pnpm run docs` builds the package, then starts the local Astro Docs site. `pnpm run docs:build` builds the package, checks the documentation, and writes the static site to `dist/site/`.
 
 Add guide leaves as Markdown or MDX files under `docs/styling/<branch>/`. The `styling` folder is the navigation tree; its child folders are branches. The Docs site discovers those files, derives routes from their paths, and builds nested navigation automatically. Frontmatter supplies leaf titles and descriptions; numeric file prefixes set order. The component catalog and interactive demos live beside the Colouring leaves; a dynamic route serves component references generated from the public TypeScript API.
 

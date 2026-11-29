@@ -29,7 +29,7 @@ const env = {
 	DOCS_ROOT: root,
 	DOCS_SITE: docs.site ?? '',
 	DOCS_BASE: docs.base ?? '/',
-	DOCS_OUT: docs.out ?? 'dist/docs',
+	DOCS_OUT: docs.out ?? 'dist/site',
 	PUBLIC_DOCS_TITLE: docs.title ?? 'Documentation',
 	PUBLIC_DOCS_DESCRIPTION: docs.description ?? '',
 	PUBLIC_DOCS_INCLUDE_AGENTS: String(docs.includeAgents ?? docs.includeSkills ?? true),
@@ -62,6 +62,11 @@ function run(cmd, args, options = {}) {
 }
 // Let Docs refresh the search index and copy content assets before Astro starts.
 run(process.execPath, [resolve(docsRoot, 'bin/docs.mjs'), 'build']);
+// Preview must rebuild Astro after Docs prepares its content in the same output folder.
+if (mode === 'preview') {
+	const buildArgs = [astroArgs[0], 'build', ...astroArgs.slice(2)];
+	run(process.execPath, buildArgs);
+}
 if (mode === 'dev' || mode === 'preview') astroArgs.push('--port', port);
 if (mode === 'dev') astroArgs.push('--host', '127.0.0.1');
 const cmd = mode === 'preview' ? [process.execPath, resolve(root, 'scripts/serve-docs-preview.mjs'), port] : [process.execPath, ...astroArgs];

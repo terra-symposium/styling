@@ -30,6 +30,7 @@ COMPONENTS
 
 // ROOT
 const Dialog = DialogPrimitive.Root;
+const DialogErrorDescriptionContext = React.createContext<React.ReactNode>(undefined);
 
 // TRIGGER
 
@@ -96,7 +97,7 @@ DialogOverlay.displayName = 'DialogOverlay';
 /**
  * Renders modal content with a backdrop, responsive bounds, and optional close action.
  *
- * @param dialogProps Content, size, surface, scrolling, close-control, and Radix props.
+ * @param dialogProps Content, size, surface, scrolling, close-control, error description, and Radix props.
  * @param ref Ref forwarded to the dialog content element.
  *
  * @return The portaled dialog overlay and content surface.
@@ -111,6 +112,7 @@ function renderDialogContent(
 		scrollable?: boolean;
 		showClose?: boolean;
 		showCloseButton?: boolean;
+		errorDescription?: React.ReactNode;
 	},
 	ref: React.ForwardedRef<React.ElementRef<typeof DialogPrimitive.Content>>,
 ): React.JSX.Element {
@@ -125,6 +127,7 @@ function renderDialogContent(
 		scrollable = true,
 		showClose = true,
 		showCloseButton,
+		errorDescription,
 		...primitiveProps
 	} = dialogProps;
 	return (
@@ -179,7 +182,7 @@ function renderDialogContent(
 							bodyClassName,
 						)}
 					>
-						{children}
+						<DialogErrorDescriptionContext.Provider value={errorDescription}>{children}</DialogErrorDescriptionContext.Provider>
 					</div>
 				</div>
 			</DialogPrimitive.Content>
@@ -206,7 +209,17 @@ function DialogHeader({
 }: React.HTMLAttributes<HTMLDivElement> & {
 	visuallyHidden?: boolean;
 }): React.JSX.Element {
-	return <div data-slot='dialog-header' className={cn('mb-4 flex flex-col text-center sm:text-left', visuallyHidden && 'sr-only', className)} {...headerProps} />;
+	const errorDescription = React.useContext(DialogErrorDescriptionContext);
+	return (
+		<div data-slot='dialog-header' className={cn('mb-4 flex flex-col text-center sm:text-left', visuallyHidden && 'sr-only', className)} {...headerProps}>
+			{headerProps.children}
+			{errorDescription && (
+				<DialogPrimitive.Description data-slot='dialog-error-description' role='status' aria-live='polite' className='animate-error mt-2 text-sm font-medium text-red-600 dark:text-red-400'>
+					{errorDescription}
+				</DialogPrimitive.Description>
+			)}
+		</div>
+	);
 }
 DialogHeader.displayName = 'DialogHeader';
 

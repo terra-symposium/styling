@@ -1,3 +1,7 @@
-packages: []
-lockfileDir: config
+packages:
+  - .
+
+patchedDependencies:
+  '@terra-symposium/docs@0.4.37': patches/@terra-symposium__docs@0.4.37.patch
+
 virtualStoreDir: node_modules/.pnpm

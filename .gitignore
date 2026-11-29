@@ -20,3 +20,13 @@ site-dist/
 
 # Local error logs
 error.log
+
+# Generated test output
+**/tests/results/
+
+# Local generated caches and dependency links
+.astro
+artifacts/*
+
+# Generated agent skills
+/.agents/skills/

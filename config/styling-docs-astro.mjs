@@ -1,39 +1,49 @@
-import { existsSync, readdirSync } from "node:fs";
-import { createRequire } from "node:module";
-import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+/**
+ * config/styling-docs-astro.mjs
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
+import { existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const projectRoot = process.cwd();
-const docsPnpmDir = resolve(projectRoot, "config/node_modules/.pnpm");
-const docsFolder = readdirSync(docsPnpmDir).find((name) => name.startsWith("@terra-symposium+docs@"));
-if (!docsFolder) throw new Error("@terra-symposium/docs was not found in config/node_modules/.pnpm.");
-const docsRoot = resolve(docsPnpmDir, docsFolder, "node_modules/@terra-symposium/docs");
-const localDocsCatalog = resolve(projectRoot, "../docs/site/src/lib/catalog.ts");
-const docsCatalog = existsSync(localDocsCatalog)
-  ? localDocsCatalog
-  : resolve(docsRoot, "site/src/lib/catalog.ts");
-const docsRequire = createRequire(resolve(docsRoot, "package.json"));
-const astroRoot = resolve(docsRequire.resolve("astro/package.json"), "..");
-const docsConfigUrl = pathToFileURL(resolve(docsRoot, "site/config/astro.config.mjs"));
-const { default: docsConfig } = await import(/* @vite-ignore */ docsConfigUrl.href);
+
+/**
+ * Converts a Vite alias record to the key-value pair accepted by Object.fromEntries.
+ *
+ * @param s - Styling alias whose find pattern and replacement path become one Vite entry.
+ *
+ * @return {[string, string]} Alias key and replacement path.
+ */
+function toStylingAliasEntry(s) {
+	return [s.find, s.replacement];
+}
+
+const docsRoot = resolve(dirname(fileURLToPath(import.meta.resolve('@terra-symposium/docs'))), '../../..');
+const localDocsCatalog = resolve(projectRoot, '../docs/site/src/lib/catalog.ts');
+const docsStyle = resolve(docsRoot, 'dist/lib/style.css');
+const { default: docsConfig } = await import(/* @vite-ignore */ pathToFileURL(resolve(docsRoot, 'site/config/astro.config.mjs')).href);
 const configuredAliases = docsConfig.vite?.resolve?.alias ?? [];
 const stylingAliases = [
-  { find: "@terra-symposium/docs-site-catalog", replacement: docsCatalog },
-  { find: "@terra-symposium/docs-site-catchall", replacement: resolve(docsRoot, "site/src/pages/[...slug].astro") },
-  { find: "@terra-symposium/docs-site-not-found", replacement: resolve(docsRoot, "src/components/NotFound.astro") },
-  { find: "@terra-symposium/docs-site-style", replacement: resolve(docsRoot, "dist/lib/style.css") },
+	{ find: '@terra-symposium/docs-site-catalog', replacement: existsSync(localDocsCatalog) ? localDocsCatalog : resolve(docsRoot, 'site/src/lib/catalog.ts') },
+	{ find: '@terra-symposium/docs-site-catchall', replacement: resolve(docsRoot, 'site/src/pages/[...slug].astro') },
+	{ find: /^\.\.\/\.\.\/dist\/lib\/style\.css$/, replacement: docsStyle },
+	{ find: '@terra-symposium/docs-site-style', replacement: docsStyle },
 ];
 export default {
-  ...docsConfig,
-  srcDir: resolve(projectRoot, "site/src"),
-  vite: {
-    ...docsConfig.vite,
-    resolve: {
-      ...docsConfig.vite?.resolve,
-      alias: Array.isArray(configuredAliases)
-        ? [...configuredAliases, ...stylingAliases]
-        : { ...configuredAliases, ...Object.fromEntries(stylingAliases.map(({ find, replacement }) => [find, replacement])) },
-    },
-  },
-  integrations: docsConfig.integrations ?? [],
+	...docsConfig,
+	srcDir: resolve(projectRoot, 'site/src'),
+	vite: {
+		...docsConfig.vite,
+		ssr: { ...docsConfig.vite?.ssr, noExternal: [...new Set([...(docsConfig.vite?.ssr?.noExternal ?? []), 'sonner'])] },
+		resolve: {
+			...docsConfig.vite?.resolve,
+			dedupe: [...new Set([...(docsConfig.vite?.resolve?.dedupe ?? []), 'react', 'react-dom'])],
+			alias: Array.isArray(configuredAliases) ? [...stylingAliases, ...configuredAliases] : { ...Object.fromEntries(stylingAliases.map(toStylingAliasEntry)), ...configuredAliases },
+		},
+	},
+	integrations: docsConfig.integrations ?? [],
 };

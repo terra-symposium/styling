@@ -1,8 +1,15 @@
 ---
-import DocsCatchall, { getStaticPaths } from "@terra-symposium/docs-site-catchall";
+/**
+ * site/src/pages/[...slug].astro
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
+import DocsCatchall, { getStaticPaths } from '@terra-symposium/docs-site-catchall';
 
 export { getStaticPaths };
-const { slug = "" } = Astro.props;
+const { slug = '' } = Astro.props;
 ---
 
 <DocsCatchall slug={slug} />

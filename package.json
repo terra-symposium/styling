@@ -119,6 +119,7 @@
 		"@eslint/js": "10.0.1",
 		"@terra-symposium/docs": "latest",
 		"@terra-symposium/hygiene": "latest",
+		"@terra-symposium/skills": "latest",
 		"@types/node": "^24.0.0",
 		"@types/react": "^19.3.0",
 		"@types/react-dom": "^19.3.0",
@@ -134,8 +135,7 @@
 		"react-dom": "^19.3.1",
 		"tsx": "^4.22.4",
 		"typescript": "^5.9.3",
-		"typescript-eslint": "8.71.2",
-		"@terra-symposium/skills": "latest"
+		"typescript-eslint": "8.71.2"
 	},
 	"peerDependencies": {
 		"react": "^19.0.0",

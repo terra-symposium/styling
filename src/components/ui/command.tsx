@@ -14,7 +14,7 @@ import { cn } from '../../lib/cn.js';
 import * as React from 'react';
 import { CloseLarge as CloseIcon, Search as SearchIcon } from '@carbon/icons-react';
 import { Command as CommandPrimitive } from 'cmdk';
-import { Dialog, DialogContent } from './dialog.js';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from './dialog.js';
 
 // TYPES
 import type { CommandDialogProps, CommandInputProps } from './types.js';
@@ -48,10 +48,15 @@ const Command = React.forwardRef(renderCommandRoot);
  *
  * @return A command palette displayed inside the shared dialog primitive.
  */
-function CommandDialog({ className, children, size, ...dialogProps }: CommandDialogProps): React.JSX.Element {
+function CommandDialog({ className, children, size, errorDescription, ...dialogProps }: CommandDialogProps & { errorDescription?: React.ReactNode }): React.JSX.Element {
 	return (
 		<Dialog {...dialogProps}>
-			<DialogContent closeClassName='top-4' className={cn('overflow-hidden p-0 shadow-lg [&_[cmdk-list-sizer]]:w-full', className)} size={size}>
+			<DialogContent closeClassName='top-4' className={cn('overflow-hidden p-0 shadow-lg [&_[cmdk-list-sizer]]:w-full', className)} size={size} errorDescription={errorDescription}>
+				{errorDescription && (
+					<DialogHeader className='px-4 pt-4'>
+						<DialogTitle className='sr-only'>Search</DialogTitle>
+					</DialogHeader>
+				)}
 				<Command
 					className={cn(
 						// group heading
@@ -275,6 +280,7 @@ function SearchDialog({
 	listClassName,
 	fallback,
 	loading,
+	errorDescription,
 	children,
 	...dialogProps
 }: /* Props accepted by a search dialog props. */
@@ -285,6 +291,7 @@ Omit<CommandDialogProps, 'children'> & {
 	listClassName?: string;
 	fallback?: React.ReactNode;
 	loading?: boolean;
+	errorDescription?: React.ReactNode;
 	children: React.ReactNode;
 }): React.JSX.Element {
 	return (

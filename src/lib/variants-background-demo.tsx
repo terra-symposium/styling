@@ -13,10 +13,7 @@ const BACKGROUND_OPTIONS: readonly { value: VariantBackground; label: string }[]
 	{ value: 'white', label: 'White' },
 	{ value: 'pattern', label: 'Pattern' },
 ];
-const PATTERN_BACKGROUND_IMAGE =
-	'linear-gradient(45deg, #d6d3d1 25%, transparent 25%, transparent 75%, #d6d3d1 75%), linear-gradient(45deg, #d6d3d1 25%, #fff 25%, #fff 75%, #d6d3d1 75%)';
-
-type Matrix = { treatments: string[]; rows: { color: string; variants: string[] }[] };
+const PATTERN_BACKGROUND_IMAGE = 'linear-gradient(45deg, #d6d3d1 25%, transparent 25%, transparent 75%, #d6d3d1 75%), linear-gradient(45deg, #d6d3d1 25%, #fff 25%, #fff 75%, #d6d3d1 75%)';
 
 /**
  * Reads one authored Markdown matrix so the document remains the source of the rendered examples.
@@ -26,7 +23,16 @@ type Matrix = { treatments: string[]; rows: { color: string; variants: string[] 
  *
  * @return Treatment names and color rows from the authored table.
  */
-function readMatrix(markdown: string, heading: string): Matrix {
+function readMatrix(
+	markdown: string,
+	heading: string,
+): {
+	treatments: string[];
+	rows: {
+		color: string;
+		variants: string[];
+	}[];
+} {
 	const lines = markdown.split(/\r?\n/);
 	const headingIndex = lines.findIndex(line => line.trim() === `## ${heading}`);
 	if (headingIndex < 0) throw new Error(`Missing "${heading}" matrix in the variants document.`);
@@ -38,7 +44,14 @@ function readMatrix(markdown: string, heading: string): Matrix {
 			break;
 		}
 	}
-	const cells = tableLines.map(line => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(cell => cell.trim()));
+	const cells = tableLines.map(line =>
+		line
+			.trim()
+			.replace(/^\|/, '')
+			.replace(/\|$/, '')
+			.split('|')
+			.map(cell => cell.trim()),
+	);
 	const header = cells[0];
 	if (!header || cells.length < 3 || !cells[1]?.every(cell => /^:?-{3,}:?$/.test(cell))) {
 		throw new Error(`The "${heading}" matrix must be a Markdown table with a header and separator.`);
@@ -59,8 +72,7 @@ function readMatrix(markdown: string, heading: string): Matrix {
  * @return The intro paragraph from the variants document.
  */
 function renderIntroduction(markdown: string): React.JSX.Element {
-	const firstParagraph = markdown.trim().split(/\n\s*\n/)[0] ?? '';
-	const parts = firstParagraph.split('`matrix`');
+	const parts = (markdown.trim().split(/\n\s*\n/)[0] ?? '').split('`matrix`');
 	return (
 		<p>
 			{parts.map((part, index) => (

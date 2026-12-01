@@ -8,10 +8,10 @@ IMPORTS
 //////////////////////////////////////////////////*/
 
 // API
-import { cn } from "../../lib/cn.js";
+import { cn } from '../../lib/cn.js';
 
 // COMPONENTS
-import * as React from "react";
+import * as React from 'react';
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -25,17 +25,8 @@ COMPONENTS
  *
  * @return A vertical container for related messages.
  */
-function MessageGroup({
-  className,
-  ...attributes
-}: React.ComponentProps<"div">): React.JSX.Element {
-  return (
-    <div
-      data-slot="message-group"
-      className={cn("flex min-w-0 flex-col gap-2", className)}
-      {...attributes}
-    />
-  );
+function MessageGroup({ className, ...attributes }: React.ComponentProps<'div'>): React.JSX.Element {
+	return <div data-slot='message-group' className={cn('flex min-w-0 flex-col gap-2', className)} {...attributes} />;
 }
 
 /**
@@ -48,23 +39,13 @@ function MessageGroup({
  * @return A message row with the requested alignment metadata.
  */
 function Message({
-  className,
-  align = "start",
-  ...attributes
-}: React.ComponentProps<"div"> & {
-  align?: "start" | "end";
+	className,
+	align = 'start',
+	...attributes
+}: React.ComponentProps<'div'> & {
+	align?: 'start' | 'end';
 }): React.JSX.Element {
-  return (
-    <div
-      data-slot="message"
-      data-align={align}
-      className={cn(
-        "group/message relative flex w-full min-w-0 gap-2 data-[align=end]:flex-row-reverse",
-        className,
-      )}
-      {...attributes}
-    />
-  );
+	return <div data-slot='message' data-align={align} className={cn('group/message relative flex w-full min-w-0 gap-2 data-[align=end]:flex-row-reverse', className)} {...attributes} />;
 }
 
 /**
@@ -75,20 +56,8 @@ function Message({
  *
  * @return A flexible body container for message content.
  */
-function MessageContent({
-  className,
-  ...attributes
-}: React.ComponentProps<"div">): React.JSX.Element {
-  return (
-    <div
-      data-slot="message-content"
-      className={cn(
-        "flex w-full min-w-0 flex-col gap-1.5 break-words",
-        className,
-      )}
-      {...attributes}
-    />
-  );
+function MessageContent({ className, ...attributes }: React.ComponentProps<'div'>): React.JSX.Element {
+	return <div data-slot='message-content' className={cn('flex w-full min-w-0 flex-col gap-1.5 break-words', className)} {...attributes} />;
 }
 
 /**
@@ -99,23 +68,11 @@ function MessageContent({
  *
  * @return A compact, muted metadata line.
  */
-function MessageHeader({
-  className,
-  ...attributes
-}: React.ComponentProps<"div">): React.JSX.Element {
-  return (
-    <div
-      data-slot="message-header"
-      className={cn(
-        "flex min-w-0 max-w-full items-center px-3 text-xs text-primary-11",
-        className,
-      )}
-      {...attributes}
-    />
-  );
+function MessageHeader({ className, ...attributes }: React.ComponentProps<'div'>): React.JSX.Element {
+	return <div data-slot='message-header' className={cn('flex min-w-0 max-w-full items-center px-3 text-xs text-primary-11', className)} {...attributes} />;
 }
-MessageGroup.displayName = "MessageGroup";
-Message.displayName = "Message";
-MessageContent.displayName = "MessageContent";
-MessageHeader.displayName = "MessageHeader";
+MessageGroup.displayName = 'MessageGroup';
+Message.displayName = 'Message';
+MessageContent.displayName = 'MessageContent';
+MessageHeader.displayName = 'MessageHeader';
 export { MessageGroup, Message, MessageContent, MessageHeader };

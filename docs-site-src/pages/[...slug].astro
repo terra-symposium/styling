@@ -1,0 +1,11 @@
+---
+import DocsCatchall, { getStaticPaths as getDocsStaticPaths } from '@terra-symposium/docs-site-catchall';
+
+export function getStaticPaths() {
+	return getDocsStaticPaths().filter(({ params }) => params.slug !== 'styling/1-colouring/1-variants');
+}
+
+const { slug = '' } = Astro.props;
+---
+
+<DocsCatchall slug={slug} />

@@ -8,10 +8,10 @@ IMPORTS
 //////////////////////////////////////////////////*/
 
 // API
-import { cn } from "../../lib/cn.js";
+import { cn } from '../../lib/cn.js';
 
 // COMPONENTS
-import { Loader2Icon as LoadIcon } from "lucide-react";
+import { Renew as LoadIcon } from '@carbon/icons-react';
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -25,18 +25,8 @@ COMPONENTS
  *
  * @return An SVG status icon labelled `Loading`.
  */
-function Spinner({
-  className,
-  ...svgAttributes
-}: React.ComponentProps<"svg">): React.JSX.Element {
-  return (
-    <LoadIcon
-      role="status"
-      aria-label="Loading"
-      className={cn("size-4 animate-spin", className)}
-      {...svgAttributes}
-    />
-  );
+function Spinner({ className, ...svgAttributes }: React.ComponentProps<'svg'>): React.JSX.Element {
+	return <LoadIcon role='status' aria-label='Loading' className={cn('size-4 animate-spin', className)} {...svgAttributes} />;
 }
-Spinner.displayName = "Spinner";
+Spinner.displayName = 'Spinner';
 export { Spinner };

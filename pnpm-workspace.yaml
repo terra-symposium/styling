@@ -1,3 +1,4 @@
-packages: []
-lockfileDir: config
+packages:
+  - .
+
 virtualStoreDir: node_modules/.pnpm

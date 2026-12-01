@@ -8,7 +8,7 @@ IMPORTS
 //////////////////////////////////////////////////*/
 
 // API
-import { cn } from "../../lib/cn.js";
+import { cn } from '../../lib/cn.js';
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -25,23 +25,15 @@ COMPONENTS
  *
  * @return A pulsing status placeholder.
  */
-function Skeleton({
-  className,
-  "aria-label": ariaLabel,
-  "aria-hidden": ariaHidden,
-  ...attributes
-}: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element {
-  return (
-    <div
-      role="status"
-      aria-hidden={ariaHidden ?? (ariaLabel ? undefined : true)}
-      aria-label={ariaLabel ?? "Loading..."}
-      className={cn(
-        "animate-pulse rounded-md bg-gray-100 dark:bg-gray-800",
-        className,
-      )}
-      {...attributes}
-    />
-  );
+function Skeleton({ className, 'aria-label': ariaLabel, 'aria-hidden': ariaHidden, ...attributes }: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element {
+	return (
+		<div
+			role='status'
+			aria-hidden={ariaHidden ?? (ariaLabel ? undefined : true)}
+			aria-label={ariaLabel ?? 'Loading...'}
+			className={cn('animate-pulse rounded-md bg-gray-100 dark:bg-gray-800', className)}
+			{...attributes}
+		/>
+	);
 }
 export { Skeleton };

@@ -5,6 +5,7 @@
 import * as React from 'react';
 import { Button, ButtonLink, Card, ToggleGroup, ToggleGroupItem } from '../components/ui/index.js';
 import type { ButtonVariant, CardVariant } from '../components/ui/types.js';
+const P_2_FONT_SEMIBOLD_CAPITALIZE_CLASS = 'p-2 font-semibold capitalize';
 
 type VariantBackground = 'transparent' | 'black' | 'white' | 'pattern';
 const BACKGROUND_OPTIONS: readonly { value: VariantBackground; label: string }[] = [
@@ -13,7 +14,7 @@ const BACKGROUND_OPTIONS: readonly { value: VariantBackground; label: string }[]
 	{ value: 'white', label: 'White' },
 	{ value: 'pattern', label: 'Pattern' },
 ];
-const PATTERN_BACKGROUND_IMAGE = 'linear-gradient(45deg, #d6d3d1 25%, transparent 25%, transparent 75%, #d6d3d1 75%), linear-gradient(45deg, #d6d3d1 25%, #fff 25%, #fff 75%, #d6d3d1 75%)';
+const PATTERN_BACKGROUND_IMG = 'linear-gradient(45deg, #d6d3d1 25%, transparent 25%, transparent 75%, #d6d3d1 75%), linear-gradient(45deg, #d6d3d1 25%, #fff 25%, #fff 75%, #d6d3d1 75%)';
 
 /**
  * Reads one authored Markdown matrix so the document remains the source of the rendered examples.
@@ -75,10 +76,10 @@ function renderIntroduction(markdown: string): React.JSX.Element {
 	const parts = (markdown.trim().split(/\n\s*\n/)[0] ?? '').split('`matrix`');
 	return (
 		<p>
-			{parts.map((part, index) => (
-				<React.Fragment key={`${index}-${part}`}>
+			{parts.map((part, i) => (
+				<React.Fragment key={`${i}-${part}`}>
 					{part}
-					{index < parts.length - 1 && <code>matrix</code>}
+					{i < parts.length - 1 && <code>matrix</code>}
 				</React.Fragment>
 			))}
 		</p>
@@ -96,7 +97,7 @@ export function VariantBackgroundDemo({ markdown }: { markdown: string }): React
 	const cardMatrix = React.useMemo(() => readMatrix(markdown, 'Card surfaces'), [markdown]);
 	const surfaceStyle: React.CSSProperties = {
 		backgroundColor: background === 'black' ? '#000' : background === 'white' ? '#fff' : 'transparent',
-		backgroundImage: background === 'pattern' ? PATTERN_BACKGROUND_IMAGE : 'none',
+		backgroundImage: background === 'pattern' ? PATTERN_BACKGROUND_IMG : 'none',
 		backgroundPosition: background === 'pattern' ? '0 0, 8px 8px' : undefined,
 		backgroundSize: background === 'pattern' ? '16px 16px' : undefined,
 	};
@@ -133,7 +134,7 @@ export function VariantBackgroundDemo({ markdown }: { markdown: string }): React
 					<thead>
 						<tr className='border-b border-primary-6'>
 							{['Color', ...buttonMatrix.treatments].map(label => (
-								<th key={label} scope='col' className='p-2 font-semibold capitalize'>
+								<th key={label} scope='col' className={P_2_FONT_SEMIBOLD_CAPITALIZE_CLASS}>
 									{label}
 								</th>
 							))}
@@ -142,7 +143,7 @@ export function VariantBackgroundDemo({ markdown }: { markdown: string }): React
 					<tbody>
 						{buttonMatrix.rows.map(({ color, variants }) => (
 							<tr key={color} className='border-b border-primary-6 last:border-0'>
-								<th scope='row' className='p-2 font-semibold capitalize'>
+								<th scope='row' className={P_2_FONT_SEMIBOLD_CAPITALIZE_CLASS}>
 									{color}
 								</th>
 								{variants.map(variantName => {
@@ -173,7 +174,7 @@ export function VariantBackgroundDemo({ markdown }: { markdown: string }): React
 					<thead>
 						<tr className='border-b border-primary-6'>
 							{['Color', ...cardMatrix.treatments].map(label => (
-								<th key={label} scope='col' className='p-2 font-semibold capitalize'>
+								<th key={label} scope='col' className={P_2_FONT_SEMIBOLD_CAPITALIZE_CLASS}>
 									{label}
 								</th>
 							))}
@@ -182,7 +183,7 @@ export function VariantBackgroundDemo({ markdown }: { markdown: string }): React
 					<tbody>
 						{cardMatrix.rows.map(({ color, variants }) => (
 							<tr key={color} className='border-b border-primary-6 last:border-0'>
-								<th scope='row' className='p-2 font-semibold capitalize'>
+								<th scope='row' className={P_2_FONT_SEMIBOLD_CAPITALIZE_CLASS}>
 									{color}
 								</th>
 								{variants.map(variantName => (

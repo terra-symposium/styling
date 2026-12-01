@@ -680,7 +680,7 @@ export function MappedFormFields({
 		multipleGroups: boolean,
 	): React.JSX.Element => {
 		const { title: groupTitle, grid: groupGrid, layout: groupLayout, className: groupFieldsClassName, titleClassName: groupTitleClassName, groupClassName: groupWrapperClassName } = groupOptions;
-		const fieldElements = groupFields.map((field, index) => renderField(field, index, multipleGroups ? `${groupIndex}-${index}` : undefined));
+		const fieldElements = groupFields.map((field, i) => renderField(field, i, multipleGroups ? `${groupIndex}-${i}` : undefined));
 		const fieldsElement = (
 			<div key={`fields-${groupIndex}`} className={cn(groupGrid ? `grid ${groupGrid}` : formLayoutClassName(groupLayout ?? layout), groupFieldsClassName ?? className)}>
 				{fieldElements}
@@ -699,7 +699,7 @@ export function MappedFormFields({
 	};
 	const mappedData = data ?? fields ?? [];
 	if ('groups' in mappedData) {
-		return <>{mappedData.groups.map((group, index) => renderGroup(group.fields, index, group, true))}</>;
+		return <>{mappedData.groups.map((group, i) => renderGroup(group.fields, i, group, true))}</>;
 	}
 	return renderGroup(mappedData, 0, { title, grid, layout, className, titleClassName, groupClassName }, false);
 }

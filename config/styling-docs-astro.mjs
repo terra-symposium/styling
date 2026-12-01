@@ -35,7 +35,7 @@ const stylingAliases = [
 ];
 export default {
 	...docsConfig,
-	 srcDir: resolve(projectRoot, 'docs-site-src'),
+	srcDir: resolve(projectRoot, 'docs-site-src'),
 	vite: {
 		...docsConfig.vite,
 		ssr: { ...docsConfig.vite?.ssr, noExternal: [...new Set([...(docsConfig.vite?.ssr?.noExternal ?? []), 'sonner'])] },

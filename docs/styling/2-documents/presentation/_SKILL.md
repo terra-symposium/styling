@@ -4,13 +4,13 @@ description: Create and revise editable PowerPoint templates and a narrative dem
 metadata:
   related-files:
     - src/documents/presentation.ts
-    - docs/styling/2-documents/presentation.md
+    - docs/styling/2-documents/presentation/index.mdx
 skill: true
 ---
 
 # Terra PowerPoint templates
 
-A template is a reusable design system; a demo deck proves it works. Keep these outputs separate. Use the repository's `createPresentationTemplate` and document brand generator as the source of truth. Read the [Terra design language](../ui/references/terra-design-language.md) before changing layout geometry, type, or colour.
+A template is a reusable design system; a demo deck proves it works. Keep these outputs separate. Use the repository's `createPresentationTemplate` and document brand generator as the source of truth. Read the [Terra design language](../../1-colouring/ui/references/terra-design-language.md) before changing layout geometry, type, or colour.
 
 ## Template design
 

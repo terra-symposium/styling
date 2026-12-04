@@ -7,10 +7,10 @@ For validation and pull-request guidance, see the [repository README](../../READ
 ## Usage
 
 ```ts
-import { createPresentationTemplate } from '@terra-symposium/styling/documents';
+import { createPresentationTemplate } from "@terra-symposium/styling/documents";
 
-const deck = createPresentationTemplate({ title: 'Product direction' });
-await deck.writeFile({ fileName: 'product-direction.pptx' });
+const deck = createPresentationTemplate({ title: "Product direction" });
+await deck.writeFile({ fileName: "product-direction.pptx" });
 ```
 
 The package also exports `createSpreadsheetTemplate`, `writeWordTemplate`, and edit helpers for shipped templates. See the [document guide](GUIDE.md) for examples, brand options, editable slide masters, spreadsheet sheets, Word styles, and exact-run editing behavior.

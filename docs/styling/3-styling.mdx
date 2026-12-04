@@ -227,7 +227,10 @@ Readable typography depends on more than type size. Line length, alignment, and 
 :::example[Proportional line height in Tailwind]
 
 ```html
-<p class="text-sm leading-relaxed">This is a paragraph of small text. The `leading-relaxed` class adds space between lines to make it easier to read.</p>
+<p class="text-sm leading-relaxed">
+  This is a paragraph of small text. The `leading-relaxed` class adds space
+  between lines to make it easier to read.
+</p>
 
 <h1 class="text-4xl font-bold leading-tight">This heading is large</h1>
 ```
@@ -253,14 +256,14 @@ Components are sourced from [Shadcn](https://ui.shadcn.com/docs/components), wit
 :::example[Using a Shadcn component]
 
 ```tsx
-import { Button } from '@components/ui/button';
+import { Button } from "@components/ui/button";
 
 export default function MyComponent() {
-	return (
-		<Button variant='outline' size='lg'>
-			Click Me
-		</Button>
-	);
+  return (
+    <Button variant="outline" size="lg">
+      Click Me
+    </Button>
+  );
 }
 ```
 

@@ -1,11 +1,11 @@
 {
-	"scripts": {
-		"hygiene": "node \"$(git rev-parse --show-toplevel)/scripts/hygiene-runner.mjs\" quality",
-		"hygiene:all": "node \"$(git rev-parse --show-toplevel)/scripts/hygiene-runner.mjs\" quality --all"
-	},
-	"name": "styling-format-config",
-	"private": true,
-	"devDependencies": {
-		"prettier": "3.9.10"
-	}
+  "scripts": {
+    "hygiene": "node \"$(git rev-parse --show-toplevel)/scripts/hygiene-runner.mjs\" quality",
+    "hygiene:all": "node \"$(git rev-parse --show-toplevel)/scripts/hygiene-runner.mjs\" quality --all"
+  },
+  "name": "styling-format-config",
+  "private": true,
+  "devDependencies": {
+    "prettier": "3.9.10"
+  }
 }

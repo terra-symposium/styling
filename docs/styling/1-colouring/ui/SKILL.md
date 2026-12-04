@@ -163,7 +163,7 @@ Update the owning component or package documentation whenever the matrix, family
 
 ### 7. Validate and report
 
-Run the narrowest useful checks first, then strict types and repository checks available without changing dependencies. At minimum, run the targeted variant test, the repository TypeScript check (`pnpm exec tsc -p config/tsconfig.json --noEmit`), and `git diff --check` when those commands are available. Do not claim a check passed if it was skipped, prompted for a dependency install, or returned only partial diagnostics.
+Run the narrowest useful checks first, then strict types and repository checks available without changing dependencies. At minimum, run the targeted variant test, the repository TypeScript check (`pnpm exec tsc6 -p config/tsconfig.json --noEmit`), and `git diff --check` when those commands are available. Do not claim a check passed if it was skipped, prompted for a dependency install, or returned only partial diagnostics.
 
 Review the final diff for unintended geometry changes, duplicate classes, missing import updates, stale exports, inaccessible controls, and type widening. Report changed contract families, local variants moved, validation results, merge/conflict outcome if applicable, and any remaining limitation.
 

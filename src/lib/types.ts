@@ -16,7 +16,13 @@ export type ArrayOf12<T> = [T, T, T, T, T, T, T, T, T, T, T, T];
 /**
  * Optional numeric settings accepted by the `colors` palette generator.
  */
-export type ColorGenOpts = { accentLightness?: number; accentChroma?: number; hueAvoidanceShift?: number; hoverLightnessShift?: number; hoverChromaMultiplier?: number };
+export type ColorGenOpts = {
+  accentLightness?: number;
+  accentChroma?: number;
+  hueAvoidanceShift?: number;
+  hoverLightnessShift?: number;
+  hoverChromaMultiplier?: number;
+};
 
 /**
  * Light and dark appearances of a twelve-step color scale.

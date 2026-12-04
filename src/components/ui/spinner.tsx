@@ -8,10 +8,10 @@ IMPORTS
 //////////////////////////////////////////////////*/
 
 // API
-import { cn } from '../../lib/cn.js';
+import { cn } from "../../lib/cn.js";
 
 // COMPONENTS
-import { Renew as LoadIcon } from '@carbon/icons-react';
+import { Renew as LoadIcon } from "@carbon/icons-react";
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -21,12 +21,22 @@ COMPONENTS
  * Small SVG loading indicator with status semantics.
  *
  * @param className - Additional classes applied to the loading icon.
- * @param svgAttributes - Remaining SVG attributes forwarded to the icon.
+ * @param svgAttrs - Remaining SVG attributes forwarded to the icon.
  *
  * @return An SVG status icon labelled `Loading`.
  */
-function Spinner({ className, ...svgAttributes }: React.ComponentProps<'svg'>): React.JSX.Element {
-	return <LoadIcon role='status' aria-label='Loading' className={cn('size-4 animate-spin', className)} {...svgAttributes} />;
+function Spinner({
+  className,
+  ...svgAttrs
+}: React.ComponentProps<"svg">): React.JSX.Element {
+  return (
+    <LoadIcon
+      role="status"
+      aria-label="Loading"
+      className={cn("size-4 animate-spin", className)}
+      {...svgAttrs}
+    />
+  );
 }
-Spinner.displayName = 'Spinner';
+Spinner.displayName = "Spinner";
 export { Spinner };

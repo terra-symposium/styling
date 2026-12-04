@@ -8,14 +8,14 @@ IMPORTS
 //////////////////////////////////////////////////*/
 
 // COMPONENTS
-import * as React from 'react';
+import * as React from "react";
 
 /*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
 
 // CONTEXT
-const PortalContainerContext = React.createContext<HTMLElement | null>(null);
+const PortalContainerCtx = React.createContext<HTMLElement | null>(null);
 
 /*//////////////////////////////////////////////////
 HELPERS
@@ -27,7 +27,7 @@ HELPERS
  * @return The target element, or `undefined` when no target is available.
  */
 export function usePortalContainer(): HTMLElement | undefined {
-	return React.useContext(PortalContainerContext) ?? undefined;
+  return React.useContext(PortalContainerCtx) ?? undefined;
 }
 
 /*//////////////////////////////////////////////////
@@ -42,8 +42,18 @@ COMPONENTS
  *
  * @return The children rendered under the portal-target context.
  */
-export function PortalContainerProvider({ children, container }: { children: React.ReactNode; container: HTMLElement | null }): React.JSX.Element {
-	return <PortalContainerContext.Provider value={container}>{children}</PortalContainerContext.Provider>;
+export function PortalContainerProvider({
+  children,
+  container,
+}: {
+  children: React.ReactNode;
+  container: HTMLElement | null;
+}): React.JSX.Element {
+  return (
+    <PortalContainerCtx.Provider value={container}>
+      {children}
+    </PortalContainerCtx.Provider>
+  );
 }
 
 /**
@@ -58,12 +68,22 @@ export { PortalContainerProvider as PortalProvider };
  *
  * @return Portal component that inherits the shared container.
  */
-export function createTerraPortal<P extends { container?: Element | DocumentFragment | null; children?: React.ReactNode }>(PrimitivePortal: React.ComponentType<P>): React.ComponentType<P> {
-	function ThemedPortal(props: P): React.JSX.Element {
-		// hygiene-ignore single-use -- Keep the context hook unconditional and in the same call order on every render.
-		const scopedContainer = usePortalContainer();
-		return <PrimitivePortal {...props} container={props.container ?? scopedContainer} />;
-	}
-	ThemedPortal.displayName = PrimitivePortal.displayName ?? 'ThemedPortal';
-	return ThemedPortal;
+export function createTerraPortal<
+  P extends {
+    container?: Element | DocumentFragment | null;
+    children?: React.ReactNode;
+  },
+>(PrimitivePortal: React.ComponentType<P>): React.ComponentType<P> {
+  function ThemedPortal(props: P): React.JSX.Element {
+    // hygiene-ignore single-use -- Keep the context hook unconditional and in the same call order on every render.
+    const scopedContainer = usePortalContainer();
+    return (
+      <PrimitivePortal
+        {...props}
+        container={props.container ?? scopedContainer}
+      />
+    );
+  }
+  ThemedPortal.displayName = PrimitivePortal.displayName ?? "ThemedPortal";
+  return ThemedPortal;
 }

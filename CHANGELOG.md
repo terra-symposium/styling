@@ -1,5 +1,16 @@
 # @terra-symposium/styling
 
+## 0.3.0
+
+### Minor Changes
+
+- Export shared Fieldset and Legend components for consistently styled semantic form groups.
+
+### Patch Changes
+
+- b15c48d: Align primary tonal buttons and surfaces with the palette by using `primary-2` backgrounds and `primary-3` hover backgrounds.
+- dcc9e1b: Export shared brand components for the Media Kit and documentation.
+
 ## 0.2.0
 
 ### Minor Changes

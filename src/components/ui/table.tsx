@@ -8,10 +8,10 @@ IMPORTS
 //////////////////////////////////////////////////*/
 
 // API
-import { cn } from '../../lib/cn.js';
+import { cn } from "../../lib/cn.js";
 
 // COMPONENTS
-import * as React from 'react';
+import * as React from "react";
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -26,13 +26,23 @@ COMPONENTS
  *
  * @return A horizontally scrollable wrapper around the styled table.
  */
-function renderTable(tableProps: React.HTMLAttributes<HTMLTableElement>, ref: React.ForwardedRef<HTMLTableElement>): React.JSX.Element {
-	const { className, ...props } = tableProps;
-	return (
-		<div className='relative w-full overflow-auto'>
-			<table ref={ref} className={cn('w-full caption-bottom rounded border-primary-6 text-sm', className)} {...props} />
-		</div>
-	);
+function renderTable(
+  tableProps: React.HTMLAttributes<HTMLTableElement>,
+  ref: React.ForwardedRef<HTMLTableElement>,
+): React.JSX.Element {
+  const { className, ...props } = tableProps;
+  return (
+    <div className="relative w-full overflow-auto">
+      <table
+        ref={ref}
+        className={cn(
+          "w-full caption-bottom rounded border-primary-6 text-sm",
+          className,
+        )}
+        {...props}
+      />
+    </div>
+  );
 }
 
 // hygiene-ignore single-use -- Keep renderTableHeader as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the table header section and its row separators.
@@ -44,9 +54,14 @@ function renderTable(tableProps: React.HTMLAttributes<HTMLTableElement>, ref: Re
  *
  * @return A styled table header section.
  */
-function renderTableHeader(headerProps: React.HTMLAttributes<HTMLTableSectionElement>, ref: React.ForwardedRef<HTMLTableSectionElement>): React.JSX.Element {
-	const { className, ...props } = headerProps;
-	return <thead ref={ref} className={cn('[&_tr]:border-b', className)} {...props} />;
+function renderTableHeader(
+  headerProps: React.HTMLAttributes<HTMLTableSectionElement>,
+  ref: React.ForwardedRef<HTMLTableSectionElement>,
+): React.JSX.Element {
+  const { className, ...props } = headerProps;
+  return (
+    <thead ref={ref} className={cn("[&_tr]:border-b", className)} {...props} />
+  );
 }
 
 // hygiene-ignore single-use -- Keep renderTableBody as a named declaration so its authored TSDoc stays attached. TSDoc: Renders table body rows and removes the final row border.
@@ -58,9 +73,18 @@ function renderTableHeader(headerProps: React.HTMLAttributes<HTMLTableSectionEle
  *
  * @return A styled table body section.
  */
-function renderTableBody(bodyProps: React.HTMLAttributes<HTMLTableSectionElement>, ref: React.ForwardedRef<HTMLTableSectionElement>): React.JSX.Element {
-	const { className, ...props } = bodyProps;
-	return <tbody ref={ref} className={cn('[&_tr:last-child]:border-0', className)} {...props} />;
+function renderTableBody(
+  bodyProps: React.HTMLAttributes<HTMLTableSectionElement>,
+  ref: React.ForwardedRef<HTMLTableSectionElement>,
+): React.JSX.Element {
+  const { className, ...props } = bodyProps;
+  return (
+    <tbody
+      ref={ref}
+      className={cn("[&_tr:last-child]:border-0", className)}
+      {...props}
+    />
+  );
 }
 
 // hygiene-ignore single-use -- Keep renderTableFooter as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the table footer with shared border and background styles.
@@ -72,9 +96,21 @@ function renderTableBody(bodyProps: React.HTMLAttributes<HTMLTableSectionElement
  *
  * @return A styled table footer section.
  */
-function renderTableFooter(footerProps: React.HTMLAttributes<HTMLTableSectionElement>, ref: React.ForwardedRef<HTMLTableSectionElement>): React.JSX.Element {
-	const { className, ...props } = footerProps;
-	return <tfoot ref={ref} className={cn('border-t bg-gray-100/50 font-medium dark:bg-gray-800/50 [&>tr]:last:border-b-0', className)} {...props} />;
+function renderTableFooter(
+  footerProps: React.HTMLAttributes<HTMLTableSectionElement>,
+  ref: React.ForwardedRef<HTMLTableSectionElement>,
+): React.JSX.Element {
+  const { className, ...props } = footerProps;
+  return (
+    <tfoot
+      ref={ref}
+      className={cn(
+        "border-t bg-gray-100/50 font-medium dark:bg-gray-800/50 [&>tr]:last:border-b-0",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 // hygiene-ignore single-use -- Keep renderTableRow as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a table row with shared border and hover treatment.
@@ -86,9 +122,21 @@ function renderTableFooter(footerProps: React.HTMLAttributes<HTMLTableSectionEle
  *
  * @return A styled table row.
  */
-function renderTableRow(rowProps: React.HTMLAttributes<HTMLTableRowElement>, ref: React.ForwardedRef<HTMLTableRowElement>): React.JSX.Element {
-	const { className, ...props } = rowProps;
-	return <tr ref={ref} className={cn('border-b border-primary-6 transition-colors hover:bg-primary-2 data-[state=selected]:bg-primary-2', className)} {...props} />;
+function renderTableRow(
+  rowProps: React.HTMLAttributes<HTMLTableRowElement>,
+  ref: React.ForwardedRef<HTMLTableRowElement>,
+): React.JSX.Element {
+  const { className, ...props } = rowProps;
+  return (
+    <tr
+      ref={ref}
+      className={cn(
+        "border-b border-primary-6 transition-colors hover:bg-primary-2 data-[state=selected]:bg-primary-2",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 // hygiene-ignore single-use -- Keep renderTableHead as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a table header cell with shared alignment and spacing.
@@ -100,9 +148,21 @@ function renderTableRow(rowProps: React.HTMLAttributes<HTMLTableRowElement>, ref
  *
  * @return A styled table header cell.
  */
-function renderTableHead(headProps: React.ThHTMLAttributes<HTMLTableCellElement>, ref: React.ForwardedRef<HTMLTableCellElement>): React.JSX.Element {
-	const { className, ...props } = headProps;
-	return <th ref={ref} className={cn('h-12 px-4 text-left align-middle font-medium text-primary-11 [&:has([role=checkbox])]:pr-0', className)} {...props} />;
+function renderTableHead(
+  headProps: React.ThHTMLAttributes<HTMLTableCellElement>,
+  ref: React.ForwardedRef<HTMLTableCellElement>,
+): React.JSX.Element {
+  const { className, ...props } = headProps;
+  return (
+    <th
+      ref={ref}
+      className={cn(
+        "h-12 px-4 text-left align-middle font-medium text-primary-11 [&:has([role=checkbox])]:pr-0",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 // hygiene-ignore single-use -- Keep renderTableCell as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a table data cell with shared spacing and print styles.
@@ -114,9 +174,21 @@ function renderTableHead(headProps: React.ThHTMLAttributes<HTMLTableCellElement>
  *
  * @return A styled table data cell.
  */
-function renderTableCell(cellProps: React.TdHTMLAttributes<HTMLTableCellElement>, ref: React.ForwardedRef<HTMLTableCellElement>): React.JSX.Element {
-	const { className, ...props } = cellProps;
-	return <td ref={ref} className={cn('p-4 align-middle print:p-2 [&:has([role=checkbox])]:pr-0', className)} {...props} />;
+function renderTableCell(
+  cellProps: React.TdHTMLAttributes<HTMLTableCellElement>,
+  ref: React.ForwardedRef<HTMLTableCellElement>,
+): React.JSX.Element {
+  const { className, ...props } = cellProps;
+  return (
+    <td
+      ref={ref}
+      className={cn(
+        "p-4 align-middle print:p-2 [&:has([role=checkbox])]:pr-0",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 // hygiene-ignore single-use -- Keep renderTableCaption as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a table caption with shared muted typography.
@@ -128,62 +200,110 @@ function renderTableCell(cellProps: React.TdHTMLAttributes<HTMLTableCellElement>
  *
  * @return A styled table caption.
  */
-function renderTableCaption(captionProps: React.HTMLAttributes<HTMLTableCaptionElement>, ref: React.ForwardedRef<HTMLTableCaptionElement>): React.JSX.Element {
-	const { className, ...props } = captionProps;
-	return <caption ref={ref} className={cn('mt-4 text-sm text-gray-500 dark:text-gray-400', className)} {...props} />;
+function renderTableCaption(
+  captionProps: React.HTMLAttributes<HTMLTableCaptionElement>,
+  ref: React.ForwardedRef<HTMLTableCaptionElement>,
+): React.JSX.Element {
+  const { className, ...props } = captionProps;
+  return (
+    <caption
+      ref={ref}
+      className={cn("mt-4 text-sm text-gray-500 dark:text-gray-400", className)}
+      {...props}
+    />
+  );
 }
 
 /**
  * Table container primitive.
  *
  */
-const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(renderTable);
+const Table = React.forwardRef<
+  HTMLTableElement,
+  React.HTMLAttributes<HTMLTableElement>
+>(renderTable);
 
 /**
  * Table header primitive (`<thead>`).
  *
  */
-const TableHeader = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(renderTableHeader);
+const TableHeader = React.forwardRef<
+  HTMLTableSectionElement,
+  React.HTMLAttributes<HTMLTableSectionElement>
+>(renderTableHeader);
 
 /**
  * Table body primitive (`<tbody>`).
  *
  */
-const TableBody = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(renderTableBody);
+const TableBody = React.forwardRef<
+  HTMLTableSectionElement,
+  React.HTMLAttributes<HTMLTableSectionElement>
+>(renderTableBody);
 
 /**
  * Table footer primitive (`<tfoot>`).
  *
  */
-const TableFooter = Object.assign(React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(renderTableFooter), { displayName: 'TableFooter' });
+const TableFooter = Object.assign(
+  React.forwardRef<
+    HTMLTableSectionElement,
+    React.HTMLAttributes<HTMLTableSectionElement>
+  >(renderTableFooter),
+  { displayName: "TableFooter" },
+);
 
 /**
  * Table row primitive (`<tr>`).
  *
  */
-const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>(renderTableRow);
+const TableRow = React.forwardRef<
+  HTMLTableRowElement,
+  React.HTMLAttributes<HTMLTableRowElement>
+>(renderTableRow);
 
 /**
  * Table header cell primitive (`<th>`).
  *
  */
-const TableHead = React.forwardRef<HTMLTableCellElement, React.ThHTMLAttributes<HTMLTableCellElement>>(renderTableHead);
+const TableHead = React.forwardRef<
+  HTMLTableCellElement,
+  React.ThHTMLAttributes<HTMLTableCellElement>
+>(renderTableHead);
 
 /**
  * Table cell primitive (`<td>`).
  *
  */
-const TableCell = React.forwardRef<HTMLTableCellElement, React.TdHTMLAttributes<HTMLTableCellElement>>(renderTableCell);
+const TableCell = React.forwardRef<
+  HTMLTableCellElement,
+  React.TdHTMLAttributes<HTMLTableCellElement>
+>(renderTableCell);
 
 /**
  * Table caption primitive (`<caption>`).
  *
  */
-const TableCaption = Object.assign(React.forwardRef<HTMLTableCaptionElement, React.HTMLAttributes<HTMLTableCaptionElement>>(renderTableCaption), { displayName: 'TableCaption' });
-Table.displayName = 'Table';
-TableHeader.displayName = 'TableHeader';
-TableBody.displayName = 'TableBody';
-TableRow.displayName = 'TableRow';
-TableHead.displayName = 'TableHead';
-TableCell.displayName = 'TableCell';
-export { Table, TableHeader, TableBody, TableHead, TableRow, TableCell, TableFooter, TableCaption };
+const TableCaption = Object.assign(
+  React.forwardRef<
+    HTMLTableCaptionElement,
+    React.HTMLAttributes<HTMLTableCaptionElement>
+  >(renderTableCaption),
+  { displayName: "TableCaption" },
+);
+Table.displayName = "Table";
+TableHeader.displayName = "TableHeader";
+TableBody.displayName = "TableBody";
+TableRow.displayName = "TableRow";
+TableHead.displayName = "TableHead";
+TableCell.displayName = "TableCell";
+export {
+  Table,
+  TableHeader,
+  TableBody,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableFooter,
+  TableCaption,
+};

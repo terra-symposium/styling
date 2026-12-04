@@ -8,7 +8,7 @@ IMPORTS
 //////////////////////////////////////////////////*/
 
 // API
-import { cn } from '../../lib/cn.js';
+import { cn } from "../../lib/cn.js";
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -21,19 +21,27 @@ COMPONENTS
  * @param className - Additional classes applied to the placeholder.
  * @param ariaLabel - Optional status name announced by assistive technology.
  * @param ariaHidden - Optional visibility override for assistive technology.
- * @param attributes - Remaining div attributes forwarded to the placeholder.
+ * @param attrs - Remaining div attributes forwarded to the placeholder.
  *
  * @return A pulsing status placeholder.
  */
-function Skeleton({ className, 'aria-label': ariaLabel, 'aria-hidden': ariaHidden, ...attributes }: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element {
-	return (
-		<div
-			role='status'
-			aria-hidden={ariaHidden ?? (ariaLabel ? undefined : true)}
-			aria-label={ariaLabel ?? 'Loading...'}
-			className={cn('animate-pulse rounded-md bg-gray-100 dark:bg-gray-800', className)}
-			{...attributes}
-		/>
-	);
+function Skeleton({
+  className,
+  "aria-label": ariaLabel,
+  "aria-hidden": ariaHidden,
+  ...attrs
+}: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element {
+  return (
+    <div
+      role="status"
+      aria-hidden={ariaHidden ?? (ariaLabel ? undefined : true)}
+      aria-label={ariaLabel ?? "Loading..."}
+      className={cn(
+        "animate-pulse rounded-md bg-gray-100 dark:bg-gray-800",
+        className,
+      )}
+      {...attrs}
+    />
+  );
 }
 export { Skeleton };

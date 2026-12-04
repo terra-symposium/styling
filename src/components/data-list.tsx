@@ -8,11 +8,13 @@ IMPORTS
 //////////////////////////////////////////////////*/
 
 // API
-import { cn } from '../lib/cn.js';
-import React from 'react';
+import { cn } from "../lib/cn.js";
+
+// COMPONENTS
+import React from "react";
 
 // TYPES
-import type { JSX, Key, ReactNode } from 'react';
+import type { JSX, Key, ReactNode } from "react";
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -32,30 +34,30 @@ COMPONENTS
  * @return An ordered or unordered list containing one rendered item per value.
  */
 export function MappedList<T>({
-	data,
-	getKey,
-	renderItem,
-	className,
-	itemClassName,
-	ordered = false,
+  data,
+  getKey,
+  renderItem,
+  className,
+  itemClassName,
+  ordered = false,
 }: {
-	data: readonly T[];
-	getKey?: (item: T, index: number) => Key;
-	renderItem?: (item: T, index: number) => ReactNode;
-	className?: string;
-	itemClassName?: string;
-	ordered?: boolean;
+  data: readonly T[];
+  getKey?: (item: T, index: number) => Key;
+  renderItem?: (item: T, index: number) => ReactNode;
+  className?: string;
+  itemClassName?: string;
+  ordered?: boolean;
 }): JSX.Element {
-	const List = ordered ? 'ol' : 'ul';
-	return (
-		<List className={cn('list-disc', className)}>
-			{data.map((value, i) => (
-				<li key={getKey?.(value, i) ?? i} className={itemClassName}>
-					{renderItem ? renderItem(value, i) : (value as ReactNode)}
-				</li>
-			))}
-		</List>
-	);
+  const List = ordered ? "ol" : "ul";
+  return (
+    <List className={cn("list-disc", className)}>
+      {data.map((val, i) => (
+        <li key={getKey?.(val, i) ?? i} className={itemClassName}>
+          {renderItem ? renderItem(val, i) : (val as ReactNode)}
+        </li>
+      ))}
+    </List>
+  );
 }
 
 // METRIC GRID
@@ -63,11 +65,11 @@ export function MappedList<T>({
  * One label and value in a shared semantic metric grid.
  */
 export type MetricGridItem = {
-	label: string;
-	value: ReactNode;
-	itemClassName?: string;
-	labelClassName?: string;
-	valueClassName?: string;
+  label: string;
+  value: ReactNode;
+  itemClassName?: string;
+  labelClassName?: string;
+  valueClassName?: string;
 };
 
 /**
@@ -77,31 +79,35 @@ export type MetricGridItem = {
  * @param className - Classes for the grid.
  * @param itemClassName - Classes for each metric container.
  * @param labelClassName - Classes for each metric label.
- * @param valueClassName - Classes for each metric value.
+ * @param valClassName - Classes for each metric value.
  *
  * @return A description list containing one labelled metric per data item.
  */
 export function MetricGrid({
-	data,
-	className = 'grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-3',
-	itemClassName = 'rounded-lg border border-gray-6 bg-gray-1 p-2',
-	labelClassName = 'text-gray-10 text-xs font-semibold',
-	valueClassName = 'mt-1 font-extrabold text-gray-12',
+  data,
+  className = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-3",
+  itemClassName = "rounded-lg border border-gray-6 bg-gray-1 p-2",
+  labelClassName = "text-gray-10 text-xs font-semibold",
+  valueClassName: valClassName = "mt-1 font-extrabold text-gray-12",
 }: {
-	data: readonly MetricGridItem[];
-	className?: string;
-	itemClassName?: string;
-	labelClassName?: string;
-	valueClassName?: string;
+  data: readonly MetricGridItem[];
+  className?: string;
+  itemClassName?: string;
+  labelClassName?: string;
+  valueClassName?: string;
 }): JSX.Element {
-	return (
-		<dl className={className}>
-			{data.map(item => (
-				<div key={item.label} className={cn(itemClassName, item.itemClassName)}>
-					<dt className={cn(labelClassName, item.labelClassName)}>{item.label}</dt>
-					<dd className={cn(valueClassName, item.valueClassName)}>{item.value}</dd>
-				</div>
-			))}
-		</dl>
-	);
+  return (
+    <dl className={className}>
+      {data.map((item) => (
+        <div key={item.label} className={cn(itemClassName, item.itemClassName)}>
+          <dt className={cn(labelClassName, item.labelClassName)}>
+            {item.label}
+          </dt>
+          <dd className={cn(valClassName, item.valueClassName)}>
+            {item.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
 }

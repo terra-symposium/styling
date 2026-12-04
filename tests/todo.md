@@ -296,14 +296,14 @@ This checklist inventories repository-owned functions, documents, and configurat
 ### `src/components/ui/command.tsx`
 
 - [ ] `renderCommandRoot` (line 36): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CommandDialog` (line 52): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [ ] `CmdDialog` (line 52): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
 - [ ] `renderCommandInput` (line 85): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
 - [ ] `renderCommandList` (line 125): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
 - [ ] `renderCommandEmpty` (line 141): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
 - [ ] `renderCommandGroup` (line 156): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
 - [ ] `renderCommandSeparator` (line 182): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
 - [ ] `renderCommandItem` (line 201): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CommandShortcut` (line 230): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [ ] `CmdShortcut` (line 230): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
 - [ ] `SearchEmpty` (line 246): Test found, missing, unauthorized, and upstream-failure results. No direct test file is linked yet.
 - [ ] `SearchDialog` (line 281): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
 
@@ -368,13 +368,13 @@ This checklist inventories repository-owned functions, documents, and configurat
 - [ ] `initializeFormField` (line 145): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
 - [ ] `handleValueChange` (line 157): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
 - [ ] `renderOption` (line 174): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `FormSelectOption` (line 215): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [ ] `FormSelectOpt` (line 215): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
 - [ ] `FormSelectOpts` (line 230): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
 - [ ] `renderOption` (line 237): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
 
 ### `src/components/ui/form.tsx`
 
-- [ ] `useOptionalFormContext` (line 54): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
+- [ ] `useOptionalFormCtx` (line 54): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
 - [ ] `useFormField` (line 69): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
 - [ ] `FormField` (line 90): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
 - [ ] `FormItemRender` (line 105): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
@@ -446,7 +446,7 @@ This checklist inventories repository-owned functions, documents, and configurat
 - [ ] `PaginationItemRender` (line 51): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
 - [ ] `PaginationLink` (line 70): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
 - [ ] `preventDisabledPaginationNavigation` (line 87): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `PaginationPrevious` (line 112): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [ ] `PaginationPrev` (line 112): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
 - [ ] `PaginationNext` (line 129): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
 
 ### `src/components/ui/password-input.tsx`

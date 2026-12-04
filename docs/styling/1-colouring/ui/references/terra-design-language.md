@@ -10,12 +10,12 @@ Use the horizontal italic Terra wordmark asset for public Website and printed br
 
 ## Type
 
-| Role | Family and weight | Where it belongs |
-| --- | --- | --- |
-| Editorial title or short display phrase | Avara Bold Italic (`font-serif italic`; Office `Avara Bold` with italic style) | Website section headings and Docs page titles; use sparingly on bespoke slides. Keep phrases short. |
-| Functional heading | Authentic Sans 130 or 150 (`font-sans font-semibold` or `font-bold`; Office `AUTHENTIC Sans 130` or `AUTHENTIC Sans 150`) | Interface sections, tables, controls, reusable presentation layouts. |
-| Body and labels | Authentic Sans 90 (`font-sans`; Office `AUTHENTIC Sans 90`) | Reading copy, instructions, metadata and slide body text. |
-| Docs code | Monospace code block; Docs chrome may use Inter | Code only; Inter is not the public brand body face. |
+| Role                                    | Family and weight                                                                                                         | Where it belongs                                                                                    |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Editorial title or short display phrase | Avara Bold Italic (`font-serif italic`; Office `Avara Bold` with italic style)                                            | Website section headings and Docs page titles; use sparingly on bespoke slides. Keep phrases short. |
+| Functional heading                      | Authentic Sans 130 or 150 (`font-sans font-semibold` or `font-bold`; Office `AUTHENTIC Sans 130` or `AUTHENTIC Sans 150`) | Interface sections, tables, controls, reusable presentation layouts.                                |
+| Body and labels                         | Authentic Sans 90 (`font-sans`; Office `AUTHENTIC Sans 90`)                                                               | Reading copy, instructions, metadata and slide body text.                                           |
+| Docs code                               | Monospace code block; Docs chrome may use Inter                                                                           | Code only; Inter is not the public brand body face.                                                 |
 
 The Styling and Website CSS register `Authentic Sans` weights 400, 700 and 800 from AUTHENTICSans-90/130/150. They register Avara Bold and Bold Italic at CSS weight 500. In native Office files, the italic face identifies as `Avara Bold` with italic style. The CSS family `Authentic Sans` is an alias: the actual Office font families embedded in the supplied files are `AUTHENTIC Sans 90`, `AUTHENTIC Sans 130`, and `AUTHENTIC Sans 150`. Use those exact names in native Office theme and text fields; `AUTHENTIC Sans` or `Authentic Sans` can silently fall back. In a presentation, set both the theme fonts and individual text objects. Avara may fall back on a machine without the font installed; check the small editable PowerPoint text mark in PowerPoint. Do not use Avara for paragraphs, tables, small instructions, or every heading. Do not use fake bold or fake italic on Avara when the proper face is available.
 

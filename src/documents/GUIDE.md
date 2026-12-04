@@ -7,20 +7,23 @@
 ### Create a presentation
 
 ```ts
-import { createPresentationTemplate } from '@terra-symposium/styling/documents';
+import { createPresentationTemplate } from "@terra-symposium/styling/documents";
 
 const deck = createPresentationTemplate({
-	title: 'Product direction',
-	subtitle: 'A short description of the audience and purpose.',
-	// brand: { hue: 220 }, // fixed hue; omit for a fresh palette
-	// brand: { hue: null }, // grayscale palette
+  title: "Product direction",
+  subtitle: "A short description of the audience and purpose.",
+  // brand: { hue: 220 }, // fixed hue; omit for a fresh palette
+  // brand: { hue: null }, // grayscale palette
 });
 
-await deck.writeFile({ fileName: 'product-direction.pptx' });
+await deck.writeFile({ fileName: "product-direction.pptx" });
 
 // For editable cover and graphic starter slides with the full layout library:
-const starter = createPresentationTemplate({ showcase: false, brand: { hue: 220 } });
-await starter.writeFile({ fileName: 'product-direction-starter.pptx' });
+const starter = createPresentationTemplate({
+  showcase: false,
+  brand: { hue: 220 },
+});
+await starter.writeFile({ fileName: "product-direction-starter.pptx" });
 ```
 
 The `.pptx` demo follows an illustrative four-session workshop pilot across 12 slides. The `.potx` opens with 16 editable starters ordered like the current PowerPoint reference: four decorative slides, two section breaks, four generic examples, and six surface galleries. Eight structural designs have short names: Cover, Home, Chapter, Night, Text, Steps, Chart, and Graphic. The surface galleries use the Text design. Each design has six hue pairings, each with a primary and secondary role (12 choices per design); semantic destructive, success, and caution colours are additional. Each surface gallery places the light and dark versions together and includes all six Card and Badge treatments (default, outline, ghost, tonal, saturated, glass) as movable native shapes. Use Text for lists, tables, and ordinary body content. The table and chart starters contain editable native examples; the graphic starters include a replaceable sketch and poster. The footer has a larger reserved area; its divider appears only on light-background slides and uses the footer text colour. Section headings have no underline; the Text Hierarchy starter has a full-width rule beneath its h3. The built-in sample uses a fixed hue; the generator defaults to a fresh hue.
@@ -28,12 +31,18 @@ The `.pptx` demo follows an illustrative four-session workshop pilot across 12 s
 ### Create a workbook or Word file
 
 ```ts
-import { createSpreadsheetTemplate, writeWordTemplate } from '@terra-symposium/styling/documents';
+import {
+  createSpreadsheetTemplate,
+  writeWordTemplate,
+} from "@terra-symposium/styling/documents";
 
-const workbook = createSpreadsheetTemplate({ title: 'Project plan' });
-await workbook.xlsx.writeFile('project-plan.xlsx');
+const workbook = createSpreadsheetTemplate({ title: "Project plan" });
+await workbook.xlsx.writeFile("project-plan.xlsx");
 
-await writeWordTemplate('project-brief.docx', { title: 'Project brief', subtitle: 'Purpose, scope and next steps' });
+await writeWordTemplate("project-brief.docx", {
+  title: "Project brief",
+  subtitle: "Purpose, scope and next steps",
+});
 ```
 
 The workbook includes a formula-driven Overview and editable, validated Inputs sheet. The Word starter follows the structure of Terra's invoice: a restrained supplier masthead, left-aligned invoice title and metadata, a pale recipient panel, grouped line items, a clear total, and payment details. Its heading styles are reusable Word styles, and the sample fields are placeholders rather than customer or banking data. `terra-document-demo.docx` adds a second page with Heading 1–3, bulleted and numbered lists, a comparison table, and a detail table so the complete style system can be reviewed in Pages or Word.
@@ -41,7 +50,12 @@ The workbook includes a formula-driven Overview and editable, validated Inputs s
 ### Override the brand
 
 ```ts
-const deck = createPresentationTemplate({ brand: { logo: false, fonts: { display: 'Avara', body: 'AUTHENTIC Sans 90' } } });
+const deck = createPresentationTemplate({
+  brand: {
+    logo: false,
+    fonts: { display: "Avara", body: "AUTHENTIC Sans 90" },
+  },
+});
 ```
 
 Omit `hue` for a new random hue in the same range used by the Terra website; use `hue: null` for grayscale or a number for a stable palette. The package follows the website's scale mapping: primary comes from the selected hue, while secondary and gray come from the inverted hue. Presentation and spreadsheet fills use generated scale roles; Word pages keep a clean white page with hue-generated heading and text colors. Use `logo: false` to remove the Terra wordmark, or pass an image path to use a consumer's own logo. `logoOnDark` supplies an alternate image for a dark slide background. Color and font overrides apply only to that generated file; the package defaults stay Terra-branded.
@@ -49,13 +63,23 @@ Omit `hue` for a new random hue in the same range used by the Terra website; use
 ### Edit a generated template
 
 ```ts
-import { editPresentationTemplate, editSpreadsheetTemplate, editWordTemplate } from '@terra-symposium/styling/documents';
+import {
+  editPresentationTemplate,
+  editSpreadsheetTemplate,
+  editWordTemplate,
+} from "@terra-symposium/styling/documents";
 
-await editPresentationTemplate('starter.pptx', 'edited.pptx', { 'The Styling system': 'Product direction' });
+await editPresentationTemplate("starter.pptx", "edited.pptx", {
+  "The Styling system": "Product direction",
+});
 
-await editSpreadsheetTemplate('starter.xlsx', 'edited.xlsx', { Inputs: { A6: 'Confirm the launch date', B6: 'Product lead' } });
+await editSpreadsheetTemplate("starter.xlsx", "edited.xlsx", {
+  Inputs: { A6: "Confirm the launch date", B6: "Product lead" },
+});
 
-await editWordTemplate('starter.docx', 'edited.docx', { 'Project brief': 'Product brief' });
+await editWordTemplate("starter.docx", "edited.docx", {
+  "Project brief": "Product brief",
+});
 ```
 
 Presentation and Word text editing targets exact text runs in the shipped templates and preserves the other OOXML parts. Spreadsheet edits target sheet and cell addresses, retaining the workbook's styles and formulas.

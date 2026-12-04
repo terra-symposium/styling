@@ -117,7 +117,7 @@ function assessBigFiveTimeline(plan, historyCommits) {
 		throw new Error('Big Five timeline requires a source and five objectives, each assessed against the complete history of the requested refs.');
 	const historyBySha = new Map(historyCommits.map(commit => [commit.sha, commit]));
 	const progressByStatus = { complete: 1, partial: 0.5, not_found: 0 };
-	// terra-quality-ignore single-use -- Validate objective evidence before the history-date check so invalid input keeps its existing error priority.
+	// terra-hygiene-ignore single-use -- Validate objective evidence before the history-date check so invalid input keeps its existing error priority.
 	// hygiene-ignore single-use -- Validate objective evidence before the history-date check so invalid input keeps its existing error priority.
 	const milestones = plan.objectives.map(objective => {
 		if (typeof objective.name !== 'string' || !objective.name.trim() || !Array.isArray(objective.deliverables) || !objective.deliverables.length)

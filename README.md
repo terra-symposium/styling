@@ -28,8 +28,8 @@ UI design, styling, responsive review, and variant workflows live in [`.agents/s
 
 | Command                | Checks                        |
 | ---------------------- | ----------------------------- |
-| `pnpm run quality`     | Changed and untracked files   |
-| `pnpm run quality:all` | Full configured Quality scope |
+| `pnpm run hygiene`     | Changed and untracked files   |
+| `pnpm run hygiene:all` | Full configured Hygiene scope |
 | `pnpm run test`        | Project test suite            |
 | `pnpm run build`       | Build output                  |
 

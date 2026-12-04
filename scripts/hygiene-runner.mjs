@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * scripts/quality-runner.mjs
+ * scripts/hygiene-runner.mjs
  */
 
 /*//////////////////////////////////////////////////
@@ -69,7 +69,7 @@ if (!repoPackage) {
 		'documented-commands': false,
 	};
 }
-const cacheRoot = join(root, 'dist/cache/quality-runner');
+const cacheRoot = join(root, 'dist/cache/hygiene-runner');
 mkdirSync(cacheRoot, { recursive: true });
 const tmpDir = mkdtempSync(join(cacheRoot, 'run-'));
 const configPath = join(tmpDir, 'quality.json');

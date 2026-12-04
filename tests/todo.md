@@ -95,7 +95,7 @@ This checklist inventories repository-owned functions, documents, and configurat
 - [ ] `trimLine` (line 212): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
 - [ ] `isSummaryLine` (line 221): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
 
-### `scripts/quality-runner.mjs`
+### `scripts/hygiene-runner.mjs`
 
 - [ ] `callback@18` (line 18): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
 - [ ] `callback@45` (line 45): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.

@@ -9,7 +9,7 @@
 		"src/documents/index.ts",
 		"src/styles/effects.css",
 		"scripts/**/*.cjs",
-		"scripts/quality-runner.mjs",
+		"scripts/hygiene-runner.mjs",
 		"scripts/generate-weekly-review.mjs",
 		"site/**/*.astro",
 		"scripts/serve-docs-preview.mjs",

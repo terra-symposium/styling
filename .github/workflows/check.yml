@@ -29,8 +29,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Build generated package outputs for Quality
         run: pnpm run build
-      - name: Run full-scope Quality
-        run: pnpm quality:all
+      - name: Run full-scope Hygiene checks
+        run: pnpm hygiene:all
       - name: Require committed Quality fixes
         run: git diff --exit-code
         env:

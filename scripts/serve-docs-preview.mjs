@@ -97,18 +97,16 @@ async function handleRequest(request, response) {
  */
 function logServerStarted() {
   const url = `http://localhost:${port}${base}`;
-  console.log(
-    `Styling Docs preview running at ${url}`,
-  );
-  const command =
+  console.log(`Styling Docs preview running at ${url}`);
+  spawn(
     process.platform === "darwin"
       ? "open"
       : process.platform === "win32"
         ? "cmd"
-        : "xdg-open";
-  const args =
-    process.platform === "win32" ? ["/c", "start", "", url] : [url];
-  spawn(command, args, { detached: true, stdio: "ignore" }).unref();
+        : "xdg-open",
+    process.platform === "win32" ? ["/c", "start", "", url] : [url],
+    { detached: true, stdio: "ignore" },
+  ).unref();
 }
 // hygiene-ignore single-use -- Construct the server before validating the output path so startup resource and error order stay unchanged.
 const server = createServer(handleRequest);

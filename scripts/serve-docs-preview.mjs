@@ -11,6 +11,7 @@ IMPORTS
 import { access, readFile, stat } from "node:fs/promises";
 import { createReadStream } from "node:fs";
 import { createServer } from "node:http";
+import { spawn } from "node:child_process";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -95,9 +96,19 @@ async function handleRequest(request, response) {
  * Logs the local address after the preview server begins listening.
  */
 function logServerStarted() {
+  const url = `http://localhost:${port}${base}`;
   console.log(
-    `Styling Docs preview running at http://localhost:${port}${base}`,
+    `Styling Docs preview running at ${url}`,
   );
+  const command =
+    process.platform === "darwin"
+      ? "open"
+      : process.platform === "win32"
+        ? "cmd"
+        : "xdg-open";
+  const args =
+    process.platform === "win32" ? ["/c", "start", "", url] : [url];
+  spawn(command, args, { detached: true, stdio: "ignore" }).unref();
 }
 // hygiene-ignore single-use -- Construct the server before validating the output path so startup resource and error order stay unchanged.
 const server = createServer(handleRequest);

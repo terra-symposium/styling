@@ -84,7 +84,7 @@ run(process.execPath, [resolve(docsRoot, "bin/docs.mjs"), "build"]);
 if (mode === "preview")
   run(process.execPath, [astroArgs[0], "build", ...astroArgs.slice(2)]);
 if (mode === "dev" || mode === "preview") astroArgs.push("--port", port);
-if (mode === "dev") astroArgs.push("--host", "127.0.0.1");
+if (mode === "dev") astroArgs.push("--host", "127.0.0.1", "--open");
 const cmd =
   mode === "preview"
     ? [process.execPath, resolve(root, "scripts/serve-docs-preview.mjs"), port]

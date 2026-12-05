@@ -26,6 +26,23 @@ The package exports reusable controls and surfaces, data-driven `MappedFormField
 UI design, styling, responsive review, and variant workflows live in [`.agents/skills/ui/`](.agents/skills/ui/SKILL.md).
 
 ## Development
+
+### Local servers
+
+Start the Docs development server and open it in your browser:
+
+```sh
+pnpm run docs
+```
+
+To build the Docs site and open a local production preview:
+
+```sh
+pnpm run docs:preview
+```
+
+Both servers use port `2030`; stop the active process with `Ctrl+C`.
+
 ### Checks
 | Cmd                    | Checks                        |
 | ---------------------- | ----------------------------- |

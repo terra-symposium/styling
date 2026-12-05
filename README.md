@@ -1,17 +1,20 @@
-# Terra Styling
+# Styling
 
 ## Overview
 
 Terra Styling gives Terra projects a consistent set of reusable interface building blocks.
 
-- **Features:** Reusable controls, data tools, themes, and documents.
-- **Limitations:** Host apps set the palette with the hue API.
+- **Features:**
+  - Reusable interface controls and data tools for React and Astro.
+  - Shared themes, typography, utility styles, and visual effects.
+  - A Docs-powered component catalogue with live examples and API details.
+  - A Tailwind preset and hue API for host application integration.
 
 ## Configuration
 
 ### Installation
 
-#### Build
+### Build
 
 ```sh
 pnpm install
@@ -19,15 +22,13 @@ pnpm run build
 pnpm run docs:build
 ```
 
-The guide content lives in [`docs/`](docs/). `@terra-symposium/docs` supplies its Astro site, navigation, search, styling, and 404 page. Run `pnpm run docs` to preview it locally or `pnpm run docs:build` to write the static site to `dist/site/`. The Components catalog shows live previews for every exported component family. One generated detail route serves every component slug, with API references extracted from TypeScript exports and JSDoc. Agent workflows live in [`.agents/skills/`](.agents/skills/); the guide links to them where relevant. The site is served from the domain root; reference screenshots use `/_docs/assets/...` URLs for assets copied from the content tree.
-
-The [component pipeline](docs/styling/0-repository-guide/3-component-pipeline.md) maps source exports, authored usage notes, live demos, generated API data, and the reference route.
+The guide content lives in [`docs/`](docs/). `@terra-symposium/docs` supplies its Astro site, navigation, search, styling, and 404 page. Run `pnpm run docs` to preview it locally or `pnpm run docs:build` to write the static site to `dist/site/`. The Components catalog shows live previews for exported component families. Agent workflows live in [`.agents/skills/`](.agents/skills/). The site is served from the domain root; reference screenshots use `/_docs/assets/...` URLs for assets copied from the content tree.
 
 ### Usage
 
 The package exports reusable controls and surfaces, data-driven `MappedFormFields`, `FormSelect`, and `DataTable` components, and UI primitives including `Button`, `Select`, `CtxMenu`, `DropdownMenu`, `Tooltip`, `ToggleGroup`, `Input`, `Label`, `Separator`, `Spinner`, and the original Docs toolbar frame from `@terra-symposium/styling/ui`. Import `@terra-symposium/styling/global.css` once to include the shared utility classes, fonts, and global base styles. Visual effects are available separately from `@terra-symposium/styling/effects.css`. The host supplies the palette using the hue API, as the Terra Website does during server rendering. The original Tailwind preset is available as `@terra-symposium/styling/tailwind-preset` for hosts that compile additional components.
 
-#### Agent skills
+### Agent skills
 
 UI design, styling, responsive review, and variant workflows live in [`.agents/skills/ui/`](.agents/skills/ui/SKILL.md).
 
@@ -63,3 +64,22 @@ Quality can apply safe fixes; review the diff before committing. No separate bro
 ### Contributing
 
 Open a pull request against `development` and review the results of [`check.yml`](.github/workflows/check.yml) before merging. Keep unrelated changes out of the pull request.
+
+## Repo
+
+### Structure
+
+- `src/components/` and `src/ui/`: reusable controls and interface components.
+- `src/styles/`: global styles, themes, and visual effects.
+- `src/documents/`: Docs components and document blocks.
+- `src/lib/`: shared implementation helpers.
+- `docs/`: project documentation.
+- `tests/`: package and component validation.
+
+### Documentation
+
+Keep package guidance aligned with exported components and their behavior. Record consequential architecture decisions as concise, source-controlled shared project memory, including context, rationale, trade-offs, and expected consequences; link decisions from affected implementation.
+
+## License
+
+The repository is licensed under [Apache-2.0](LICENSE).

@@ -241,15 +241,14 @@ export function applyHue(hue: number | null, scope?: HTMLElement): void {
     ...flattenColors("gray", gray, true),
     ...flattenColors("secondary", secondary, true),
   };
+  colorVars["--background"] = "rgb(var(--primary-1))";
+  colorVars["--foreground"] = "rgb(var(--primary-12))";
+  colorVars["--ring"] = "rgb(var(--primary-8))";
   for (let i = 0; i < 12; i++) {
     const step = i + 1;
-    colorVars[`--primary-${step}`] = (darkMode ? primary.dark : primary.light)[
-      i
-    ]!;
+    colorVars[`--primary-${step}`] = (darkMode ? primary.dark : primary.light)[i]!;
     colorVars[`--gray-${step}`] = (darkMode ? gray.dark : gray.light)[i]!;
-    colorVars[`--secondary-${step}`] = (
-      darkMode ? secondary.dark : secondary.light
-    )[i]!;
+    colorVars[`--secondary-${step}`] = (darkMode ? secondary.dark : secondary.light)[i]!;
   }
   // prettier-ignore
   const legacyTgts = scope
@@ -266,7 +265,7 @@ export function applyHue(hue: number | null, scope?: HTMLElement): void {
     const decs: string[] = [];
     for (const [name, val] of Object.entries(colorVars))
       decs.push(`${name}: ${val};`);
-    el.style.cssText = `${el.style.cssText.replace(/--(?:hue|(?:primary|gray|secondary)-\d+|(?:primary|gray|secondary)(?:Light|Dark)\d+)\s*:[^;]*;?/g, "")}; --hue: ${hue ?? 0}; ${decs.join("")}`;
+    el.style.cssText = `${el.style.cssText.replace(/--(?:hue|background|foreground|ring|(?:primary|gray|secondary)-\d+|(?:primary|gray|secondary)(?:Light|Dark)\d+)\s*:[^;]*;?/g, "")}; --hue: ${hue ?? 0}; ${decs.join("")}`;
   }
   document.dispatchEvent(
     new CustomEvent("docs:hue-change", { detail: { hue } }),

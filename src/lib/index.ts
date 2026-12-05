@@ -15,6 +15,7 @@ export {
   applyHue,
   flattenColors,
   getHue,
+  hueStyle,
 } from "./hue.js";
 
 // COLOR TYPES

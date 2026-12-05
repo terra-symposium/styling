@@ -46,6 +46,8 @@ const darkAccent = accent.dark;
 
 `applyHue(hue)` applies the generated palette to the document. Pass an element to scope the variables to that part of the page.
 
+For server-rendered pages, use `hueStyle(hue)` to place both palettes on the initial HTML. The shared global stylesheet selects the light or dark semantic tokens before client code runs, avoiding a default-color first paint while the page hydrates.
+
 ```tsx
 import { useEffect, useRef } from "react";
 import { applyHue } from "@terra-symposium/styling";
@@ -65,10 +67,21 @@ function ThemePreview() {
 
 The active light or dark scale follows the nearest explicit `.dark` or `.light` class, then the document theme class, then the operating-system preference. Applying a hue dispatches a `docs:hue-change` event on the document for consumers that need to refresh derived values.
 
+```astro
+---
+import { hueStyle } from "@terra-symposium/styling";
+
+const hue = 220;
+---
+
+<main style={hueStyle(hue)}>The page starts with its calibrated hue.</main>
+```
+
 ### Helpers
 
 - `isDarkMode(scope?)` reports the active theme using the same scoped and system preference rules.
 - `getHue(title, hue?)` returns the provided hue or a stable hue derived from a title.
+- `hueStyle(hue)` creates both palettes for server-rendered HTML; `global.css` selects the active semantic tokens.
 - `flattenColors(name, scale, prefix?)` creates a flat map from a light/dark color scale.
 
 The generated UI stylesheet provides the package defaults. Use `applyHue` when an application needs a different accent palette at runtime.

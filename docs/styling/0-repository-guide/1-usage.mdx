@@ -9,7 +9,7 @@ After [installing Styling](/styling/0-repository-guide/0-installation/), import 
 
 ```tsx
 import { useEffect } from "react";
-import { applyHue } from "@terra-symposium/styling";
+import { applyHue, hueStyle } from "@terra-symposium/styling";
 import { Button, Card, Input } from "@terra-symposium/styling/ui";
 import "@terra-symposium/styling/global.css";
 
@@ -19,15 +19,17 @@ export function Example() {
   }, []);
 
   return (
-    <Card variant="primary-tonal">
-      <Button variant="primary-glass">Open workspace</Button>
-      <Input aria-label="Workspace name" defaultValue="Terra Symposium" />
-    </Card>
+    <div style={hueStyle(220)}>
+      <Card variant="primary-tonal">
+        <Button variant="primary-glass">Open workspace</Button>
+        <Input aria-label="Workspace name" defaultValue="Terra Symposium" />
+      </Card>
+    </div>
   );
 }
 ```
 
-The `ui` entry point exports shared primitives, form compositions, the data table, public variant contracts, and associated types. See the [component catalog](/styling/1-colouring/2-components/) for live examples and the [Hue guide](/styling/1-colouring/0-hue/) for scoped palettes.
+`hueStyle` supplies the initial palette for server-rendered content, and `applyHue` updates it at runtime. The `ui` entry point exports shared primitives, form compositions, the data table, public variant contracts, and associated types. See the [component catalog](/styling/1-colouring/2-components/) for live examples and the [Hue guide](/styling/1-colouring/0-hue/) for scoped palettes.
 
 ## Optional Tailwind preset
 

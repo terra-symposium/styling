@@ -223,6 +223,33 @@ export function isDarkMode(scope?: HTMLElement): boolean {
 }
 
 /**
+ * Creates server-renderable palette variables for a hue.
+ *
+ * The global stylesheet selects the light or dark semantic aliases from the
+ * nearest explicit theme class or the operating-system color scheme.
+ *
+ * @param hue - Accent hue in degrees, or `null` for grayscale.
+ *
+ * @return Inline CSS variables containing both complete palettes.
+ */
+export function hueStyle(hue: number | null): Record<string, string> {
+  const [primary, baseGray] = colors(hue);
+  const [secondary, gray] =
+    hue === null ? [baseGray, baseGray] : colors(invert(hue));
+  const style: Record<string, string> = { "--hue": String(hue ?? 0) };
+  for (let index = 0; index < 12; index++) {
+    const step = index + 1;
+    style[`--primaryLight${step}`] = primary.light[index]!;
+    style[`--primaryDark${step}`] = primary.dark[index]!;
+    style[`--secondaryLight${step}`] = secondary.light[index]!;
+    style[`--secondaryDark${step}`] = secondary.dark[index]!;
+    style[`--grayLight${step}`] = gray.light[index]!;
+    style[`--grayDark${step}`] = gray.dark[index]!;
+  }
+  return style;
+}
+
+/**
  * Applies a hue palette to the current document or a scoped element and notifies live consumers.
  *
  * @param hue - Hue value in degrees, or null for the grayscale palette.
@@ -246,9 +273,13 @@ export function applyHue(hue: number | null, scope?: HTMLElement): void {
   colorVars["--ring"] = "rgb(var(--primary-8))";
   for (let i = 0; i < 12; i++) {
     const step = i + 1;
-    colorVars[`--primary-${step}`] = (darkMode ? primary.dark : primary.light)[i]!;
+    colorVars[`--primary-${step}`] = (darkMode ? primary.dark : primary.light)[
+      i
+    ]!;
     colorVars[`--gray-${step}`] = (darkMode ? gray.dark : gray.light)[i]!;
-    colorVars[`--secondary-${step}`] = (darkMode ? secondary.dark : secondary.light)[i]!;
+    colorVars[`--secondary-${step}`] = (
+      darkMode ? secondary.dark : secondary.light
+    )[i]!;
   }
   // prettier-ignore
   const legacyTgts = scope

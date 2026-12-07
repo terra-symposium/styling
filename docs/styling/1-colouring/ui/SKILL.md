@@ -23,7 +23,17 @@ Use this skill for interface design, styling, interaction, and responsive review
 
 ## Prefer shared components and concise styling
 
-Inspect the existing component API before creating custom markup or CSS for a familiar pattern. Reuse established components such as `Avatar` and `AvatarFallback` for initials, and select their existing size or variant. Use concise Tailwind utilities for local layout. Do not recreate component appearance with one-off spans, arbitrary shapes, or CSS classes. Keep custom CSS only for a requirement the shared components and utilities cannot express.
+Inspect the existing component API before creating custom markup or CSS for a familiar pattern. Reuse established components such as `Avatar` and `AvatarFallback`
+for initials, and select their existing size or variant. Terra components already supply their visual styling: do not add `className` utilities for typography,
+color, background, border, radius, padding, or other appearance their API already owns. Use `className` on a Terra component only for necessary outer layout or
+geometry that has no component prop. Put local layout and product-specific presentation utilities on native elements. Keep custom CSS only for a requirement the
+shared API and utilities cannot express.
+
+Before completing work on a feature, audit the entire touched scope. Inventory every Terra component `className` and every feature-specific CSS selector, inspect the
+component APIs, remove redundant classes (including single-use classes), and delete the CSS that becomes unused. Check all views, dialogs, empty/error states, and
+responsive rules rather than stopping at the reported example. Retain a local class only for necessary native-element layout, responsive geometry, a genuine
+interaction state, or an integration contract that cannot be stated inline. Search the scope again for stale selectors and verify that no equivalent styling remains
+duplicated on Terra components.
 
 ## Forms
 

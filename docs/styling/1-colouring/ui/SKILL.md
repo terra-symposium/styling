@@ -21,6 +21,10 @@ Use this skill for interface design, styling, interaction, and responsive review
 5. Check states, breakpoints, overflow, clipping, and content density.
 6. Verify the actual route in a browser when visual behavior matters. For Office templates, render every page or slide and check the file in a compatible editor.
 
+## Prefer shared components and concise styling
+
+Inspect the existing component API before creating custom markup or CSS for a familiar pattern. Reuse established components such as `Avatar` and `AvatarFallback` for initials, and select their existing size or variant. Use concise Tailwind utilities for local layout. Do not recreate component appearance with one-off spans, arbitrary shapes, or CSS classes. Keep custom CSS only for a requirement the shared components and utilities cannot express.
+
 ## Forms
 
 Use exactly one `MappedFormFields` instance for each complete form. Treat the form's user task and state boundary as the unit, not the number of visual sections, wrapper elements, dialogs, or conditional branches. Inventory every editable value in that form, then put every field into the one instance's `fields` array or `data.groups`. Do this when authoring new forms and when editing an existing form; do not leave an obvious opportunity for a later pass.

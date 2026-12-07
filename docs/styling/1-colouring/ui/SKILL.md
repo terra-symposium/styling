@@ -61,14 +61,12 @@ Use exactly one `MappedFormFields` instance for each complete form. Treat the fo
     {
       type: "input",
       name: "title",
-      label: "Title",
       value: title,
       onValueChange: setTitle,
     },
     {
       type: "textarea",
       name: "description",
-      label: "Description",
       value: description,
       onValueChange: setDescription,
     },
@@ -117,7 +115,6 @@ For titled sections, keep the same one-instance rule:
   fields={[
     {
       id: "docs-title",
-      label: "Title",
       label: <span className="sr-only">Title</span>,
       control: (
         <>
@@ -132,7 +129,6 @@ For titled sections, keep the same one-instance rule:
     },
     {
       id: "docs-description",
-      label: "Description",
       label: <span className="sr-only">Description</span>,
       control: (
         <Textarea
@@ -188,7 +184,6 @@ Keep both fields in one instance. Put layout on the mapped instance or individua
     {
       type: "textarea",
       name: "description",
-      label: "Description",
       value: description,
     },
   ]}

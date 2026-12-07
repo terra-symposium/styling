@@ -24,16 +24,15 @@ Use this skill for interface design, styling, interaction, and responsive review
 ## Prefer shared components and concise styling
 
 Inspect the existing component API before creating custom markup or CSS for a familiar pattern. Reuse established components such as `Avatar` and `AvatarFallback`
-for initials, and select their existing size or variant. Terra components already supply their visual styling: do not add `className` utilities for typography,
-color, background, border, radius, padding, or other appearance their API already owns. Use `className` on a Terra component only for necessary outer layout or
-geometry that has no component prop. Put local layout and product-specific presentation utilities on native elements. Keep custom CSS only for a requirement the
-shared API and utilities cannot express.
+for initials, and select their existing size or variant. Terra components are pre-styled: do not pass `className` or styling props such as `fieldClassName`,
+`controlClassName`, or `labelClassName` to them. This is absolute, including for layout, width, spacing, responsive geometry, and screen-reader utilities. Put
+necessary layout on native HTML wrappers or children; put accessibility utilities on native elements inside the component. Keep custom CSS only for a requirement
+the shared API and native-element utilities cannot express.
 
-Before completing work on a feature, audit the entire touched scope. Inventory every Terra component `className` and every feature-specific CSS selector, inspect the
-component APIs, remove redundant classes (including single-use classes), and delete the CSS that becomes unused. Check all views, dialogs, empty/error states, and
-responsive rules rather than stopping at the reported example. Retain a local class only for necessary native-element layout, responsive geometry, a genuine
-interaction state, or an integration contract that cannot be stated inline. Search the scope again for stale selectors and verify that no equivalent styling remains
-duplicated on Terra components.
+Before completing work on a feature, audit the entire touched scope. Inventory every styling prop on Terra components and every feature-specific CSS selector,
+remove all styling props from Terra components, move necessary layout to native HTML wrappers or children, and delete replaced CSS. Check all views, dialogs,
+empty/error states, and responsive rules rather than stopping at the reported example. Search the scope again for stale selectors and styling props on Terra
+components; the audit is incomplete while any remain.
 
 ## Forms
 
@@ -54,7 +53,7 @@ Use exactly one `MappedFormFields` instance for each complete form. Treat the fo
 - Use `data={{ groups: [...] }}` for titled or independently laid out sections of the same form. Each group still contributes to the one `MappedFormFields` instance. Use a group's `layout`, `grid`, and styling properties to arrange that section; do not make another instance for it.
 - `data` takes precedence over `fields` when both are supplied. Choose one representation so a reader can see the form's complete field inventory in one place.
 - For optional or mode-dependent controls, compose one array with conditional spreads. Keep mutually exclusive fields in the same array expression so the instance remains singular. Extract a typed field array when the conditional becomes hard to read.
-- Use `layout="contents"` when the surrounding component already owns the geometry and the mapped component's grid wrapper would add an unwanted layout layer. Set per-field `className` only when an individual field needs its own layout.
+- Use `layout="contents"` when the surrounding native element already owns the geometry and the mapped component's grid wrapper would add an unwanted layout layer. Put per-field layout on native wrappers inside `control`; never style the Terra field component.
 
 ```tsx
 <MappedFormFields
@@ -107,10 +106,10 @@ For titled sections, keep the same one-instance rule:
 - Use the built-in field types (`input`, `select`, `textarea`, `checkbox`, `radio`, `slider`, or `display`) when their value and callback contract covers the control. Put labels, names, IDs, descriptions, errors, required state, disabled state, options, and values in the field object so the shared field layout can render them consistently.
 - Use a field's `control` for a specialized existing control, a React Hook Form registration, a ref, a compound widget, or an input with unusual markup/behavior that the built-in mapping cannot express. The field still belongs in the same `MappedFormFields` instance.
 - A custom `control` is rendered as supplied; `MappedFormControl` does not inject its computed `id`, `aria-*`, disabled state, or class names into that node. Pass those props explicitly to the custom control. This includes `id`, `aria-label` or `aria-labelledby`, `aria-describedby` when the field has description/error feedback, `aria-invalid`, and `disabled`. Set the field object's `id` to the same value so the mapped `<Label htmlFor>` is associated with a labelable control. For compound controls that are not labelable by HTML (such as a group root), connect the label with `aria-labelledby`. Preserve refs, validation wiring, event behavior, hydration attributes, and any visually necessary markup.
-- Do not pair a mapped label with a custom input whose `id` is missing or different. Do not add a second visible label inside the control. For a visually hidden but accessible label, use `labelClassName="sr-only"` and keep the label text in the field object.
+- Do not pair a mapped label with a custom input whose `id` is missing or different. Do not add a second visible label inside the control. For a visually hidden but accessible label, put `<span className="sr-only">…</span>` inside the field's `label`; never pass `labelClassName` to Terra.
 - When one field's custom rendering includes related display markup (for example, an editable title input that becomes a visible heading in read mode), keep that markup with that field's custom control. Do not split the input and its read-only display into separate mapped instances.
-- Field-level `className` styles the field layout wrapper. For a supplied custom `control`, style the actual control element directly; `controlClassName` is not automatically applied to the custom node.
-- `MappedFormFields` adds a field-layout wrapper around each control. Check the resulting DOM and spacing before removing surrounding markup: `layout="contents"` affects only the overall field-grid wrapper, while `fieldClassName` and each field's `className` affect field wrappers. Keep a wrapper only when it has a real layout, event, accessibility, or styling responsibility that cannot move to the mapped layout.
+- Put layout around a mapped form on native HTML wrappers or around an individual custom `control`; never pass `className`, `fieldClassName`, `controlClassName`, or `labelClassName` to `MappedFormFields` or another Terra component.
+- `MappedFormFields` adds a field-layout wrapper around each control. Check the resulting DOM and spacing before adding native wrappers: `layout="contents"` affects only the overall field-grid wrapper. Use the layout API where it fits; put any remaining layout on native HTML elements.
 
 ```tsx
 <MappedFormFields
@@ -119,8 +118,7 @@ For titled sections, keep the same one-instance rule:
     {
       id: "docs-title",
       label: "Title",
-      labelClassName: "sr-only",
-      className: "gap-0",
+      label: <span className="sr-only">Title</span>,
       control: (
         <>
           <Input
@@ -135,8 +133,7 @@ For titled sections, keep the same one-instance rule:
     {
       id: "docs-description",
       label: "Description",
-      labelClassName: "sr-only",
-      className: "gap-0",
+      label: <span className="sr-only">Description</span>,
       control: (
         <Textarea
           id="docs-description"
@@ -222,7 +219,7 @@ At consumers, express the palette-and-treatment choice as the component's canoni
 
 The matrix is a typed component contract, not a call-site object of utility strings. Prefer named component props for repeated presentation.
 
-Reserve `className` for layout or genuine one-off geometry not owned by the component; do not make routine callers reconstruct the component's visual API with long utility lists.
+Consumers never pass `className` or CSS-style override props to Terra components, even for layout or one-off geometry. Move those utilities to native wrappers or children. In component implementation, keep the component's own styling inside its shared variant contract rather than requiring callers to reconstruct it.
 
 ## Boundaries
 

@@ -1,13 +1,13 @@
-
-/*//////////////////////////////////////////////////
-TYPES
-//////////////////////////////////////////////////*/
-
 /**
  * config/docs-env.d.ts
  * Vite module discovery used by the component documentation.
  * Supplies Vite's eager asset discovery and base URL to the documentation build.
  */
+
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
 /**
  * Adds Vite asset globbing and base URL fields to the module metadata.
  */

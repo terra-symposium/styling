@@ -54,10 +54,6 @@ function findOpt(
 }
 
 /*//////////////////////////////////////////////////
-HELPERS
-//////////////////////////////////////////////////*/
-
-/*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
 
@@ -78,6 +74,9 @@ COMPONENTS
  * @param attrs Remaining properties forwarded to the trigger button.
  *
  * @return The combobox control and its option list.
+ * @docsId combobox
+ * @docsUseWhen Offer a clear label and searchable options; keyboard users can filter and choose.
+ * @docsDont Do not replace it with an input and positioned option divs when shared styling or behavior is needed; use Combobox.
  */
 export function Combobox({
   opts,

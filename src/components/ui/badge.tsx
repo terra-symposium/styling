@@ -65,10 +65,6 @@ for (const color of BADGE_COLORS) {
 export const BADGE_VARIANT_VALUES = badgeVariantVals;
 
 /*//////////////////////////////////////////////////
-COMPONENT
-//////////////////////////////////////////////////*/
-
-/*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
 
@@ -83,6 +79,9 @@ COMPONENTS
  * @param attrs - Remaining HTML attributes forwarded to the rendered element.
  *
  * @return The styled badge element.
+ * @docsId badge
+ * @docsUseWhen Use a short status label; color alone should not carry the meaning.
+ * @docsDont Do not replace it with a styled span when shared styling or behavior is needed; use Badge.
  */
 function Badge({
   className,

@@ -199,7 +199,7 @@ export type MappedFormField =
  * Describes one titled section in a mapped form.
  */
 export type MappedFormFieldGroup = {
-  title: ReactNode;
+  title?: ReactNode;
   fields: readonly MappedFormField[];
   grid?: string;
   layout?: FormLayout;
@@ -544,7 +544,6 @@ export function MappedFormControl({
         )}
         {f.onClear && (
           <Button
-            type="button"
             variant="gray-ghost"
             size="icon-sm"
             aria-label="Clear field"
@@ -904,7 +903,6 @@ export function ConfirmationActions({
   return (
     <div className={cn("mt-3 flex justify-end gap-2", className)}>
       <Button
-        type="button"
         variant="gray-outline"
         onClick={onCancel}
         disabled={cancelDisabled}
@@ -912,12 +910,7 @@ export function ConfirmationActions({
       >
         {cancelLabel}
       </Button>
-      <Button
-        type="button"
-        onClick={onConfirm}
-        loading={busy}
-        disabled={confirmDisabled}
-      >
+      <Button onClick={onConfirm} loading={busy} disabled={confirmDisabled}>
         {busy ? busyLabel : confirmLabel}
       </Button>
     </div>

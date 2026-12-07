@@ -21,10 +21,9 @@ import { ACTION_VARIANTS, FOCUS_VISIBLE_VARIANTS } from "./variants.js";
 import type { ButtonVariant } from "./types.js";
 
 /*//////////////////////////////////////////////////
-CONFIG
+TYPES
 //////////////////////////////////////////////////*/
 
-const Tabs = TabsPrimitive.Root;
 /**
  * Radix tab-list container attributes plus the supported layout variants.
  */
@@ -33,6 +32,29 @@ type TabsListProps = React.ComponentPropsWithoutRef<
 > & {
   variant?: "default" | "line" | "dashboard-nav";
 };
+
+/**
+ * Tabs trigger button primitive.
+ *
+ */
+type TabActionVariant = ButtonVariant;
+
+/**
+ * Radix tab-trigger attributes plus action and selection variants.
+ */
+type TabsTriggerProps = React.ComponentPropsWithoutRef<
+  typeof TabsPrimitive.Trigger
+> & {
+  variant?: TabActionVariant | "dashboard-nav";
+  selection?: "none" | "surface" | "line";
+};
+
+
+/*//////////////////////////////////////////////////
+CONFIG
+//////////////////////////////////////////////////*/
+
+const Tabs = TabsPrimitive.Root;
 
 // hygiene-ignore single-use -- Keep renderTabsList as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the shared tab list and its selected navigation layout.
 /**
@@ -71,20 +93,6 @@ const TabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,
   TabsListProps
 >(renderTabsList);
-/**
- * Tabs trigger button primitive.
- *
- */
-type TabActionVariant = ButtonVariant;
-/**
- * Radix tab-trigger attributes plus action and selection variants.
- */
-type TabsTriggerProps = React.ComponentPropsWithoutRef<
-  typeof TabsPrimitive.Trigger
-> & {
-  variant?: TabActionVariant | "dashboard-nav";
-  selection?: "none" | "surface" | "line";
-};
 
 // hygiene-ignore single-use -- Keep renderTabsTrigger as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a tab button with action and selection treatments.
 /**

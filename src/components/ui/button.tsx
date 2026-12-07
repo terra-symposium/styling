@@ -28,6 +28,21 @@ import type {
 } from "./types.js";
 
 /*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
+/**
+ * Attributes and variant choices for an anchor styled to match buttons.
+ * The anchor defaults to the underline treatment.
+ */
+type ButtonLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  controlEnvironment?: "selected" | "available";
+};
+
+
+/*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
 
@@ -127,15 +142,6 @@ function ButtonRender(
 }
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(ButtonRender);
 
-/**
- * Attributes and variant choices for an anchor styled to match buttons.
- * The anchor defaults to the underline treatment.
- */
-type ButtonLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  controlEnvironment?: "selected" | "available";
-};
 
 // hygiene-ignore single-use -- Keep ButtonLinkRender as a named React component to preserve its identity. TSDoc: Renders an anchor using button variants and optional selected-state treatment.
 /**

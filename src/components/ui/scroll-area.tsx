@@ -15,7 +15,7 @@ import * as React from "react";
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
 
 /*//////////////////////////////////////////////////
-COMPONENTS
+TYPES
 //////////////////////////////////////////////////*/
 
 /**
@@ -26,6 +26,12 @@ COMPONENTS
 type ScrollAreaProps = React.ComponentPropsWithoutRef<
   typeof ScrollAreaPrimitive.Root
 > & { viewportClassName?: string };
+
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
 
 // hygiene-ignore single-use -- Keep renderScrollArea as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the scroll root, viewport, scrollbar, and corner together.
 /**

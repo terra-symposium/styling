@@ -11,6 +11,10 @@ IMPORTS
 import * as React from "react";
 import { DocsToolbarFrame } from "../../../../../src/components/docs/toolbar-frame.js";
 
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
 /**
  * Renders the docs toolbar frame component example.
  *

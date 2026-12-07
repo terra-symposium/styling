@@ -38,6 +38,52 @@ import type { SidebarCtxProps } from "./types.js";
 import type { VariantProps } from "class-variance-authority";
 
 /*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
+/**
+ * Props that configure sidebar placement, collapse behavior, and DOM attributes.
+ */
+type SidebarProps = React.ComponentProps<"div"> & {
+  side?: "left" | "right";
+  sticky?: boolean;
+  variant?: "sidebar" | "floating" | "inset";
+  collapsible?: "offcanvas" | "icon" | "none";
+};
+
+/**
+ * Props for a sidebar group text label that can render as a slotted child.
+ */
+type SidebarGroupLabelProps = React.ComponentProps<"div"> & {
+  asChild?: boolean;
+};
+
+/**
+ * Props for a secondary action button or slotted action in a sidebar group header.
+ */
+type SidebarGroupActionProps = React.ComponentProps<"button"> & {
+  asChild?: boolean;
+};
+
+/**
+ * Props for the primary sidebar link, including its collapsed tooltip.
+ */
+type SidebarMenuButtonProps = React.ComponentProps<"button"> & {
+  asChild?: boolean;
+  isActive?: boolean;
+  tooltip?: string | React.ComponentProps<typeof TooltipContent>;
+} & VariantProps<typeof sidebarMenuButtonVariants>;
+
+/**
+ * Props for an action displayed beside a sidebar menu button.
+ */
+type SidebarMenuActionProps = React.ComponentProps<"button"> & {
+  asChild?: boolean;
+  showOnHover?: boolean;
+};
+
+
+/*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
 
@@ -277,15 +323,6 @@ const SidebarProvider = React.forwardRef<
 >(SidebarProviderRender);
 SidebarProvider.displayName = "SidebarProvider";
 
-/**
- * Props that configure sidebar placement, collapse behavior, and DOM attributes.
- */
-type SidebarProps = React.ComponentProps<"div"> & {
-  side?: "left" | "right";
-  sticky?: boolean;
-  variant?: "sidebar" | "floating" | "inset";
-  collapsible?: "offcanvas" | "icon" | "none";
-};
 
 // hygiene-ignore single-use -- Keep SidebarRender as a named React component to preserve its identity. TSDoc: Renders the responsive sidebar surface for the current viewport.
 /**
@@ -831,12 +868,6 @@ const SidebarGroup = React.forwardRef<
 >(SidebarGroupRender);
 SidebarGroup.displayName = "SidebarGroup";
 
-/**
- * Props for a sidebar group text label that can render as a slotted child.
- */
-type SidebarGroupLabelProps = React.ComponentProps<"div"> & {
-  asChild?: boolean;
-};
 
 // hygiene-ignore single-use -- Keep SidebarGroupLabelRender as a named React component to preserve its identity. TSDoc: Renders a visible or slotted heading for a sidebar group.
 /**
@@ -880,12 +911,6 @@ const SidebarGroupLabel = React.forwardRef<
 >(SidebarGroupLabelRender);
 SidebarGroupLabel.displayName = "SidebarGroupLabel";
 
-/**
- * Props for a secondary action button or slotted action in a sidebar group header.
- */
-type SidebarGroupActionProps = React.ComponentProps<"button"> & {
-  asChild?: boolean;
-};
 
 // hygiene-ignore single-use -- Keep SidebarGroupActionRender as a named React component to preserve its identity. TSDoc: Renders a button or slotted action in a sidebar group header.
 /**
@@ -1053,14 +1078,6 @@ const sidebarMenuButtonVariants = cva(
   },
 );
 
-/**
- * Props for the primary sidebar link, including its collapsed tooltip.
- */
-type SidebarMenuButtonProps = React.ComponentProps<"button"> & {
-  asChild?: boolean;
-  isActive?: boolean;
-  tooltip?: string | React.ComponentProps<typeof TooltipContent>;
-} & VariantProps<typeof sidebarMenuButtonVariants>;
 
 // hygiene-ignore single-use -- Keep SidebarMenuButtonRender as a named React component to preserve its identity. TSDoc: Renders the primary button and optional collapsed-sidebar tooltip.
 /**
@@ -1127,13 +1144,6 @@ const SidebarMenuButton = React.forwardRef<
 >(SidebarMenuButtonRender);
 SidebarMenuButton.displayName = "SidebarMenuButton";
 
-/**
- * Props for an action displayed beside a sidebar menu button.
- */
-type SidebarMenuActionProps = React.ComponentProps<"button"> & {
-  asChild?: boolean;
-  showOnHover?: boolean;
-};
 
 // hygiene-ignore single-use -- Keep SidebarMenuActionRender as a named React component to preserve its identity. TSDoc: Renders a contextual action button alongside a sidebar menu item.
 /**

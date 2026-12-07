@@ -13,6 +13,10 @@ import * as React from "react";
 // DATA
 import * as UI from "../../../../../src/components/ui/index.js";
 
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
 // hygiene-ignore single-use -- Keep this named React component boundary in the eager demo registry; stable component identity preserves hook ownership and reconciliation state.
 /**
  * Renders the card component example.

@@ -3,6 +3,7 @@ name: ui
 description: Review Terra UI clarity, accessibility, and responsiveness.
 metadata:
   related-files:
+    - src/components/forms.tsx
     - src/components/ui/variants.ts
 skill: true
 ---
@@ -19,6 +20,171 @@ Use this skill for interface design, styling, interaction, and responsive review
 4. Use semantic controls and accessible names. Preserve keyboard order and visible focus.
 5. Check states, breakpoints, overflow, clipping, and content density.
 6. Verify the actual route in a browser when visual behavior matters. For Office templates, render every page or slide and check the file in a compatible editor.
+
+## Forms
+
+Use exactly one `MappedFormFields` instance for each complete form. Treat the form's user task and state boundary as the unit, not the number of visual sections, wrapper elements, dialogs, or conditional branches. Inventory every editable value in that form, then put every field into the one instance's `fields` array or `data.groups`. Do this when authoring new forms and when editing an existing form; do not leave an obvious opportunity for a later pass.
+
+### Decide what belongs to one form
+
+- Fields belong together when they edit one record or draft and are saved, submitted, or managed as one coherent task. A shared `<form>` is strong evidence, but a frameworkless editor can still have one logical form boundary.
+- Include fields across visual groups, accordions, tab panels, responsive layouts, and conditional sections when they belong to the same task. Their visibility does not create a new form.
+- Include custom inputs, selects, textareas, checkboxes, radios, sliders, and other editable controls. A control does not become exempt because it has specialized markup, its own wrapper, a custom callback, or a hidden accessible label.
+- Include a read-only `display` field when it is part of the same labelled field layout. Do not treat section headings, help text, or action buttons as fields just to put all dialog content inside the mapper.
+- Keep submit, cancel, reset, navigation, and secondary action buttons outside the `fields` array unless a button is itself an editable form control. Keep explanatory content outside the field list unless it is part of a field's label, description, helper, or custom control.
+- Use separate instances only for genuinely separate forms with independent state or submit/save boundaries, or for standalone controls that are not fields in a form. Record the boundary in code structure; do not split one form merely to obtain a different spacing or grid.
+
+### Choose `fields` or `data.groups`
+
+- Use `fields={[...]}` for a flat form. Put fields in the same order as their keyboard and reading order.
+- Use `data={{ groups: [...] }}` for titled or independently laid out sections of the same form. Each group still contributes to the one `MappedFormFields` instance. Use a group's `layout`, `grid`, and styling properties to arrange that section; do not make another instance for it.
+- `data` takes precedence over `fields` when both are supplied. Choose one representation so a reader can see the form's complete field inventory in one place.
+- For optional or mode-dependent controls, compose one array with conditional spreads. Keep mutually exclusive fields in the same array expression so the instance remains singular. Extract a typed field array when the conditional becomes hard to read.
+- Use `layout="contents"` when the surrounding component already owns the geometry and the mapped component's grid wrapper would add an unwanted layout layer. Set per-field `className` only when an individual field needs its own layout.
+
+```tsx
+<MappedFormFields
+  fields={[
+    {
+      type: "input",
+      name: "title",
+      label: "Title",
+      value: title,
+      onValueChange: setTitle,
+    },
+    {
+      type: "textarea",
+      name: "description",
+      label: "Description",
+      value: description,
+      onValueChange: setDescription,
+    },
+    ...(advanced
+      ? [
+          {
+            type: "select" as const,
+            name: "visibility",
+            label: "Visibility",
+            options,
+            value: visibility,
+            onValueChange: setVisibility,
+          },
+        ]
+      : []),
+  ]}
+/>
+```
+
+For titled sections, keep the same one-instance rule:
+
+```tsx
+<MappedFormFields
+  data={{
+    groups: [
+      { title: "Organisation", fields: organisationFields },
+      { title: "Access", fields: accessFields, layout: "inline" },
+    ],
+  }}
+/>
+```
+
+### Prefer mapped field types; preserve custom controls
+
+- Use the built-in field types (`input`, `select`, `textarea`, `checkbox`, `radio`, `slider`, or `display`) when their value and callback contract covers the control. Put labels, names, IDs, descriptions, errors, required state, disabled state, options, and values in the field object so the shared field layout can render them consistently.
+- Use a field's `control` for a specialized existing control, a React Hook Form registration, a ref, a compound widget, or an input with unusual markup/behavior that the built-in mapping cannot express. The field still belongs in the same `MappedFormFields` instance.
+- A custom `control` is rendered as supplied; `MappedFormControl` does not inject its computed `id`, `aria-*`, disabled state, or class names into that node. Pass those props explicitly to the custom control. This includes `id`, `aria-label` or `aria-labelledby`, `aria-describedby` when the field has description/error feedback, `aria-invalid`, and `disabled`. Set the field object's `id` to the same value so the mapped `<Label htmlFor>` is associated with a labelable control. For compound controls that are not labelable by HTML (such as a group root), connect the label with `aria-labelledby`. Preserve refs, validation wiring, event behavior, hydration attributes, and any visually necessary markup.
+- Do not pair a mapped label with a custom input whose `id` is missing or different. Do not add a second visible label inside the control. For a visually hidden but accessible label, use `labelClassName="sr-only"` and keep the label text in the field object.
+- When one field's custom rendering includes related display markup (for example, an editable title input that becomes a visible heading in read mode), keep that markup with that field's custom control. Do not split the input and its read-only display into separate mapped instances.
+- Field-level `className` styles the field layout wrapper. For a supplied custom `control`, style the actual control element directly; `controlClassName` is not automatically applied to the custom node.
+- `MappedFormFields` adds a field-layout wrapper around each control. Check the resulting DOM and spacing before removing surrounding markup: `layout="contents"` affects only the overall field-grid wrapper, while `fieldClassName` and each field's `className` affect field wrappers. Keep a wrapper only when it has a real layout, event, accessibility, or styling responsibility that cannot move to the mapped layout.
+
+```tsx
+<MappedFormFields
+  layout="contents"
+  fields={[
+    {
+      id: "docs-title",
+      label: "Title",
+      labelClassName: "sr-only",
+      className: "gap-0",
+      control: (
+        <>
+          <Input
+            id="docs-title"
+            value={draft.title}
+            onChange={(event) => updateTitle(event.currentTarget.value)}
+          />
+          {!editable && <h1>{draft.title}</h1>}
+        </>
+      ),
+    },
+    {
+      id: "docs-description",
+      label: "Description",
+      labelClassName: "sr-only",
+      className: "gap-0",
+      control: (
+        <Textarea
+          id="docs-description"
+          value={draft.description}
+          onChange={(event) => updateDescription(event.currentTarget.value)}
+        />
+      ),
+    },
+  ]}
+/>
+```
+
+### Audit existing forms completely
+
+For each form, inspect the opening form/dialog/editor boundary through its submit or save actions, including conditional branches and fields that appear far apart in the file. Compare every control against the mapped field definitions. Check for:
+
+1. More than one `MappedFormFields` instance inside the same form or task.
+2. Raw `Input`, `Textarea`, `Select`, checkbox, radio, or other editable control beside a mapped instance that belongs to the same form.
+3. Labels and controls split into separate wrappers, or labels that are not connected to the actual custom control ID.
+4. Repeated field layout wrappers that only exist because fields were split across instances.
+5. Conditional branches that render different mapped instances instead of conditionally composing fields/groups within one instance.
+6. Custom fields whose callbacks, refs, validation, disabled state, focus behavior, or read-only display would be lost by a mechanical conversion.
+
+Then consolidate the form to one instance while retaining field order, keyboard order, labels, errors, conditional visibility, field-specific layout, validation, refs, state updates, and save behavior. Review the rendered UI when layout or accessibility may change. Do not claim completion after searching only for existing `MappedFormFields` calls: inspect the raw controls and form boundaries too.
+
+### Valid separate instances
+
+Separate instances are correct when the controls are actually separate forms—for example, two independently submitted forms in one dialog—or when an isolated control such as a toolbar search input is not part of the edited record. Verify the independent task/state boundary before retaining multiple instances. Distinct visual sections, separate wrapper `<div>` elements, or conditional rendering alone are not sufficient reasons to split a form.
+
+These are not automatically form fields: a hidden native file input that launches an upload handler, a search box that only filters a result list, a rich-text/editor canvas with its own editing lifecycle, a navigation selector, or a toolbar command selector. Keep those controls in their owning interaction. A visible input in a dialog is still a form field when it edits the record or supplies the value submitted by that dialog; do not call a data field “search” to avoid mapping it. Keep actions such as upload, create, restore, save, reset, and cancel outside the field array.
+
+### Consolidate split instances
+
+This is an incomplete form: visual wrappers have caused two instances to represent one title-and-description task.
+
+```tsx
+<div>
+  <MappedFormFields fields={[{ type: 'input', name: 'title', label: 'Title', value: title }]} />
+</div>
+<div>
+  <MappedFormFields fields={[{ type: 'textarea', name: 'description', label: 'Description', value: description }]} />
+</div>
+```
+
+Keep both fields in one instance. Put layout on the mapped instance or individual field definitions, and use `layout="contents"` when an extra grid wrapper would interfere with the surrounding page layout:
+
+```tsx
+<MappedFormFields
+  layout="contents"
+  fields={[
+    { type: "input", name: "title", label: "Title", value: title },
+    {
+      type: "textarea",
+      name: "description",
+      label: "Description",
+      value: description,
+    },
+  ]}
+/>
+```
+
+Do not split one instance merely because a field is rendered in another component. Pass the field definitions down, or let the owning component provide a custom `control` inside the single instance at the form owner. Do not create nested `MappedFormFields` components or multiple calls in mutually exclusive branches for the same form.
 
 For Styling browser evidence follow [accessibility](references/browser-accessibility.md). For responsive layout changes, screenshot-led audits, and mobile review follow [responsive layout](references/responsive-layout.md). Identify the actual route, owning components, viewport matrix, and browser evidence before claiming visual completion; source checks alone cannot establish rendered geometry.
 
@@ -72,7 +238,7 @@ The canonical shared families in `variants.ts` are:
 4. Text tone, size, and weight; label typography and alignment.
 5. Focus-visible and disabled selector helpers; the interactive-control composition.
 6. Neutral overlay surface, shared motion, and Radix side positioning.
-7. Menu item intent, highlight, and indicator contracts shared by dropdown and context menus.
+7. Menu item variant, highlight, and indicator contracts shared by dropdown and context menus.
 
 A contract belongs in `variants.ts` only when multiple UI components actually consume it. Keep one-consumer variants in the component file. Examples include badge-only tones, button-group orientation, select-item padding, tooltip dimensions, and an auth input pattern.
 

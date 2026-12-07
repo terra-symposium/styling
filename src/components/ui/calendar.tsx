@@ -26,12 +26,18 @@ import { DayPicker } from "react-day-picker";
 import type { ButtonVariantProps, CompactSize } from "./types.js";
 import type { DayButton } from "react-day-picker";
 
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
 /**
  * DayPicker's component override map with optional entries made concrete.
  */
 type DayPickerComponents = NonNullable<
   React.ComponentProps<typeof DayPicker>["components"]
 >;
+
+
 
 // hygiene-ignore single-use -- Keep formatMonthDropdown as a named declaration so its authored TSDoc stays attached. TSDoc: Formats the month caption used by DayPicker's month dropdown.
 /**
@@ -44,6 +50,10 @@ type DayPickerComponents = NonNullable<
 function fmtMonthDropdown(date: Date): string {
   return date.toLocaleString("default", { month: "short" });
 }
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
 
 // hygiene-ignore single-use -- Keep CalendarRoot as a named React component to preserve its identity. TSDoc: Renders the DayPicker root with the shared calendar data slot.
 /**

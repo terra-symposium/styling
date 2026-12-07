@@ -320,7 +320,13 @@ function sharedClassContractsGenClasses(): void {
   assert.doesNotMatch(OVERLAY_SURFACE_VARIANTS(), /gray-outline|bg-gray/);
   hasClasses(OVERLAY_MOTION_VARIANTS(), "overlay motion");
   hasClasses(RADIX_SIDE_POSITION_VARIANTS(), "Radix side position");
-  hasClasses(menuItemVariants({ intent: "destructive" }), "menu item intent");
+  hasClasses(menuItemVariants({ variant: "destructive" }), "menu item variant");
+  assert.doesNotMatch(
+    src("src/components/ui/context-menu.tsx") +
+      src("src/components/ui/dropdown-menu.tsx"),
+    /\bintent\??:/,
+    "menu components should expose visual styling through variant",
+  );
   hasClasses(MENU_ITEM, "menu item highlight");
   hasClasses(MENU_ITEM_INDICATOR, "menu item indicator");
 }

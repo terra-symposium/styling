@@ -13,6 +13,10 @@ import * as React from "react";
 // DATA
 import * as UI from "../../../../../src/components/ui/index.js";
 
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
 /**
  * Renders the empty component example.
  *

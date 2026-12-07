@@ -70,6 +70,7 @@ const classes = {
 /**
  * Renders a context menu sub-trigger item with chevron indicator.
  * className: - Additional classes for the submenu trigger.
+ * variant: - Visual variant for the submenu trigger.
  * inset: - Whether the label aligns with inset menu items.
  * children: - Label content rendered before the chevron.
  *
@@ -81,19 +82,21 @@ const classes = {
 function CtxMenuSubTriggerRender(
   attrs: React.ComponentPropsWithoutRef<
     typeof ContextMenuPrimitive.SubTrigger
-  > & {
+  > &
+    VariantProps<typeof menuItemVariants> & {
     inset?: boolean;
   },
   ref: React.ForwardedRef<
     React.ElementRef<typeof ContextMenuPrimitive.SubTrigger>
   >,
 ): React.JSX.Element {
-  const { className, inset, children, ...otherProps } = attrs;
+  const { className, inset, variant, children, ...otherProps } = attrs;
   return (
     <ContextMenuPrimitive.SubTrigger
       ref={ref}
       className={cn(
         classes.item,
+        menuItemVariants({ variant }),
         "gap-2 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         "data-[state=open]:[&:not([data-highlighted])]:bg-primary-4",
         inset && "pl-8",
@@ -109,7 +112,8 @@ function CtxMenuSubTriggerRender(
 
 const CtxMenuSubTrigger = React.forwardRef<
   React.ElementRef<typeof ContextMenuPrimitive.SubTrigger>,
-  React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.SubTrigger> & {
+  React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.SubTrigger> &
+    VariantProps<typeof menuItemVariants> & {
     inset?: boolean;
   }
 >(CtxMenuSubTriggerRender);
@@ -193,7 +197,7 @@ const CtxMenuContent = React.forwardRef<
  * Renders an interactive context menu item.
  * className: - Additional classes for the menu item.
  * inset: - Whether the item aligns with an inset menu group.
- * intent: - Visual intent passed to the shared menu item variants.
+ * variant: - Visual variant passed to the shared menu item styles.
  *
  * @param attrs - Remaining Radix attributes forwarded to the primitive.
  * @param ref - Forwarded reference to the menu item.
@@ -205,13 +209,13 @@ function CtxMenuItemRender(
     VariantProps<typeof menuItemVariants> & { inset?: boolean },
   ref: React.ForwardedRef<React.ElementRef<typeof ContextMenuPrimitive.Item>>,
 ): React.JSX.Element {
-  const { className, inset, intent, ...otherProps } = attrs;
+  const { className, inset, variant, ...otherProps } = attrs;
   return (
     <ContextMenuPrimitive.Item
       ref={ref}
       className={cn(
         classes.item,
-        menuItemVariants({ intent }),
+        menuItemVariants({ variant }),
         "gap-2 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         inset && "pl-8",
         className,

@@ -22,7 +22,7 @@ import type { FieldValues } from "react-hook-form";
 import type { FormControlVariant, UiSize } from "./types.js";
 
 /*//////////////////////////////////////////////////
-COMPONENTS
+TYPES
 //////////////////////////////////////////////////*/
 
 /**
@@ -33,6 +33,12 @@ type TextareaProps = React.ComponentProps<"textarea"> & {
   size?: UiSize;
   setValueAs?: (val: string) => unknown;
 };
+
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
 
 // hygiene-ignore single-use -- Keep renderTextarea as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the textarea and adapts its callbacks to react-hook-form when a form is present.
 /**

@@ -25,6 +25,10 @@ const DrawerTrigger = DrawerPrimitive.Trigger;
 const DrawerPortal = DrawerPrimitive.Portal;
 const DrawerClose = DrawerPrimitive.Close;
 
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
 // hygiene-ignore single-use -- Keep DrawerOverlayRender as a named React component to preserve its identity. TSDoc: Renders the dimmed overlay behind an open drawer.
 /**
  * Renders the dimmed overlay behind an open drawer.
@@ -172,9 +176,6 @@ const DrawerDescription = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Description>
 >(DrawerDescriptionRender);
 
-/*//////////////////////////////////////////////////
-COMPONENTS
-//////////////////////////////////////////////////*/
 
 /**
  * Renders the drawer component root primitive.

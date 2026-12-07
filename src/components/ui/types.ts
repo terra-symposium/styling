@@ -17,7 +17,7 @@ import type { FieldPath, FieldValues } from "react-hook-form";
 import type { VariantProps } from "class-variance-authority";
 
 /*//////////////////////////////////////////////////
-COMPONENT CONTRACTS
+TYPES
 //////////////////////////////////////////////////*/
 
 // BUTTONS
@@ -40,10 +40,12 @@ export type ButtonVariant =
   | "authority"
   | "connection"
   | "drawer";
+
 /**
  * Alias used by component props named `buttonVariant`.
  */
 export type ButtonVariantProps = ButtonVariant;
+
 /**
  * Alias for the shared button contract used by button-adjacent controls.
  */
@@ -71,6 +73,7 @@ export type AnchorCardProps = {
   disabled?: boolean;
 } & CardBehaviorProps &
   React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+
 /**
  * Shared disclosure and composition options for card surfaces.
  */
@@ -82,6 +85,7 @@ type CardBehaviorProps = {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 };
+
 /**
  * Props for cards that render as a div or, when `href` is present, as an anchor.
  */
@@ -96,6 +100,7 @@ export type CardProps =
     } & CardBehaviorProps) &
       React.HTMLAttributes<HTMLDivElement> & { href?: never })
   | AnchorCardProps;
+
 /**
  * Props for the summary disclosure trigger inside a collapsible card.
  */
@@ -120,6 +125,7 @@ export type CardSummaryProps = Omit<React.ComponentProps<"button">, "size"> & {
  * Embla API exposed by the carousel hook.
  */
 export type CarouselApi = EmblaCarouselReact.UseEmblaCarouselType[1];
+
 /**
  * State and navigation helpers shared with carousel descendants.
  */
@@ -131,6 +137,7 @@ export type CarouselCtxProps = {
   canScrollPrev: boolean;
   canScrollNext: boolean;
 } & CarouselProps;
+
 /**
  * Embla options, axis choice, plugins, and API callback accepted by the carousel root.
  */
@@ -140,6 +147,7 @@ export type CarouselProps = {
   orientation?: "horizontal" | "vertical";
   setApi?: (api: CarouselApi) => void;
 };
+
 /**
  * Parameter tuple accepted by Embla's React hook.
  */
@@ -163,6 +171,7 @@ export type CommandDialogProps = DialogPrimitive.DialogProps & {
   size?: Size;
   className?: string;
 };
+
 /**
  * Cmd input attributes with controlled value, change, and clear handlers.
  */
@@ -182,10 +191,12 @@ export type FormFieldCtxVal<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 > = { name: TName };
+
 /**
  * Generated identifier used to associate a form item with its control and messages.
  */
 export type IdArgs = { id: string };
+
 /**
  * Shared input attributes with optional adornments, clearing, value conversion, and control styling.
  */
@@ -216,24 +227,23 @@ export type SidebarCtxProps = {
   toggleSidebar: () => void;
 };
 
-/*//////////////////////////////////////////////////
-STYLE CONTRACTS
-//////////////////////////////////////////////////*/
-
 // COLOR AND TREATMENT VARIANTS
 /**
  * Color/treatment variant alias used by feedback surfaces.
  */
 export type FeedbackTone = SurfaceMatrixVariant;
+
 /**
  * Bare colors and color variants supported by form controls.
  */
 export type FormControlVariant =
   UiColor | `${UiColor}-${Extract<UiType, "outline" | "ghost" | "tonal">}`;
+
 /**
  * Surface color/treatment combinations, excluding underline treatments.
  */
 export type SurfaceMatrixVariant = `${UiColor}-${Exclude<UiType, "underline">}`;
+
 /**
  * Surface choices including matrix variants and named semantic treatments.
  */
@@ -247,6 +257,7 @@ export type SurfaceVariant =
   | "info"
   | "success"
   | "warning";
+
 /**
  * Card color/treatment combinations exclude a default treatment; cards default to primary-tonal.
  */
@@ -259,6 +270,7 @@ export type CardVariant =
   | "info"
   | "success"
   | "warning";
+
 /**
  * Palette colors available to the shared UI style matrices.
  */
@@ -283,18 +295,22 @@ export type UiType =
  */
 export type ButtonSize =
   UiSize | "default" | "icon" | "icon-xs" | "icon-sm" | "icon-lg";
+
 /**
  * Shared size scale without the extra-large preset.
  */
 export type CompactSize = Exclude<Size, "xl">;
+
 /**
  * Select sizing; `default` inherits the size provided by the root select.
  */
 export type SelectSize = "default" | Size;
+
 /**
  * Alias for the shared UI size scale.
  */
 export type Size = UiSize;
+
 /**
  * Shared size presets for UI components.
  */

@@ -26,7 +26,7 @@ import { INTERACTIVE_CONTROL_VARIANTS } from "./variants.js";
 import type { FieldValues } from "react-hook-form";
 
 /*//////////////////////////////////////////////////
-COMPONENTS
+TYPES
 //////////////////////////////////////////////////*/
 
 /**
@@ -38,6 +38,12 @@ type CheckboxProps = React.ComponentPropsWithoutRef<
 > & {
   name?: string;
 };
+
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
 
 // hygiene-ignore single-use -- Keep updateCheckboxValue as a named declaration so its authored TSDoc stays attached. TSDoc: Writes a checkbox change to the form before notifying the caller.
 /**

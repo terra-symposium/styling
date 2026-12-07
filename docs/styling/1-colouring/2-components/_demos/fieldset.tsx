@@ -13,6 +13,10 @@ import * as React from "react";
 // DATA
 import * as UI from "../../../../../src/components/ui/index.js";
 
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
 // hygiene-ignore single-use -- The component demo loader discovers this file's default export dynamically. TSDoc: Renders a semantic group of related form controls.
 /**
  * Renders a semantic group of related form controls.

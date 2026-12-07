@@ -14,6 +14,10 @@ import { Trigger as AlertDialogTrigger } from "@radix-ui/react-alert-dialog";
 // DATA
 import * as UI from "../../../../../src/components/ui/index.js";
 
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
 /**
  * Renders the alert dialog component example.
  *

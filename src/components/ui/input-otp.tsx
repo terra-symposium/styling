@@ -16,7 +16,7 @@ import { CircleSolid as DotIcon } from "@carbon/icons-react";
 import { OTPInput, OTPInputContext } from "input-otp";
 
 /*//////////////////////////////////////////////////
-COMPONENTS
+TYPES
 //////////////////////////////////////////////////*/
 
 /**
@@ -25,6 +25,12 @@ COMPONENTS
 type InputOTPProps = React.ComponentPropsWithoutRef<typeof OTPInput> & {
   containerClassName?: string;
 };
+
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
 
 // hygiene-ignore single-use -- Keep renderInputOTP as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the one-time-password input with a shared container layout.
 /**

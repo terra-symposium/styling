@@ -21,6 +21,23 @@ import { SURFACE_VARIANTS } from "./variants.js";
 import type { VariantProps } from "class-variance-authority";
 
 /*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
+// VARIANT
+/**
+ * Content and accessibility properties accepted by each status alert.
+ */
+type AlertStatusProps = {
+  children?: React.ReactNode;
+  className?: string;
+  description?: React.ReactNode;
+  id?: string;
+  title?: React.ReactNode;
+};
+
+
+/*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
 
@@ -111,17 +128,6 @@ const AlertDescription = React.forwardRef(renderAlertDescription);
 HELPERS
 //////////////////////////////////////////////////*/
 
-// VARIANT
-/**
- * Content and accessibility properties accepted by each status alert.
- */
-type AlertStatusProps = {
-  children?: React.ReactNode;
-  className?: string;
-  description?: React.ReactNode;
-  id?: string;
-  title?: React.ReactNode;
-};
 
 /**
  * Builds a status-specific alert from the shared alert primitives.

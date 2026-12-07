@@ -120,80 +120,55 @@ export const INTERACTIVE_CONTROL_VARIANTS = cva(
 ACTION CONTRACTS
 //////////////////////////////////////////////////*/
 
+// prettier-ignore
 const ACTION_TREATMENT_VALS = flattenColorTypeGrid({
   primary: {
     saturated: "not-disabled:hover:bg-primary-10 bg-primary-9 text-white",
-    outline:
-      "not-disabled:hover:bg-primary-1 border border-primary-5 text-primary-12",
+    outline: "not-disabled:hover:bg-primary-1 border border-primary-5 text-primary-12",
     ghost: "enabled:hover:bg-primary-3",
-    tonal:
-      "not-disabled:hover:bg-primary-3 border border-primary-6 bg-primary-2 text-primary-12",
+    tonal: "not-disabled:hover:bg-primary-3 border border-primary-6 bg-primary-2 text-primary-12",
     underline: "p-0 enabled:hover:underline",
-    glass:
-      "border border-white/15 bg-primary-9/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-primary-9/50",
+    glass: "border border-white/15 bg-primary-9/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-primary-9/50",
   },
   secondary: {
-    saturated:
-      "not-disabled:hover:bg-secondary-10 border border-secondary-10 bg-secondary-9 text-white",
-    outline:
-      "not-disabled:hover:bg-secondary-2 border border-secondary-6 text-secondary-12",
+    saturated: "not-disabled:hover:bg-secondary-10 border border-secondary-10 bg-secondary-9 text-white",
+    outline: "not-disabled:hover:bg-secondary-2 border border-secondary-6 text-secondary-12",
     ghost: "enabled:hover:bg-secondary-3 text-secondary-11",
-    tonal:
-      "not-disabled:hover:bg-secondary-4 border border-secondary-6 bg-secondary-3 text-secondary-11",
+    tonal: "not-disabled:hover:bg-secondary-4 border border-secondary-6 bg-secondary-3 text-secondary-11",
     underline: "p-0 text-secondary-11 enabled:hover:underline",
-    glass:
-      "border border-white/15 bg-secondary-9/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-secondary-9/50",
+    glass: "border border-white/15 bg-secondary-9/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-secondary-9/50",
   },
   gray: {
-    saturated:
-      "not-disabled:hover:bg-gray-10 border border-gray-10 bg-gray-9 text-white",
+    saturated: "not-disabled:hover:bg-gray-10 border border-gray-10 bg-gray-9 text-white",
     outline: "not-disabled:hover:bg-gray-2 border border-gray-6 text-gray-12",
     ghost: "enabled:hover:bg-gray-2 text-gray-12",
-    tonal:
-      "not-disabled:hover:bg-gray-3 border border-gray-6 bg-gray-2 text-gray-12",
+    tonal: "not-disabled:hover:bg-gray-3 border border-gray-6 bg-gray-2 text-gray-12",
     underline: "p-0 text-gray-11 enabled:hover:underline",
-    glass:
-      "border border-white/15 bg-gray-9/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-gray-9/50",
+    glass: "border border-white/15 bg-gray-9/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-gray-9/50",
   },
   destructive: {
-    saturated:
-      "not-disabled:hover:bg-rose-600/90 border border-rose-700 bg-rose-600 text-white dark:border-rose-800 dark:bg-rose-900 dark:hover:bg-rose-900/90",
-    outline:
-      "not-disabled:hover:bg-rose-50 border border-rose-700 text-rose-700 dark:hover:bg-rose-950",
-    ghost:
-      "text-red-600 enabled:hover:bg-red-200 dark:enabled:hover:bg-red-800",
-    tonal:
-      "not-disabled:hover:bg-rose-100 border border-rose-700/30 bg-rose-50 text-rose-900 dark:bg-rose-950/60 dark:text-rose-100",
+    saturated: "not-disabled:hover:bg-rose-600/90 border border-rose-700 bg-rose-600 text-white dark:border-rose-800 dark:bg-rose-900 dark:hover:bg-rose-900/90",
+    outline: "not-disabled:hover:bg-rose-50 border border-rose-700 text-rose-700 dark:hover:bg-rose-950",
+    ghost: "text-red-600 enabled:hover:bg-red-200 dark:enabled:hover:bg-red-800",
+    tonal: "not-disabled:hover:bg-rose-100 border border-rose-700/30 bg-rose-50 text-rose-900 dark:bg-rose-950/60 dark:text-rose-100",
     underline: "p-0 text-red-600 enabled:hover:underline",
-    glass:
-      "border border-white/15 bg-rose-700/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-rose-700/50",
+    glass: "border border-white/15 bg-rose-700/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-rose-700/50",
   },
   success: {
-    saturated:
-      "not-disabled:hover:bg-emerald-800 border border-emerald-700 bg-emerald-700 text-white",
-    outline:
-      "not-disabled:hover:bg-emerald-50 border border-emerald-700 text-emerald-800 dark:border-emerald-500 dark:text-emerald-300 dark:hover:bg-emerald-950",
-    ghost:
-      "text-emerald-800 enabled:hover:bg-emerald-50 dark:text-emerald-300 dark:enabled:hover:bg-emerald-950",
-    tonal:
-      "not-disabled:hover:bg-emerald-100 border border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100",
-    underline:
-      "p-0 text-emerald-800 enabled:hover:underline dark:text-emerald-300",
-    glass:
-      "border border-white/15 bg-emerald-700/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-emerald-700/50",
+    saturated: "not-disabled:hover:bg-emerald-800 border border-emerald-700 bg-emerald-700 text-white",
+    outline: "not-disabled:hover:bg-emerald-50 border border-emerald-700 text-emerald-800 dark:border-emerald-500 dark:text-emerald-300 dark:hover:bg-emerald-950",
+    ghost: "text-emerald-800 enabled:hover:bg-emerald-50 dark:text-emerald-300 dark:enabled:hover:bg-emerald-950",
+    tonal: "not-disabled:hover:bg-emerald-100 border border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100",
+    underline: "p-0 text-emerald-800 enabled:hover:underline dark:text-emerald-300",
+    glass: "border border-white/15 bg-emerald-700/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-emerald-700/50",
   },
   caution: {
-    saturated:
-      "not-disabled:hover:bg-amber-800 border border-amber-700 bg-amber-700 text-white",
-    outline:
-      "not-disabled:hover:bg-amber-50 border border-amber-700 text-amber-800 dark:border-amber-500 dark:text-amber-300 dark:hover:bg-amber-950",
-    ghost:
-      "text-amber-800 enabled:hover:bg-amber-50 dark:text-amber-300 dark:enabled:hover:bg-amber-950",
-    tonal:
-      "not-disabled:hover:bg-amber-100 border border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100",
+    saturated: "not-disabled:hover:bg-amber-800 border border-amber-700 bg-amber-700 text-white",
+    outline: "not-disabled:hover:bg-amber-50 border border-amber-700 text-amber-800 dark:border-amber-500 dark:text-amber-300 dark:hover:bg-amber-950",
+    ghost: "text-amber-800 enabled:hover:bg-amber-50 dark:text-amber-300 dark:enabled:hover:bg-amber-950",
+    tonal: "not-disabled:hover:bg-amber-100 border border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100",
     underline: "p-0 text-amber-800 enabled:hover:underline dark:text-amber-300",
-    glass:
-      "border border-white/15 bg-amber-700/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-amber-700/50",
+    glass: "border border-white/15 bg-amber-700/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-amber-700/50",
   },
 } satisfies Record<
   UiColor,
@@ -242,6 +217,7 @@ export const ACTION_VARIANTS = cva(ACTION_BASE, {
   variants: {
     variant: {
       ...ACTION_MATRIX_VALS,
+      // prettier-ignore
       ...({
         default: ACTION_MATRIX_VALS.primary,
         secondary: ACTION_MATRIX_VALS.secondary,
@@ -251,44 +227,36 @@ export const ACTION_VARIANTS = cva(ACTION_BASE, {
         tonal: ACTION_MATRIX_VALS["primary-tonal"],
         "ghost-destructive": ACTION_MATRIX_VALS["destructive-ghost"],
         underline: ACTION_MATRIX_VALS["primary-underline"],
-        "dashboard-nav":
-          "data-[state=active]:text-primary-9 min-h-14 rounded-none border-0 bg-transparent text-[0.93rem] font-semibold tracking-[-0.01em] text-white/80 hover:bg-transparent hover:text-white/95",
+        "dashboard-nav": "data-[state=active]:text-primary-9 min-h-14 rounded-none border-0 bg-transparent text-[0.93rem] font-semibold tracking-[-0.01em] text-white/80 hover:bg-transparent hover:text-white/95",
         plain: "bg-transparent text-primary-12 hover:underline",
         authority: "bg-primary-12 text-primary-1 hover:bg-primary-10",
-        connection:
-          "rounded-lg border border-primary-12/15 px-4 py-2 text-sm font-semibold text-primary-12 hover:border-primary-5 hover:text-primary-10",
-        drawer:
-          "group flex min-h-16 w-full items-start justify-start gap-3 rounded-lg px-3 py-3 text-left whitespace-normal hover:bg-primary-3 hover:text-primary-12",
+        connection: "rounded-lg border border-primary-12/15 px-4 py-2 text-sm font-semibold text-primary-12 hover:border-primary-5 hover:text-primary-10",
+        drawer: "group flex min-h-16 w-full items-start justify-start gap-3 rounded-lg px-3 py-3 text-left whitespace-normal hover:bg-primary-3 hover:text-primary-12",
       } as const),
     },
     size: ACTION_SIZE_VALS,
   },
   defaultVariants: { variant: "primary", size: "md" },
 });
+// prettier-ignore
 const TOGGLE_SELECTED_COLORS: Record<UiColor, string> = {
   primary: "data-[state=on]:bg-primary-4 data-[state=on]:text-primary-12",
   secondary: "data-[state=on]:bg-secondary-4 data-[state=on]:text-secondary-12",
   gray: "data-[state=on]:bg-gray-3 data-[state=on]:text-gray-12",
-  destructive:
-    "data-[state=on]:bg-rose-100 data-[state=on]:text-rose-900 dark:data-[state=on]:bg-rose-950 dark:data-[state=on]:text-rose-100",
-  success:
-    "data-[state=on]:bg-emerald-100 data-[state=on]:text-emerald-900 dark:data-[state=on]:bg-emerald-950 dark:data-[state=on]:text-emerald-100",
-  caution:
-    "data-[state=on]:bg-amber-100 data-[state=on]:text-amber-900 dark:data-[state=on]:bg-amber-950 dark:data-[state=on]:text-amber-100",
+  destructive: "data-[state=on]:bg-rose-100 data-[state=on]:text-rose-900 dark:data-[state=on]:bg-rose-950 dark:data-[state=on]:text-rose-100",
+  success: "data-[state=on]:bg-emerald-100 data-[state=on]:text-emerald-900 dark:data-[state=on]:bg-emerald-950 dark:data-[state=on]:text-emerald-100",
+  caution: "data-[state=on]:bg-amber-100 data-[state=on]:text-amber-900 dark:data-[state=on]:bg-amber-950 dark:data-[state=on]:text-amber-100",
 };
 const toggleMatrixVals: Record<string, string> = {};
+// prettier-ignore
 for (const [variant, className] of Object.entries(ACTION_MATRIX_VALS)) {
   if (variant.endsWith("-underline")) continue;
   let color: UiColor = "primary";
-  if (variant === "ghost-destructive" || variant.startsWith("destructive"))
-    color = "destructive";
-  else if (variant === "secondary" || variant.startsWith("secondary"))
-    color = "secondary";
+  if (variant === "ghost-destructive" || variant.startsWith("destructive")) color = "destructive";
+  else if (variant === "secondary" || variant.startsWith("secondary")) color = "secondary";
   else if (variant === "gray" || variant.startsWith("gray")) color = "gray";
-  else if (variant === "success" || variant.startsWith("success"))
-    color = "success";
-  else if (variant === "caution" || variant.startsWith("caution"))
-    color = "caution";
+  else if (variant === "success" || variant.startsWith("success")) color = "success";
+  else if (variant === "caution" || variant.startsWith("caution")) color = "caution";
   toggleMatrixVals[variant] = cn(className, TOGGLE_SELECTED_COLORS[color]);
 }
 const TOGGLE_MATRIX_VALS = toggleMatrixVals as Record<
@@ -573,13 +541,13 @@ export const RADIX_SIDE_POSITION_VARIANTS = cva(
  */
 export const menuItemVariants = cva("", {
   variants: {
-    intent: {
+    variant: {
       default: "",
       destructive:
         "text-red-600 data-[highlighted]:bg-red-100/80 dark:text-red-400 dark:data-[highlighted]:bg-red-950 dark:data-[highlighted]:text-red-100",
     },
   },
-  defaultVariants: { intent: "default" },
+  defaultVariants: { variant: "default" },
 });
 /**
  * Shared highlighted state for menu items.

@@ -23,12 +23,8 @@ import {
 } from "./variants.js";
 
 /*//////////////////////////////////////////////////
-CONFIG
+TYPES
 //////////////////////////////////////////////////*/
-
-const Popover = PopoverPrimitive.Root;
-const PopoverTrigger = PopoverPrimitive.Trigger;
-const PopoverPortal = createTerraPortal(PopoverPrimitive.Portal);
 
 /**
  * Props accepted by the styled Radix floating popover content panel.
@@ -36,6 +32,16 @@ const PopoverPortal = createTerraPortal(PopoverPrimitive.Portal);
 type PopoverContentProps = React.ComponentPropsWithoutRef<
   typeof PopoverPrimitive.Content
 >;
+
+
+/*//////////////////////////////////////////////////
+CONFIG
+//////////////////////////////////////////////////*/
+
+const Popover = PopoverPrimitive.Root;
+const PopoverTrigger = PopoverPrimitive.Trigger;
+const PopoverPortal = createTerraPortal(PopoverPrimitive.Portal);
+
 
 /**
  * Prevents content scrolling from reaching a parent scroll container.

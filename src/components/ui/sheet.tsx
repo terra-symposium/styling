@@ -32,6 +32,10 @@ const Sheet = SheetPrimitive.Root;
 const SheetTrigger = SheetPrimitive.Trigger;
 const SheetPortal = createTerraPortal(SheetPrimitive.Portal);
 
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
 // hygiene-ignore single-use -- Keep SheetOverlayRender as a named React component to preserve its identity. TSDoc: Renders the dimmed backdrop behind a sheet dialog.
 /**
  * Renders the dimmed backdrop behind a sheet dialog.

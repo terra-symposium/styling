@@ -19,20 +19,10 @@ import PptxGenJS from "pptxgenjs";
 
 // TYPES
 import type { TerraDocumentBrand, TerraDocumentBrandOptions } from "./theme.js";
-/**
- * Creates the pattern used to split a six-digit hex color into RGB pairs.
- *
- * @return A global pattern matching each two-character channel.
- */
-const G_REGEX = () => /../g;
-const BTYPE_REGEX = /\btype="[^"]*"/;
-/**
- * Creates the matcher for complete DrawingML shape elements.
- *
- * @return A global pattern matching each `p:sp` element.
- */
-const P_SP_S_S_P_SP_G_REGEX = () => /<p:sp>[\s\S]*?<\/p:sp>/g;
-const PPT_SLIDES_SLIDE_D_XML_REGEX = /^ppt\/slides\/slide\d+\.xml$/;
+
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
 
 /**
  * Minimal slide surface consumed by the Terra presentation builder.
@@ -52,6 +42,7 @@ type TerraSlide = {
     opts: Record<string, unknown>,
   ) => void;
 };
+
 /**
  * Minimal PptxGenJS API surface used by the presentation builder.
  */
@@ -68,6 +59,7 @@ type TerraPresentation = {
   defineSlideMaster: (props: Record<string, unknown>) => void;
   writeFile: (opts: { fileName: string }) => Promise<string>;
 };
+
 /**
  * Title, subtitle, and brand settings for the editable slide-deck template.
  */
@@ -80,6 +72,22 @@ export type PresentationTemplateOptions = {
   showcase?: boolean;
   brand?: TerraDocumentBrandOptions;
 };
+
+/**
+ * Creates the pattern used to split a six-digit hex color into RGB pairs.
+ *
+ * @return A global pattern matching each two-character channel.
+ */
+const G_REGEX = () => /../g;
+const BTYPE_REGEX = /\btype="[^"]*"/;
+/**
+ * Creates the matcher for complete DrawingML shape elements.
+ *
+ * @return A global pattern matching each `p:sp` element.
+ */
+const P_SP_S_S_P_SP_G_REGEX = () => /<p:sp>[\s\S]*?<\/p:sp>/g;
+const PPT_SLIDES_SLIDE_D_XML_REGEX = /^ppt\/slides\/slide\d+\.xml$/;
+
 
 /*//////////////////////////////////////////////////
 PRESENTATION HELPERS

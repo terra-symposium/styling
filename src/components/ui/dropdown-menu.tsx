@@ -194,13 +194,12 @@ const DropdownMenuContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
 >(DropdownMenuContentRender);
 
-// hygiene-ignore single-use -- Keep DropdownMenuItemRender as a named declaration so its authored TSDoc stays attached. TSDoc: Renders an actionable menu item with shared intent variants.
+// hygiene-ignore single-use -- Keep DropdownMenuItemRender as a named declaration so its authored TSDoc stays attached. TSDoc: Renders an actionable menu item with shared visual variants.
 /**
- * Renders an actionable menu item with shared intent variants.
+ * Renders an actionable menu item with shared visual variants.
  * className: - Additional classes for the menu item.
  * inset: - Whether the item aligns with an inset menu group.
- * intent: - Shared visual intent for the item.
- * variant: - Optional destructive appearance shortcut.
+ * variant: - Visual variant for the menu item.
  *
  * @param attrs - Remaining Radix attributes forwarded to the primitive.
  * @param ref - Forwarded reference to the Radix menu item.
@@ -209,21 +208,16 @@ const DropdownMenuContent = React.forwardRef<
  */
 function DropdownMenuItemRender(
   attrs: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> &
-    VariantProps<typeof menuItemVariants> & {
-      inset?: boolean;
-      variant?: "destructive";
-    },
+    VariantProps<typeof menuItemVariants> & { inset?: boolean },
   ref: React.ForwardedRef<React.ElementRef<typeof DropdownMenuPrimitive.Item>>,
 ): React.JSX.Element {
-  const { className, inset, intent, variant, ...otherProps } = attrs;
+  const { className, inset, variant, ...otherProps } = attrs;
   return (
     <DropdownMenuPrimitive.Item
       ref={ref}
       className={cn(
         classes.item,
-        menuItemVariants({
-          intent: variant === "destructive" ? "destructive" : intent,
-        }),
+        menuItemVariants({ variant }),
         "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         inset && "pl-8",
         className,
@@ -236,10 +230,7 @@ function DropdownMenuItemRender(
 const DropdownMenuItem = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> &
-    VariantProps<typeof menuItemVariants> & {
-      inset?: boolean;
-      variant?: "destructive";
-    }
+    VariantProps<typeof menuItemVariants> & { inset?: boolean }
 >(DropdownMenuItemRender);
 
 // hygiene-ignore single-use -- Keep DropdownMenuCheckboxItemRender as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a toggleable checkbox and its selected indicator.

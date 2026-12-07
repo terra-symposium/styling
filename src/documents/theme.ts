@@ -13,6 +13,10 @@ import { colors, invert } from "../lib/hue.js";
 // TYPES
 import type { ColorScales } from "../lib/types.js";
 
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
 /**
  * Public colors intentionally name the same roles used by Styling's UI palette.
  */
@@ -74,6 +78,11 @@ export type TerraDocumentBrand = {
   scales: DocumentColorScales;
   fonts: { display: string; body: string };
 };
+
+
+
+
+
 
 /*//////////////////////////////////////////////////
 PALETTE HELPERS

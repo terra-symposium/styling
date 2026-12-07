@@ -198,12 +198,7 @@ function renderInput(
         </span>
       )}
       {onClear && String(val ?? "").trim() && (
-        <Button
-          type="button"
-          variant="gray-ghost"
-          size="sm"
-          onClick={clearInput}
-        >
+        <Button variant="gray-ghost" size="sm" onClick={clearInput}>
           Clear
         </Button>
       )}

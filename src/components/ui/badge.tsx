@@ -20,10 +20,16 @@ import { FOCUS_VISIBLE_VARIANTS, SURFACE_VARIANTS } from "./variants.js";
 
 // TYPES
 import type { SurfaceMatrixVariant, UiColor, UiSize } from "./types.js";
+
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
 /**
  * Surface and solid-color variants accepted by the shared Badge component.
  */
 type BadgeVariant = SurfaceMatrixVariant | `${UiColor}-default`;
+
 const BADGE_COLORS: readonly UiColor[] = [
   "primary",
   "secondary",
@@ -60,6 +66,10 @@ export const BADGE_VARIANT_VALUES = badgeVariantVals;
 
 /*//////////////////////////////////////////////////
 COMPONENT
+//////////////////////////////////////////////////*/
+
+/*//////////////////////////////////////////////////
+COMPONENTS
 //////////////////////////////////////////////////*/
 
 /**

@@ -17,6 +17,23 @@ import React from "react";
 import type { JSX, Key, ReactNode } from "react";
 
 /*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
+// METRIC GRID
+/**
+ * One label and value in a shared semantic metric grid.
+ */
+export type MetricGridItem = {
+  label: string;
+  value: ReactNode;
+  itemClassName?: string;
+  labelClassName?: string;
+  valueClassName?: string;
+};
+
+
+/*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
 
@@ -60,17 +77,6 @@ export function MappedList<T>({
   );
 }
 
-// METRIC GRID
-/**
- * One label and value in a shared semantic metric grid.
- */
-export type MetricGridItem = {
-  label: string;
-  value: ReactNode;
-  itemClassName?: string;
-  labelClassName?: string;
-  valueClassName?: string;
-};
 
 /**
  * Renders metric data as a description list with shared item, label, and value styling.

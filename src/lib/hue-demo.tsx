@@ -17,17 +17,11 @@ import { Button, Label, Slider, Switch } from "../components/ui/index.js";
 
 // TYPES
 import type { ColorGenOpts } from "./types.js";
-const GRID_GAP_2_CLASS = "grid gap-2";
-const FONT_MEDIUM_TEXT_PRIMARY_12_CLASS = "font-medium text-primary-12";
 
-const STEPS = Array.from({ length: 12 }, (_, i) => i + 1);
-export const DEFAULT_HUE_DEMO_OPTS: Required<ColorGenOpts> = {
-  accentLightness: 0.5,
-  accentChroma: 0.075,
-  hueAvoidanceShift: 60,
-  hoverLightnessShift: 0.03,
-  hoverChromaMultiplier: 0.93,
-};
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
 /**
  * Required color-generation settings used by the hue demo.
  */
@@ -44,6 +38,33 @@ export type HueDemoPreviewProps = {
   compact?: boolean;
   className?: string;
 };
+
+/**
+ * Optional controlled value, callback, and layout settings for the standalone hue demo.
+ */
+export type HueDemoProps = {
+  hue?: number;
+  onHueChange?: (hue: number) => void;
+  compact?: boolean;
+  className?: string;
+};
+
+const GRID_GAP_2_CLASS = "grid gap-2";
+const FONT_MEDIUM_TEXT_PRIMARY_12_CLASS = "font-medium text-primary-12";
+
+const STEPS = Array.from({ length: 12 }, (_, i) => i + 1);
+export const DEFAULT_HUE_DEMO_OPTS: Required<ColorGenOpts> = {
+  accentLightness: 0.5,
+  accentChroma: 0.075,
+  hueAvoidanceShift: 60,
+  hoverLightnessShift: 0.03,
+  hoverChromaMultiplier: 0.93,
+};
+
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
 
 /**
  * The Website palette preview, shared with the Styling documentation. Controls belong outside this preview.
@@ -128,7 +149,7 @@ export function HueDemoPreview({
             return (
               <Button
                 key={key}
-                type="button"
+
                 variant="primary-ghost"
                 size="sm"
                 className="h-auto min-w-0 w-full flex-col items-stretch gap-1 rounded-md p-1 text-left font-normal"
@@ -190,15 +211,6 @@ export function HueDemoPreview({
   );
 }
 
-/**
- * Optional controlled value, callback, and layout settings for the standalone hue demo.
- */
-export type HueDemoProps = {
-  hue?: number;
-  onHueChange?: (hue: number) => void;
-  compact?: boolean;
-  className?: string;
-};
 
 /**
  * Standalone docs demo: palette preview followed by its controls. The hue themes the whole page.
@@ -302,7 +314,6 @@ export function HueDemo({
           <Label>Appearance</Label>
           <div className="flex gap-2" role="group" aria-label="Appearance">
             <Button
-              type="button"
               size="sm"
               variant={
                 appearance === "light" ? "primary-tonal" : "primary-ghost"
@@ -314,7 +325,6 @@ export function HueDemo({
               Light
             </Button>
             <Button
-              type="button"
               size="sm"
               variant={
                 appearance === "dark" ? "primary-tonal" : "primary-ghost"

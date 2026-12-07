@@ -223,7 +223,7 @@ function CardRender(
           <CollapsibleTrigger asChild>
             <Button
               {...triggerProps}
-              type="button"
+
               variant={
                 summaryButtonVariant ??
                 CARD_SUMMARY_VARIANTS[summaryVariant].buttonVariant

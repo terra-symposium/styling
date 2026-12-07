@@ -19,6 +19,16 @@ import plugin from "tailwindcss/plugin.js";
 import type { Config } from "tailwindcss";
 
 /*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
+/**
+ * Theme resolver passed to computed min-width and typography extensions.
+ */
+type ThemeExtOpts = { theme: (path: string) => unknown };
+
+
+/*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
 
@@ -66,10 +76,6 @@ function makeOpacityColors(
   return colors;
 }
 
-/**
- * Theme resolver passed to computed min-width and typography extensions.
- */
-type ThemeExtOpts = { theme: (path: string) => unknown };
 
 // hygiene-ignore single-use -- Keep minWidthFromTheme as a named declaration so its authored TSDoc stays attached. TSDoc: Returns the shared maximum-width scale for Tailwind's min-width extension.
 /**

@@ -22,7 +22,9 @@ import type {
   ReactNode,
 } from "react";
 
-const SPEEDS = [0.86, 1.08, 0.93, 1.17, 0.98, 1.12, 0.9, 1.04];
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
 
 /**
  * Configuration for repeated text, animation, interaction, and responsive row layout.
@@ -52,6 +54,14 @@ export type MarqueeProps = {
    */
   randomizeDelay?: boolean;
 };
+
+
+const SPEEDS = [0.86, 1.08, 0.93, 1.17, 0.98, 1.12, 0.9, 1.04];
+
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
 
 /**
  * Repeats text in animated rows, with optional pointer pause and auto sizing.

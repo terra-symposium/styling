@@ -143,7 +143,6 @@ function renderCmdInput(
       />
       {canClear && (
         <button
-          type="button"
           onClick={onClear}
           className="absolute right-3 rounded-full p-1 text-primary-11 hover:bg-primary-5 hover:text-primary-12 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-9"
           aria-label="Clear search query"

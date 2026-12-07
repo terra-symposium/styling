@@ -144,6 +144,10 @@ function resetApplyHueGlobals(): void {
   Reflect.deleteProperty(globalThis, "HTMLElement");
 }
 
+/*//////////////////////////////////////////////////
+TESTS
+//////////////////////////////////////////////////*/
+
 // hygiene-ignore single-use -- Keep describeColorUtilities as a named declaration so its authored TSDoc stays attached. TSDoc: Registers focused tests for hue derivation, scale generation, and application.
 /**
  * Registers focused tests for hue derivation, scale generation, and application.
@@ -467,8 +471,5 @@ function applyHueWithoutDoc(): void {
   applyHue(180);
 }
 
-/*//////////////////////////////////////////////////
-TESTS
-//////////////////////////////////////////////////*/
 
 describe("color utilities", describeColorUtilities);

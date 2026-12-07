@@ -21,13 +21,19 @@ import { View as ViewIcon, ViewOff as ViewOffIcon } from "@carbon/icons-react";
 import type { InputProps } from "./types.js";
 
 /*//////////////////////////////////////////////////
-COMPONENTS
+TYPES
 //////////////////////////////////////////////////*/
 
 /**
  * Native input props accepted by the password field, excluding its fixed type.
  */
 type PasswordInputProps = Omit<InputProps, "type">;
+
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
 
 // hygiene-ignore single-use -- Keep renderPasswordInput as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a password input and its accessible visibility toggle.
 /**
@@ -79,7 +85,7 @@ function renderPasswordInput(
         className="absolute right-1 size-8 text-primary-11 hover:text-primary-12"
         onClick={toggleVisibility}
         title={label}
-        type="button"
+
         variant="ghost"
         size="icon-sm"
       >

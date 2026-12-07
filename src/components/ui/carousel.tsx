@@ -28,6 +28,11 @@ LOCAL TYPES
 
 const CarouselCtx = React.createContext<CarouselCtxProps | null>(null);
 CarouselCtx.displayName = "CarouselContext";
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
 // hygiene-ignore single-use -- Keep CarouselRender as a named React component to preserve its identity. TSDoc: Renders an accessible Embla carousel and publishes its navigation state.
 /**
  * Renders an accessible Embla carousel and publishes its navigation state.
@@ -373,9 +378,6 @@ const CarouselNext = React.forwardRef<
   React.ComponentProps<typeof Button>
 >(renderCarouselNext);
 
-/*//////////////////////////////////////////////////
-COMPONENTS
-//////////////////////////////////////////////////*/
 
 /**
  * Shared hook for accessing the current carousel context.

@@ -17,6 +17,11 @@ import ExcelJS from "exceljs";
 
 // TYPES
 import type { TerraDocumentBrandOptions } from "./theme.js";
+
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
 /**
  * Workbook title and Terra brand settings for a generated spreadsheet.
  */
@@ -24,6 +29,7 @@ export type SpreadsheetTemplateOptions = {
   title?: string;
   brand?: TerraDocumentBrandOptions;
 };
+
 /**
  * Cell values keyed by worksheet name and address for template customization.
  */
@@ -31,6 +37,7 @@ export type SpreadsheetCellEdits = Record<
   string,
   Record<string, string | number | boolean | Date | null>
 >;
+
 
 /*//////////////////////////////////////////////////
 SPREADSHEET TEMPLATE

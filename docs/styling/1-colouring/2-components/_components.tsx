@@ -19,6 +19,16 @@ import * as React from "react";
 import * as UI from "../../../../src/components/ui/index.js";
 
 /*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
+/**
+ * Component slugs generated from the public Styling API reference.
+ */
+type CompSlug = keyof typeof componentTsDocs;
+
+
+/*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
 
@@ -27,10 +37,6 @@ const NUMBER_REGEX = /number/;
 const BORDER_P_1_CLASS = "border p-1";
 const GRID_GAP_3_CLASS = "grid gap-3";
 
-/**
- * Component slugs generated from the public Styling API reference.
- */
-type CompSlug = keyof typeof componentTsDocs;
 
 const GROUP_ORDER = [
   "Actions and forms",
@@ -116,6 +122,10 @@ const DEMO_REGISTRY = Object.fromEntries(
     code: string;
   }
 >;
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
 
 /**
  * A compact index; interactive examples and API details live on each component page.
@@ -739,7 +749,7 @@ export function ComponentReference({
                           <UI.Button
                             variant="underline"
                             size="sm"
-                            type="button"
+
                             className="w-fit"
                             onClick={() => {
                               onTgtMemberChange(member.name);

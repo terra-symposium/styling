@@ -280,4 +280,9 @@ const RadioGroupIndicator = Object.assign(
 RadioGroup.displayName = "RadioGroup";
 RadioGroupItem.displayName = "RadioGroupItem";
 RadioGroupCard.displayName = "RadioGroupCard";
+/**
+ * @docsId radio-group
+ * @docsUseWhen Use for one choice from a small set; label the group and each option.
+ * @docsDont Avoid independent radio buttons without group navigation; use RadioGroup for its shared styling and behavior.
+ */
 export { RadioGroup, RadioGroupItem, RadioGroupCard, RadioGroupIndicator };

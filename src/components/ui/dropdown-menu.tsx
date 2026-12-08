@@ -424,6 +424,11 @@ DropdownMenuContent.displayName = "DropdownMenuContent";
 DropdownMenuItem.displayName = "DropdownMenuItem";
 DropdownMenuLabel.displayName = "DropdownMenuLabel";
 DropdownMenuSeparator.displayName = "DropdownMenuSeparator";
+/**
+ * @docsId dropdown-menu
+ * @docsUseWhen Group related actions and keep destructive choices clearly named.
+ * @docsDont Avoid positioned clickable divs under a trigger; use DropdownMenu for its shared styling and behavior.
+ */
 export {
   DropdownMenu,
   DropdownMenuTrigger,

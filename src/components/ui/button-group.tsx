@@ -72,4 +72,9 @@ function ButtonGroup({
   );
 }
 ButtonGroup.displayName = "ButtonGroup";
+/**
+ * @docsId button-group
+ * @docsUseWhen Group related actions and keep each button label distinct.
+ * @docsDont Avoid adjacent buttons with manually repaired borders; use ButtonGroup for its shared styling and behavior.
+ */
 export { ButtonGroup };

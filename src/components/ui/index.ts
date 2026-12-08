@@ -30,6 +30,7 @@ export * from "./toggle-group.js";
 // CONTENT AND FEEDBACK
 export * from "./alert.js";
 export * from "./avatar.js";
+export { AvatarImg as AvatarImage } from "./avatar.js";
 export * from "./badge.js";
 export * from "./bubble.js";
 export * from "./card.js";
@@ -46,6 +47,27 @@ export * from "./table.js";
 // MENUS AND OVERLAYS
 export * from "./alert-dialog.js";
 export * from "./command.js";
+
+// COMPATIBILITY
+export {
+  Cmd as Command,
+  CmdDialog as CommandDialog,
+  CmdInput as CommandInput,
+  CmdList as CommandList,
+  CmdEmpty as CommandEmpty,
+  CmdGroup as CommandGroup,
+  CmdItem as CommandItem,
+} from "./command.js";
+export {
+  CtxMenu as ContextMenu,
+  CtxMenuTrigger as ContextMenuTrigger,
+  CtxMenuContent as ContextMenuContent,
+  CtxMenuItem as ContextMenuItem,
+  CtxMenuSeparator as ContextMenuSeparator,
+  CtxMenuSub as ContextMenuSub,
+  CtxMenuSubContent as ContextMenuSubContent,
+  CtxMenuSubTrigger as ContextMenuSubTrigger,
+} from "./context-menu.js";
 export * from "./context-menu.js";
 export * from "./dialog.js";
 export * from "./drawer.js";
@@ -62,6 +84,7 @@ export * from "./calendar.js";
 export * from "./carousel.js";
 export * from "./collapsible.js";
 export * from "./pagination.js";
+export { PaginationPrev as PaginationPrevious } from "./pagination.js";
 export * from "./portal-container.js";
 export * from "./resizable.js";
 export * from "./scroll-area.js";

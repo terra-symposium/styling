@@ -19,7 +19,7 @@ export const componentNotes = {
   bubble:
     "Use for compact message content and keep the message text selectable.",
   button:
-    "Use a native button for actions. Loading disables activation and sets aria-busy.",
+    "Use Button for shared action variants, focus treatment, loading, and disabled states.",
   "button-group": "Group related actions and keep each button label distinct.",
   calendar:
     "Give the date picker an accessible label and test keyboard date selection.",

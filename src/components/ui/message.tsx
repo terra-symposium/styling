@@ -118,4 +118,9 @@ MessageGroup.displayName = "MessageGroup";
 Message.displayName = "Message";
 MessageContent.displayName = "MessageContent";
 MessageHeader.displayName = "MessageHeader";
+/**
+ * @docsId message
+ * @docsUseWhen Keep incoming and outgoing messages in a logical reading order.
+ * @docsDont Avoid individually styled chat bubbles; use MessageGroup for its shared styling and behavior.
+ */
 export { MessageGroup, Message, MessageContent, MessageHeader };

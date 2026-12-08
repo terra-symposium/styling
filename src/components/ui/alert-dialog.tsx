@@ -307,6 +307,11 @@ function AlertDialogCancel({
     </Button>
   );
 }
+/**
+ * @docsId alert-dialog
+ * @docsUseWhen Use for decisions that require confirmation. Focus stays in the dialog while it is open.
+ * @docsDont Avoid window.confirm() or a custom modal div; use AlertDialog for its shared styling and behavior.
+ */
 export {
   AlertDialog,
   AlertDialogAction,

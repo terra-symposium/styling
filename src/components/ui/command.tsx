@@ -417,6 +417,11 @@ CmdList.displayName = "CmdList";
 CmdEmpty.displayName = "CmdEmpty";
 CmdGroup.displayName = "CmdGroup";
 CmdItem.displayName = "CmdItem";
+/**
+ * @docsId command
+ * @docsUseWhen Group related commands, label the search field, and keep an empty state.
+ * @docsDont Avoid a hand-built search dialog with key handlers; use Cmd for its shared styling and behavior.
+ */
 export {
   Cmd,
   CmdDialog,

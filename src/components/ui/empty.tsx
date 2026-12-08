@@ -48,6 +48,9 @@ COMPONENTS
  * @param className Optional classes applied to the empty-state container.
  *
  * @return A static empty-state container or an upload label with a hidden file input.
+ * @docsId empty
+ * @docsUseWhen Explain what is absent and provide a next step when one exists.
+ * @docsDont Avoid a one-off empty-state illustration and text layout; use Empty for its shared styling and behavior.
  */
 export function Empty({
   children,

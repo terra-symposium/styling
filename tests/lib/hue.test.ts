@@ -471,5 +471,4 @@ function applyHueWithoutDoc(): void {
   applyHue(180);
 }
 
-
 describe("color utilities", describeColorUtilities);

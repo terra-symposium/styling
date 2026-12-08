@@ -40,12 +40,16 @@ type TooltipContentProps = React.ComponentPropsWithoutRef<
 > &
   VariantProps<typeof tooltipVariants>;
 
-
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
 
 const TooltipProvider = TooltipPrimitive.Provider;
+/**
+ * @docsId tooltip
+ * @docsUseWhen Keep essential instructions visible elsewhere; the tooltip supplements its trigger.
+ * @docsDont Avoid a custom hover-only popup; use TooltipProvider for its shared styling and behavior.
+ */
 const Tooltip = TooltipPrimitive.Root;
 const TooltipTrigger = TooltipPrimitive.Trigger;
 const TooltipPortal = createTerraPortal(TooltipPrimitive.Portal);

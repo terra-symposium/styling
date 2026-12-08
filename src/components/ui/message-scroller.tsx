@@ -136,6 +136,11 @@ MessageScroller.displayName = "MessageScroller";
 MessageScrollerViewport.displayName = "MessageScrollerViewport";
 MessageScrollerContent.displayName = "MessageScrollerContent";
 MessageScrollerItem.displayName = "MessageScrollerItem";
+/**
+ * @docsId message-scroller
+ * @docsUseWhen Use the provider, root, viewport, content, and items together for scroll anchoring.
+ * @docsDont Avoid a custom overflow div with manual scroll anchoring; use MessageScrollerProvider for its shared styling and behavior.
+ */
 export {
   MessageScrollerProvider,
   MessageScroller,

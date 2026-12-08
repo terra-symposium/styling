@@ -81,7 +81,8 @@ function srcStylesheetProvidesSharedTokensAndExports(): void {
     /body\s*\{\s*-webkit-font-smoothing:\s*antialiased;/,
   );
   assert.match(stylesheet, /:where\(\.workspace\)/);
-  assert.doesNotMatch(stylesheet, /terra-styling|--primary-\d+\s*:/);
+  assert.match(stylesheet, /--primary-1:\s*var\(--primaryLight1\)/);
+  assert.doesNotMatch(stylesheet, /@import\s+["']@terra-symposium\/styling/u);
   assert.doesNotMatch(stylesheet, /\.grain|\.animate-crt|@keyframes shake/);
   assert.match(src("src/styles/effects.css"), /\.grain/);
   assert.match(src("config/tailwind.global.config.mjs"), /preflight:\s*true/);

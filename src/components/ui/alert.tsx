@@ -36,7 +36,6 @@ type AlertStatusProps = {
   title?: React.ReactNode;
 };
 
-
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -128,7 +127,6 @@ const AlertDescription = React.forwardRef(renderAlertDescription);
 HELPERS
 //////////////////////////////////////////////////*/
 
-
 /**
  * Builds a status-specific alert from the shared alert primitives.
  *
@@ -204,6 +202,9 @@ export function AlertWarning(alertProps: AlertStatusProps): React.JSX.Element {
  * @param alertProps Optional title, description, body content, id, and class name.
  *
  * @return A secondary-toned alert titled `Information` unless a custom title is provided.
+ * @docsId alert
+ * @docsUseWhen Use AlertInfo, AlertWarning, or AlertError for persistent feedback in the page; use toast() for brief notices.
+ * @docsDont Avoid a hand-styled div with role="status" or role="alert"; use the matching Alert component for persistent feedback.
  */
 export function AlertInfo(alertProps: AlertStatusProps): React.JSX.Element {
   return statusAlert("secondary-tonal", "Information", alertProps);

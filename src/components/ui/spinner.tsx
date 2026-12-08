@@ -39,4 +39,9 @@ function Spinner({
   );
 }
 Spinner.displayName = "Spinner";
+/**
+ * @docsId spinner
+ * @docsUseWhen Give an active spinner an accessible loading label or nearby status text.
+ * @docsDont Avoid an unlabeled rotating icon or border; use Spinner for its shared styling and behavior.
+ */
 export { Spinner };

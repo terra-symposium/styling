@@ -10,7 +10,6 @@ IMPORTS
 // API
 import { componentTsDocs } from "../../../../dist/cache/component-tsdocs.js";
 import { componentNotes } from "./_demos/notes.js";
-import { renderCode } from "@terra-symposium/docs";
 
 // COMPONENTS
 import * as React from "react";
@@ -27,7 +26,6 @@ TYPES
  */
 type CompSlug = keyof typeof componentTsDocs;
 
-
 /*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
@@ -36,7 +34,6 @@ const NUMBER_REGEX = /number/;
 
 const BORDER_P_1_CLASS = "border p-1";
 const GRID_GAP_3_CLASS = "grid gap-3";
-
 
 const GROUP_ORDER = [
   "Actions and forms",
@@ -520,18 +517,28 @@ function CopyableCode({
   code: string;
   lang?: string;
 }): React.JSX.Element {
-  return renderCode({
-    attributes: {},
-    children: <></>,
-    node: {
-      _type: "code",
-      _key: "component-example",
-      value: code,
-      language: lang,
-    },
-    path: [],
-    readOnly: true,
-  });
+  const [copied, setCopied] = React.useState(false);
+  return (
+    <div className="relative min-w-0">
+      <pre className="max-h-[32rem] overflow-auto rounded-md border border-primary-6 bg-primary-2 p-3 text-xs leading-relaxed">
+        <code data-language={lang}>{code}</code>
+      </pre>
+      <UI.Button
+        aria-label={copied ? "Copied" : "Copy"}
+        className="absolute right-2 top-2"
+        size="sm"
+        variant="gray-outline"
+        onClick={() => {
+          void navigator.clipboard.writeText(code).then(
+            () => setCopied(true),
+            () => setCopied(false),
+          );
+        }}
+      >
+        {copied ? "Copied" : "Copy"}
+      </UI.Button>
+    </div>
+  );
 }
 
 /**
@@ -547,6 +554,15 @@ export function ComponentReference({
   component: CompSlug;
 }): React.JSX.Element {
   const docs = componentTsDocs[comp];
+  const primaryDocs = docs.members.find(
+    (member) => member.name === docs.demoExport,
+  );
+  const useWhen = primaryDocs?.tags
+    .filter((tag) => tag.name === "docsUseWhen")
+    .map((tag) => tag.text);
+  const avoid = primaryDocs?.tags
+    .filter((tag) => tag.name === "docsDont")
+    .map((tag) => tag.text);
   const tgtNames = componentTsDocs[comp].members
     .filter((member) =>
       new RegExp(`<${member.name}(?=[\\s/>])`).test(DEMO_REGISTRY[comp].code),
@@ -602,6 +618,23 @@ export function ComponentReference({
           )}
         </p>
         <p>{componentNotes[comp]}</p>
+        {useWhen?.length || avoid?.length ? (
+          <div className="grid gap-3 sm:grid-cols-2">
+            {useWhen?.map((guidance) => (
+              <UI.AlertInfo key={guidance} title="Use this component when">
+                {guidance}
+              </UI.AlertInfo>
+            ))}
+            {avoid?.map((guidance) => (
+              <UI.AlertWarning
+                key={guidance}
+                title="Avoid hand-built alternatives"
+              >
+                {guidance}
+              </UI.AlertWarning>
+            ))}
+          </div>
+        ) : null}
         <h3 id="component-example-heading">Rendered Example</h3>
         <aside className="block my-0 flow-root" data-docs-aside="example">
           <h4 className="title">Interactive example</h4>
@@ -738,9 +771,22 @@ export function ComponentReference({
                       <div className="grid gap-1">
                         <strong>{member.name}</strong>
                         {member.summary ? <span>{member.summary}</span> : null}
-                        {member.tags.length > 0 ? (
+                        {member.tags.filter(
+                          (tag) =>
+                            !["docsId", "docsUseWhen", "docsDont"].includes(
+                              tag.name,
+                            ),
+                        ).length > 0 ? (
                           <span className="text-sm text-primary-11">
                             {member.tags
+                              .filter(
+                                (tag) =>
+                                  ![
+                                    "docsId",
+                                    "docsUseWhen",
+                                    "docsDont",
+                                  ].includes(tag.name),
+                              )
                               .map((tag) => `@${tag.name} ${tag.text}`)
                               .join(" · ")}
                           </span>

@@ -65,6 +65,9 @@ COMPONENTS
  * @param fieldProps Remaining div properties forwarded to the group.
  *
  * @return A field group with the requested orientation.
+ * @docsId field
+ * @docsUseWhen Connect the label and description to the field they explain.
+ * @docsDont Avoid repeated label, hint, and validation wiring; use Field for its shared styling and behavior.
  */
 export function Field({
   className,

@@ -62,4 +62,9 @@ function Toaster(settings: ToasterProps): React.JSX.Element {
     />
   );
 }
+/**
+ * @docsId toaster
+ * @docsUseWhen Mount Toaster once and send brief success, error, or status feedback through toast().
+ * @docsDont Avoid fixed notification divs with role="status" or role="alert"; use toast() with Toaster for dismissal, queuing, and announcements.
+ */
 export { Toaster };

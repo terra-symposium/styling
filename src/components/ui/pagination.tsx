@@ -208,6 +208,11 @@ function PaginationNext({
 }
 PaginationContent.displayName = "PaginationContent";
 PaginationItem.displayName = "PaginationItem";
+/**
+ * @docsId pagination
+ * @docsUseWhen Mark the current page and label previous and next navigation.
+ * @docsDont Avoid plain page links without current-page semantics; use Pagination for its shared styling and behavior.
+ */
 export {
   Pagination,
   PaginationContent,

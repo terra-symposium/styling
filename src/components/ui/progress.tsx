@@ -30,6 +30,9 @@ COMPONENTS
  * @param rootAttrs - Remaining Radix root and accessible naming attributes.
  *
  * @return A progressbar root and its visual indicator.
+ * @docsId progress
+ * @docsUseWhen Provide a label and an understandable progress value.
+ * @docsDont Avoid nested divs imitating a progress bar; use Progress for its shared styling and behavior.
  */
 export function Progress({
   className,

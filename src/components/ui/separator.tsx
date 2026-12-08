@@ -59,4 +59,9 @@ const Separator = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SeparatorPrimitive.Root>
 >(renderSeparator);
 Separator.displayName = "Separator";
+/**
+ * @docsId separator
+ * @docsUseWhen Use decorative separators for visual grouping; use headings for semantic sections.
+ * @docsDont Avoid an empty styled div divider; use Separator for its shared styling and behavior.
+ */
 export { Separator };

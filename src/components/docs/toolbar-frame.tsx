@@ -22,6 +22,9 @@ COMPONENTS
  * @param children - Toolbar content to place inside the frame.
  *
  * @return A sticky, print-hidden toolbar frame.
+ * @docsId docs-toolbar-frame
+ * @docsUseWhen Use this frame around document controls; labels remain the responsibility of each control.
+ * @docsDont Avoid a locally styled toolbar div; use DocsToolbarFrame for its shared styling and behavior.
  */
 export function DocsToolbarFrame({ children }: { children: ReactNode }) {
   return (

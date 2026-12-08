@@ -88,7 +88,6 @@ const BTYPE_REGEX = /\btype="[^"]*"/;
 const P_SP_S_S_P_SP_G_REGEX = () => /<p:sp>[\s\S]*?<\/p:sp>/g;
 const PPT_SLIDES_SLIDE_D_XML_REGEX = /^ppt\/slides\/slide\d+\.xml$/;
 
-
 /*//////////////////////////////////////////////////
 PRESENTATION HELPERS
 //////////////////////////////////////////////////*/

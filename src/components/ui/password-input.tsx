@@ -29,11 +29,9 @@ TYPES
  */
 type PasswordInputProps = Omit<InputProps, "type">;
 
-
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
-
 
 // hygiene-ignore single-use -- Keep renderPasswordInput as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a password input and its accessible visibility toggle.
 /**
@@ -107,6 +105,9 @@ function renderPasswordInput(
  * @param ref - Ref forwarded to the underlying input element.
  *
  * @return A password input with a show or hide control.
+ * @docsId password-input
+ * @docsUseWhen The visibility button is keyboard reachable and announces its current action.
+ * @docsDont Avoid a password input with an ad hoc visibility toggle; use PasswordInput for its shared styling and behavior.
  */
 export const PasswordInput = React.forwardRef<
   HTMLInputElement,

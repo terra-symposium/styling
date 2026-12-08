@@ -378,7 +378,6 @@ const CarouselNext = React.forwardRef<
   React.ComponentProps<typeof Button>
 >(renderCarouselNext);
 
-
 /**
  * Shared hook for accessing the current carousel context.
  *
@@ -396,6 +395,11 @@ CarouselContent.displayName = "CarouselContent";
 CarouselItem.displayName = "CarouselItem";
 CarouselPrev.displayName = "CarouselPrev";
 CarouselNext.displayName = "CarouselNext";
+/**
+ * @docsId carousel
+ * @docsUseWhen Keep previous and next controls keyboard reachable and label slide content.
+ * @docsDont Avoid a hand-rolled overflow row and controls; use Carousel for its shared styling and behavior.
+ */
 export {
   Carousel,
   CarouselContent,

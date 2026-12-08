@@ -28,6 +28,11 @@ import type { SurfaceVariant } from "./types.js";
 CONFIG
 //////////////////////////////////////////////////*/
 
+/**
+ * @docsId sheet
+ * @docsUseWhen Give the sheet a title and a clear way to close it.
+ * @docsDont Avoid a fixed panel and backdrop with local state; use Sheet for its shared styling and behavior.
+ */
 const Sheet = SheetPrimitive.Root;
 const SheetTrigger = SheetPrimitive.Trigger;
 const SheetPortal = createTerraPortal(SheetPrimitive.Portal);

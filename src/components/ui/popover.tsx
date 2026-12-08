@@ -33,7 +33,6 @@ type PopoverContentProps = React.ComponentPropsWithoutRef<
   typeof PopoverPrimitive.Content
 >;
 
-
 /*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
@@ -41,7 +40,6 @@ CONFIG
 const Popover = PopoverPrimitive.Root;
 const PopoverTrigger = PopoverPrimitive.Trigger;
 const PopoverPortal = createTerraPortal(PopoverPrimitive.Portal);
-
 
 /**
  * Prevents content scrolling from reaching a parent scroll container.
@@ -104,4 +102,9 @@ const PopoverContent = React.forwardRef<
 >(renderPopoverContent);
 PopoverTrigger.displayName = PopoverPrimitive.Trigger.displayName;
 PopoverContent.displayName = "PopoverContent";
+/**
+ * @docsId popover
+ * @docsUseWhen Use a trigger with an accessible name and keep content concise.
+ * @docsDont Avoid a positioned div with custom outside-click logic; use Popover for its shared styling and behavior.
+ */
 export { Popover, PopoverContent, PopoverTrigger };

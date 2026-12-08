@@ -54,4 +54,9 @@ const Toggle = React.forwardRef<
     VariantProps<typeof TOGGLE_VARIANTS>
 >(renderToggle);
 Toggle.displayName = "Toggle";
+/**
+ * @docsId toggle
+ * @docsUseWhen Use aria-label for icon-only toggles and expose the pressed state.
+ * @docsDont Avoid a button that does not expose its pressed state; use Toggle for its shared styling and behavior.
+ */
 export { Toggle };

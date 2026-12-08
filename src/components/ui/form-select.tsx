@@ -306,4 +306,9 @@ function FormSelectOpts({
   }
   return <>{opts.map(renderOpt)}</>;
 }
+/**
+ * @docsId form-select
+ * @docsUseWhen Render a labelled select with shared styling, options, and keyboard behavior.
+ * @docsDont Avoid a styled native select or custom trigger/list; use FormSelect for its shared styling and behavior.
+ */
 export { FormSelect, FormSelectOpt, FormSelectOpts };

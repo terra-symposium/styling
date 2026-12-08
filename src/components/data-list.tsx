@@ -32,7 +32,6 @@ export type MetricGridItem = {
   valueClassName?: string;
 };
 
-
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -76,7 +75,6 @@ export function MappedList<T>({
     </List>
   );
 }
-
 
 /**
  * Renders metric data as a description list with shared item, label, and value styling.

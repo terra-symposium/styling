@@ -740,6 +740,11 @@ CardContent.displayName = "CardContent";
 CardFooter.displayName = "CardFooter";
 CardSummary.displayName = "CardSummary";
 CardAction.displayName = "CardAction";
+/**
+ * @docsId card
+ * @docsUseWhen Use a card for grouped content; enable interaction only when the whole surface acts as a control.
+ * @docsDont Avoid a styled article or clickable div; use Card for its shared styling and behavior.
+ */
 export {
   Card,
   CardSummary,

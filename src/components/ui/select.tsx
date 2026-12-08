@@ -403,10 +403,16 @@ SelectContent.displayName = "SelectContent";
 SelectLabel.displayName = "SelectLabel";
 SelectItem.displayName = "SelectItem";
 SelectSeparator.displayName = "SelectSeparator";
+/**
+ * @docsId select
+ * @docsUseWhen Use for a bounded option set and label the trigger.
+ * @docsDont Avoid a button and custom option list; use Select for its shared styling and behavior.
+ */
 export {
   Select,
   SelectGroup,
   SelectVal,
+  SelectVal as SelectValue,
   SelectTrigger,
   SelectContent,
   SelectLabel,

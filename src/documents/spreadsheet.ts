@@ -38,7 +38,6 @@ export type SpreadsheetCellEdits = Record<
   Record<string, string | number | boolean | Date | null>
 >;
 
-
 /*//////////////////////////////////////////////////
 SPREADSHEET TEMPLATE
 //////////////////////////////////////////////////*/

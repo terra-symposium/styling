@@ -84,8 +84,8 @@ function CtxMenuSubTriggerRender(
     typeof ContextMenuPrimitive.SubTrigger
   > &
     VariantProps<typeof menuItemVariants> & {
-    inset?: boolean;
-  },
+      inset?: boolean;
+    },
   ref: React.ForwardedRef<
     React.ElementRef<typeof ContextMenuPrimitive.SubTrigger>
   >,
@@ -114,8 +114,8 @@ const CtxMenuSubTrigger = React.forwardRef<
   React.ElementRef<typeof ContextMenuPrimitive.SubTrigger>,
   React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.SubTrigger> &
     VariantProps<typeof menuItemVariants> & {
-    inset?: boolean;
-  }
+      inset?: boolean;
+    }
 >(CtxMenuSubTriggerRender);
 
 // hygiene-ignore single-use -- Keep ContextMenuSubContentRender as a named declaration so its authored TSDoc stays attached. TSDoc: Renders context menu sub-content panel.
@@ -425,6 +425,11 @@ CtxMenuSubContent.displayName = "CtxMenuSubContent";
 CtxMenuContent.displayName = "CtxMenuContent";
 CtxMenuItem.displayName = "CtxMenuItem";
 CtxMenuSeparator.displayName = "CtxMenuSeparator";
+/**
+ * @docsId context-menu
+ * @docsUseWhen Provide another way to access important commands because touch and keyboard users may not right-click.
+ * @docsDont Avoid an absolutely positioned list opened on right-click; use CtxMenu for its shared styling and behavior.
+ */
 export {
   CtxMenu,
   CtxMenuTrigger,

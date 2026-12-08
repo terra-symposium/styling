@@ -52,14 +52,17 @@ Both servers use port `2030`; stop the active process with `Ctrl+C`.
 
 ### Checks
 
-| Cmd                    | Checks                        |
-| ---------------------- | ----------------------------- |
-| `pnpm run hygiene`     | Changed and untracked files   |
-| `pnpm run hygiene:all` | Full configured Hygiene scope |
-| `pnpm run test`        | Project test suite            |
-| `pnpm run build`       | Build output                  |
+| Cmd                     | Checks                                        |
+| ----------------------- | --------------------------------------------- |
+| `pnpm run hygiene`      | Changed and untracked files                   |
+| `pnpm run hygiene:all`  | Full configured Hygiene scope                 |
+| `pnpm run test`         | Project test suite                            |
+| `pnpm run build`        | Build output                                  |
+| `pnpm run test:browser` | Playwright checks for the generated Docs site |
 
-Quality can apply safe fixes; review the diff before committing. No separate browser or Playwright test command is defined here.
+Run `pnpm run docs:build` before `pnpm run test:browser` to generate the site the browser checks exercise.
+
+Quality can apply safe fixes; review the diff before committing.
 
 ### Contributing
 

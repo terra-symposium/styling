@@ -207,4 +207,9 @@ function renderInput(
 }
 const Input = React.forwardRef<HTMLInputElement, InputProps>(renderInput);
 Input.displayName = "Input";
+/**
+ * @docsId input
+ * @docsUseWhen Collect a single-line value with shared sizing, focus, invalid, and disabled states.
+ * @docsDont Avoid a locally styled native input; use Input for its shared styling and behavior.
+ */
 export { Input };

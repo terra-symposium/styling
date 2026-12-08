@@ -156,6 +156,9 @@ AvatarFallback.displayName = "AvatarFallback";
  * @param pictureVersion - Optional image cache version.
  *
  * @return User avatar with an image or initials fallback.
+ * @docsId avatar
+ * @docsUseWhen Show a person or group image with a consistent initials fallback and shape.
+ * @docsDont Avoid an image with hand-built initials fallback; use UserAvatar for its shared styling and behavior.
  */
 export function UserAvatar({
   user,

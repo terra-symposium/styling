@@ -372,6 +372,11 @@ const DialogDescription = React.forwardRef(renderDialogDescription);
 DialogDescription.displayName = "DialogDescription";
 
 // EXPORTS
+/**
+ * @docsId dialog
+ * @docsUseWhen Use for focused tasks; provide a title and a clear way to dismiss it.
+ * @docsDont Avoid a fixed div overlay or unmanaged native dialog; use Dialog for its shared styling and behavior.
+ */
 export {
   Dialog,
   DialogClose,

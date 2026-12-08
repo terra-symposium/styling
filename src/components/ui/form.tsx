@@ -266,6 +266,11 @@ FormLabel.displayName = "FormLabel";
 FormControl.displayName = "FormControl";
 FormDescription.displayName = "FormDescription";
 FormMessage.displayName = "FormMessage";
+/**
+ * @docsId form
+ * @docsUseWhen Use a form provider when controls need shared validation or submission state.
+ * @docsDont Avoid duplicated provider, registration, and error wiring; use Form for its shared styling and behavior.
+ */
 export {
   Form,
   FormControl,

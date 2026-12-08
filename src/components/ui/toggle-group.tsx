@@ -127,4 +127,9 @@ ToggleGroup.displayName = "ToggleGroup";
 ToggleGroupItem.displayName = "ToggleGroupItem";
 
 // EXPORTS
+/**
+ * @docsId toggle-group
+ * @docsUseWhen Choose single or multiple selection deliberately and label the group.
+ * @docsDont Avoid separate buttons with manually coordinated state and borders; use ToggleGroup for its shared styling and behavior.
+ */
 export { ToggleGroup, ToggleGroupItem };

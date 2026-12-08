@@ -84,7 +84,7 @@
     "extensions": [".cjs", ".cts", ".js", ".jsx", ".mjs", ".mts", ".ts", ".tsx"]
   },
   "security": {
-    "runtimeRoots": ["scripts"],
+    "runtimeRoots": ["scripts", "playwright.config.ts"],
     "clientRoots": ["site/src", "docs/styling/1-colouring"]
   },
   "github": {

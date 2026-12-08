@@ -55,9 +55,7 @@ export type MarqueeProps = {
   randomizeDelay?: boolean;
 };
 
-
 const SPEEDS = [0.86, 1.08, 0.93, 1.17, 0.98, 1.12, 0.9, 1.04];
-
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -85,6 +83,9 @@ COMPONENTS
  * @param randomizeDelay - Gives each row a stable randomized animation offset.
  *
  * @return A marquee that repeats the supplied terms across animated rows.
+ * @docsId marquee
+ * @docsUseWhen Use sparingly and allow pointer or keyboard users to pause motion.
+ * @docsDont Avoid an unpausable continuously scrolling animation; use Marquee for its shared styling and behavior.
  */
 export function Marquee({
   reverse = false,

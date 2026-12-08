@@ -138,4 +138,9 @@ function Badge({
   );
 }
 Badge.displayName = "Badge";
+/**
+ * @docsId badge
+ * @docsUseWhen Use a short status label; color alone should not carry the meaning.
+ * @docsDont Avoid a styled span; use Badge for its shared styling and behavior.
+ */
 export { Badge };

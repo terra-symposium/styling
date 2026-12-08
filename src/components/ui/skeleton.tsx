@@ -44,4 +44,9 @@ function Skeleton({
     />
   );
 }
+/**
+ * @docsId skeleton
+ * @docsUseWhen Show placeholders only while content is loading; include status text when needed.
+ * @docsDont Avoid one-off gray placeholder blocks; use Skeleton for its shared styling and behavior.
+ */
 export { Skeleton };

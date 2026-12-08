@@ -297,6 +297,11 @@ TableBody.displayName = "TableBody";
 TableRow.displayName = "TableRow";
 TableHead.displayName = "TableHead";
 TableCell.displayName = "TableCell";
+/**
+ * @docsId table
+ * @docsUseWhen Use header cells for column names and keep row content readable at narrow widths.
+ * @docsDont Avoid CSS grid used to align tabular data; use Table for its shared styling and behavior.
+ */
 export {
   Table,
   TableHeader,

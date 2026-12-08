@@ -26,11 +26,9 @@ type InputOTPProps = React.ComponentPropsWithoutRef<typeof OTPInput> & {
   containerClassName?: string;
 };
 
-
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
-
 
 // hygiene-ignore single-use -- Keep renderInputOTP as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the one-time-password input with a shared container layout.
 /**
@@ -168,4 +166,9 @@ const InputOTPSeparator = Object.assign(
 InputOTP.displayName = "InputOTP";
 InputOTPGroup.displayName = "InputOTPGroup";
 InputOTPSlot.displayName = "InputOTPSlot";
+/**
+ * @docsId input-otp
+ * @docsUseWhen Set the expected code length and give the input an accessible name.
+ * @docsDont Avoid separate digit inputs synchronized by hand; use InputOTP for its shared styling and behavior.
+ */
 export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator };

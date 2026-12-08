@@ -85,4 +85,9 @@ const Legend = React.forwardRef<
 );
 Legend.displayName = "Legend";
 
+/**
+ * @docsId fieldset
+ * @docsUseWhen Group related controls with a legend so the relationship is available to assistive technology.
+ * @docsDont Avoid a styled div grouping form controls; use Fieldset for its shared styling and behavior.
+ */
 export { Fieldset, Legend };

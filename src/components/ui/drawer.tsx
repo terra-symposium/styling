@@ -176,7 +176,6 @@ const DrawerDescription = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Description>
 >(DrawerDescriptionRender);
 
-
 /**
  * Renders the drawer component root primitive.
  *
@@ -244,6 +243,11 @@ DrawerTitle.displayName = "DrawerTitle";
 DrawerDescription.displayName = "DrawerDescription";
 
 // EXPORTS
+/**
+ * @docsId drawer
+ * @docsUseWhen Use for short contextual tasks and give the drawer a title.
+ * @docsDont Avoid a fixed panel and backdrop with local state; use Drawer for its shared styling and behavior.
+ */
 export {
   Drawer,
   DrawerPortal,

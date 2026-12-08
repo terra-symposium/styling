@@ -49,4 +49,9 @@ const Label = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>
 >(renderLabel);
 Label.displayName = "Label";
+/**
+ * @docsId label
+ * @docsUseWhen Name a form control with consistent typography and correct label association.
+ * @docsDont Avoid a styled span in place of a label element; use Label for its shared styling and behavior.
+ */
 export { Label };

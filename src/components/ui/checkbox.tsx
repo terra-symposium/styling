@@ -39,11 +39,9 @@ type CheckboxProps = React.ComponentPropsWithoutRef<
   name?: string;
 };
 
-
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
-
 
 // hygiene-ignore single-use -- Keep updateCheckboxValue as a named declaration so its authored TSDoc stays attached. TSDoc: Writes a checkbox change to the form before notifying the caller.
 /**
@@ -204,4 +202,9 @@ const CheckboxIndicator = Object.assign(
   { displayName: CheckboxPrimitive.Indicator.displayName },
 );
 Checkbox.displayName = "Checkbox";
+/**
+ * @docsId checkbox
+ * @docsUseWhen Use for independent on/off choices and provide an adjacent label.
+ * @docsDont Avoid a hand-drawn checkbox or locally styled input; use Checkbox for its shared styling and behavior.
+ */
 export { Checkbox, CheckboxIndicator };

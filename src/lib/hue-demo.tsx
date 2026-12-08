@@ -61,7 +61,6 @@ export const DEFAULT_HUE_DEMO_OPTS: Required<ColorGenOpts> = {
   hoverChromaMultiplier: 0.93,
 };
 
-
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -210,7 +209,6 @@ export function HueDemoPreview({
     </div>
   );
 }
-
 
 /**
  * Standalone docs demo: palette preview followed by its controls. The hue themes the whole page.

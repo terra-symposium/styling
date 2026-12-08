@@ -41,6 +41,9 @@ COMPONENTS
  * @param container - Portal target element, or `null` until it is mounted.
  *
  * @return The children rendered under the portal-target context.
+ * @docsId portal-container
+ * @docsUseWhen Scope portalled overlays to the intended container when embedding the UI.
+ * @docsDont Avoid a custom portal root and repeated context plumbing; use PortalContainerProvider for its shared styling and behavior.
  */
 export function PortalContainerProvider({
   children,

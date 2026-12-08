@@ -72,4 +72,9 @@ function Hint({
     </TooltipProvider>
   );
 }
+/**
+ * @docsId hint
+ * @docsUseWhen Use hints for supporting information, not essential instructions hidden behind hover.
+ * @docsDont Avoid a custom tooltip or helper div; use Hint for its shared styling and behavior.
+ */
 export { Hint };

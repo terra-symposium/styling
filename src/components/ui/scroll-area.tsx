@@ -27,11 +27,9 @@ type ScrollAreaProps = React.ComponentPropsWithoutRef<
   typeof ScrollAreaPrimitive.Root
 > & { viewportClassName?: string };
 
-
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
-
 
 // hygiene-ignore single-use -- Keep renderScrollArea as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the scroll root, viewport, scrollbar, and corner together.
 /**
@@ -136,4 +134,9 @@ const ScrollBar = React.forwardRef<
 >(renderScrollBar);
 ScrollArea.displayName = "ScrollArea";
 ScrollBar.displayName = "ScrollBar";
+/**
+ * @docsId scroll-area
+ * @docsUseWhen Keep the scroll region reachable and ensure important content is not hidden.
+ * @docsDont Avoid hidden native scrollbars and custom pseudo-elements; use ScrollArea for its shared styling and behavior.
+ */
 export { ScrollArea, ScrollBar };

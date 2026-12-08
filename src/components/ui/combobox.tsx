@@ -76,7 +76,7 @@ COMPONENTS
  * @return The combobox control and its option list.
  * @docsId combobox
  * @docsUseWhen Offer a clear label and searchable options; keyboard users can filter and choose.
- * @docsDont Do not replace it with an input and positioned option divs when shared styling or behavior is needed; use Combobox.
+ * @docsDont Avoid an input and positioned option divs; use Combobox for its shared styling and behavior.
  */
 export function Combobox({
   opts,

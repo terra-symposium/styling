@@ -37,8 +37,6 @@ type DayPickerComponents = NonNullable<
   React.ComponentProps<typeof DayPicker>["components"]
 >;
 
-
-
 // hygiene-ignore single-use -- Keep formatMonthDropdown as a named declaration so its authored TSDoc stays attached. TSDoc: Formats the month caption used by DayPicker's month dropdown.
 /**
  * Formats the month caption used by DayPicker's month dropdown.
@@ -479,4 +477,9 @@ function CalendarDayButton({
 }
 Calendar.displayName = "Calendar";
 CalendarDayButton.displayName = "CalendarDayButton";
+/**
+ * @docsId calendar
+ * @docsUseWhen Give the date picker an accessible label and test keyboard date selection.
+ * @docsDont Avoid a table of clickable day numbers; use Calendar for its shared styling and behavior.
+ */
 export { Calendar };

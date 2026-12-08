@@ -106,4 +106,9 @@ const SwitchThumb = Object.assign(
   },
 );
 Switch.displayName = "Switch";
+/**
+ * @docsId switch
+ * @docsUseWhen Use for an immediate on/off setting and give it a label.
+ * @docsDont Avoid a checkbox restyled to look like a switch; use Switch for its shared styling and behavior.
+ */
 export { Switch, SwitchThumb };

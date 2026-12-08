@@ -52,4 +52,9 @@ function ResizableGrip({
     </div>
   );
 }
+/**
+ * @docsId resizable
+ * @docsUseWhen The grip is a visual separator; add resize behavior in the owning layout.
+ * @docsDont Avoid a visual separator with custom pointer resizing; use ResizableGrip for its shared styling and behavior.
+ */
 export { ResizableGrip };

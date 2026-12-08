@@ -102,4 +102,9 @@ function BubbleContent({
 }
 Bubble.displayName = "Bubble";
 BubbleContent.displayName = "BubbleContent";
+/**
+ * @docsId bubble
+ * @docsUseWhen Use for compact message content and keep the message text selectable.
+ * @docsDont Avoid a one-off styled message div; use Bubble for its shared styling and behavior.
+ */
 export { Bubble, BubbleContent };

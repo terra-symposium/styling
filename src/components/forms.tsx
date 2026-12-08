@@ -719,6 +719,9 @@ export function MappedFormControl({
  * @param groupClassName Optional classes applied to the titled group wrapper.
  *
  * @return The labelled field controls, optionally arranged into titled groups.
+ * @docsId mapped-form-fields
+ * @docsUseWhen Use stable field names and labels; form layout comes from the field definitions.
+ * @docsDont Avoid repeated label/control JSX for related fields; use MappedFormFields for its shared styling and behavior.
  */
 export function MappedFormFields({
   data,

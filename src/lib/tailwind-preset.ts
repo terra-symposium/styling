@@ -27,7 +27,6 @@ TYPES
  */
 type ThemeExtOpts = { theme: (path: string) => unknown };
 
-
 /*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
@@ -75,7 +74,6 @@ function makeOpacityColors(
   for (const step of curr) colors[step] = applyOpacityVal(`${prefix}-${step}`);
   return colors;
 }
-
 
 // hygiene-ignore single-use -- Keep minWidthFromTheme as a named declaration so its authored TSDoc stays attached. TSDoc: Returns the shared maximum-width scale for Tailwind's min-width extension.
 /**

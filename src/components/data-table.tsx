@@ -357,5 +357,8 @@ export function DataTableContent<Row extends object>({
 
 /**
  * The public data table uses the same unwrapped table renderer.
+ * @docsId data-table
+ * @docsUseWhen Give columns meaningful labels and a stable row key.
+ * @docsDont Avoid a table with bespoke sorting and selection state; use DataTable for its shared styling and behavior.
  */
 export { DataTableContent as DataTable };

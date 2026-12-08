@@ -250,6 +250,11 @@ const AccordionHeader = AccordionPrimitive.Header;
 AccordionItem.displayName = "AccordionItem";
 AccordionTrigger.displayName = "AccordionTrigger";
 AccordionContent.displayName = "AccordionContent";
+/**
+ * @docsId accordion
+ * @docsUseWhen Use triggers to reveal short sections. Enter and Space toggle the focused item.
+ * @docsDont Avoid a clickable heading and hidden div; use Accordion for its shared styling and behavior.
+ */
 export {
   Accordion,
   AccordionItem,

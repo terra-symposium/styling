@@ -82,7 +82,6 @@ type SidebarMenuActionProps = React.ComponentProps<"button"> & {
   showOnHover?: boolean;
 };
 
-
 /*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
@@ -322,7 +321,6 @@ const SidebarProvider = React.forwardRef<
   }
 >(SidebarProviderRender);
 SidebarProvider.displayName = "SidebarProvider";
-
 
 // hygiene-ignore single-use -- Keep SidebarRender as a named React component to preserve its identity. TSDoc: Renders the responsive sidebar surface for the current viewport.
 /**
@@ -868,7 +866,6 @@ const SidebarGroup = React.forwardRef<
 >(SidebarGroupRender);
 SidebarGroup.displayName = "SidebarGroup";
 
-
 // hygiene-ignore single-use -- Keep SidebarGroupLabelRender as a named React component to preserve its identity. TSDoc: Renders a visible or slotted heading for a sidebar group.
 /**
  * Renders a visible or slotted heading for a sidebar group.
@@ -910,7 +907,6 @@ const SidebarGroupLabel = React.forwardRef<
   SidebarGroupLabelProps
 >(SidebarGroupLabelRender);
 SidebarGroupLabel.displayName = "SidebarGroupLabel";
-
 
 // hygiene-ignore single-use -- Keep SidebarGroupActionRender as a named React component to preserve its identity. TSDoc: Renders a button or slotted action in a sidebar group header.
 /**
@@ -1078,7 +1074,6 @@ const sidebarMenuButtonVariants = cva(
   },
 );
 
-
 // hygiene-ignore single-use -- Keep SidebarMenuButtonRender as a named React component to preserve its identity. TSDoc: Renders the primary button and optional collapsed-sidebar tooltip.
 /**
  * Renders the primary button and optional collapsed-sidebar tooltip.
@@ -1143,7 +1138,6 @@ const SidebarMenuButton = React.forwardRef<
   SidebarMenuButtonProps
 >(SidebarMenuButtonRender);
 SidebarMenuButton.displayName = "SidebarMenuButton";
-
 
 // hygiene-ignore single-use -- Keep SidebarMenuActionRender as a named React component to preserve its identity. TSDoc: Renders a contextual action button alongside a sidebar menu item.
 /**
@@ -1451,6 +1445,11 @@ export {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  /**
+   * @docsId sidebar
+   * @docsUseWhen Provide a labelled trigger and keep navigation order stable when collapsed.
+   * @docsDont Avoid a fixed nav rail and separate mobile drawer state; use SidebarProvider for its shared styling and behavior.
+   */
   SidebarProvider,
   SidebarRail,
   SidebarSeparator,

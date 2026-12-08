@@ -70,4 +70,9 @@ function CollapsibleContent(
     />
   );
 }
+/**
+ * @docsId collapsible
+ * @docsUseWhen Use a trigger that describes the hidden content; Enter and Space toggle it.
+ * @docsDont Avoid a click handler and hidden div; use Collapsible for its shared styling and behavior.
+ */
 export { Collapsible, CollapsibleTrigger, CollapsibleContent };

@@ -41,7 +41,6 @@ type ButtonLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   controlEnvironment?: "selected" | "available";
 };
 
-
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -142,7 +141,6 @@ function ButtonRender(
 }
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(ButtonRender);
 
-
 // hygiene-ignore single-use -- Keep ButtonLinkRender as a named React component to preserve its identity. TSDoc: Renders an anchor using button variants and optional selected-state treatment.
 /**
  * Renders an anchor using button variants and optional selected-state treatment.
@@ -196,4 +194,9 @@ const ButtonLink = React.forwardRef<HTMLAnchorElement, ButtonLinkProps>(
 );
 Button.displayName = "Button";
 ButtonLink.displayName = "ButtonLink";
+/**
+ * @docsId button
+ * @docsUseWhen Use the shared variants, focus treatment, loading, and disabled states for UI actions.
+ * @docsDont Avoid a raw <button> with utility classes; use Button for its shared styling and behavior.
+ */
 export { Button, ButtonLink };

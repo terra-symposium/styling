@@ -212,4 +212,9 @@ const SliderThumb = Object.assign(React.forwardRef(renderSliderThumb), {
   displayName: SliderPrimitive.Thumb.displayName,
 });
 Slider.displayName = SliderPrimitive.Root.displayName;
+/**
+ * @docsId slider
+ * @docsUseWhen Set min, max, and step to match the domain; give the slider a label.
+ * @docsDont Avoid a locally styled native range input; use Slider for its shared styling and behavior.
+ */
 export { Slider, SliderTrack, SliderRange, SliderThumb };

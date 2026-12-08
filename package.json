@@ -65,6 +65,7 @@
     "docs:build": "pnpm run build && pnpm run docs:check && node scripts/run-docs-site.mjs build",
     "docs:preview": "pnpm run build && node scripts/run-docs-site.mjs preview 2030",
     "test": "pnpm run build && tsx --test tests/lib/*.test.ts tests/components/ui/*.test.ts",
+    "test:browser": "playwright test",
     "prepare": "husky config/husky",
     "verify": "pnpm run build && pnpm run hygiene:all && pnpm run test && pnpm run docs:build",
     "skills:prepare": "terra-skills prepare",
@@ -121,7 +122,8 @@
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
     "@eslint/js": "10.0.1",
-    "@terra-symposium/docs": "latest",
+    "@playwright/test": "1.65.0",
+    "@terra-symposium/docs": "0.6.3",
     "@terra-symposium/hygiene": "latest",
     "@terra-symposium/skills": "latest",
     "@types/node": "^26.6.11",

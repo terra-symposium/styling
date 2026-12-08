@@ -34,11 +34,9 @@ type TextareaProps = React.ComponentProps<"textarea"> & {
   setValueAs?: (val: string) => unknown;
 };
 
-
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
-
 
 // hygiene-ignore single-use -- Keep renderTextarea as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the textarea and adapts its callbacks to react-hook-form when a form is present.
 /**
@@ -136,4 +134,9 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   renderTextarea,
 );
 Textarea.displayName = "Textarea";
+/**
+ * @docsId textarea
+ * @docsUseWhen Collect a multi-line value with shared control sizing and states.
+ * @docsDont Avoid a locally styled native textarea; use Textarea for its shared styling and behavior.
+ */
 export { Textarea };

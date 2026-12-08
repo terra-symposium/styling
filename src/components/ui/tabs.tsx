@@ -49,7 +49,6 @@ type TabsTriggerProps = React.ComponentPropsWithoutRef<
   selection?: "none" | "surface" | "line";
 };
 
-
 /*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
@@ -180,4 +179,9 @@ const TabsContent = React.forwardRef<
 TabsList.displayName = "TabsList";
 TabsTrigger.displayName = "TabsTrigger";
 TabsContent.displayName = "TabsContent";
+/**
+ * @docsId tabs
+ * @docsUseWhen Use short tab labels and place each panel next to its trigger in reading order.
+ * @docsDont Avoid ordinary buttons toggling hidden panels; use Tabs for its shared styling and behavior.
+ */
 export { Tabs, TabsList, TabsTrigger, TabsContent };

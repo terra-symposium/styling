@@ -41,6 +41,7 @@ type ButtonLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   controlEnvironment?: "selected" | "available";
 };
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -54,6 +55,7 @@ COMPONENTS
  *
  * @return A button or slotted child with accessible loading behavior.
  */
+// @terra-test-source styling.components.ui.button.render
 function ButtonRender(
   buttonProps: ButtonProps,
   ref: React.ForwardedRef<HTMLButtonElement>,
@@ -141,6 +143,7 @@ function ButtonRender(
 }
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(ButtonRender);
 
+
 // hygiene-ignore single-use -- Keep ButtonLinkRender as a named React component to preserve its identity. TSDoc: Renders an anchor using button variants and optional selected-state treatment.
 /**
  * Renders an anchor using button variants and optional selected-state treatment.
@@ -150,6 +153,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(ButtonRender);
  *
  * @return An anchor styled as a button.
  */
+// @terra-test-source styling.components.ui.button.link
 function ButtonLinkRender(
   linkProps: ButtonLinkProps,
   ref: React.ForwardedRef<HTMLAnchorElement>,

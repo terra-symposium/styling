@@ -17,8 +17,7 @@ import {
 } from "../dist/documents/index.js";
 import { fileURLToPath } from "node:url";
 
-// COMPONENTS
-import JSZip from "jszip";
+import { createPowerPointTemplate } from "./powerpoint-template.mjs";
 
 /*//////////////////////////////////////////////////
 CONFIG
@@ -137,34 +136,3 @@ HELPERS
 //////////////////////////////////////////////////*/
 
 // hygiene-ignore single-use -- Keep template conversion as a separate async operation so ZIP validation and write failures stay within the selected template branch.
-/**
- * Converts a generated PowerPoint deck into a PowerPoint template package.
- *
- * @param srcPath - Path to the generated `.pptx` deck.
- * @param destPath - Path where the `.potx` package is written.
- *
- * @return Resolves after the converted template has been written.
- *
- * @throws If the source package has no valid PowerPoint content-type entries.
- */
-async function createPowerPointTemplate(srcPath, destPath) {
-  const zip = await JSZip.loadAsync(await fs.readFile(srcPath));
-  const contentTypes = zip.file("[Content_Types].xml");
-  if (!contentTypes)
-    throw new Error(
-      "Missing package content types in " + path.basename(srcPath) + ".",
-    );
-  let xml = await contentTypes.async("string");
-  const presentationOverride =
-    /<Override\b(?=[^>]*\bPartName="\/ppt\/presentation\.xml")(?=[^>]*\bContentType="[^"]+")[^>]*\/>/;
-  if (!presentationOverride.test(xml))
-    throw new Error(
-      "Missing presentation content type in " + path.basename(srcPath) + ".",
-    );
-  xml = xml.replace(
-    presentationOverride,
-    '<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.template.main+xml"/>',
-  );
-  zip.file("[Content_Types].xml", xml);
-  await fs.writeFile(destPath, await zip.generateAsync({ type: "nodebuffer" }));
-}

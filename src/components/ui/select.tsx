@@ -38,6 +38,7 @@ const SelectSizeCtx = React.createContext<SelectSize>("default");
 SelectSizeCtx.displayName = "SelectSizeCtx";
 const SelectPortal = createTerraPortal(SelectPrimitive.Portal);
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -50,6 +51,7 @@ COMPONENTS
  *
  * @return A Radix Select root used to compose trigger and content.
  */
+// @terra-test-source styling.components.ui.select.root
 function Select({
   size = "default",
   ...attrs
@@ -77,6 +79,7 @@ const SelectGroup = SelectPrimitive.Group;
  */
 const SelectVal = SelectPrimitive.Value;
 
+
 // hygiene-ignore single-use -- Keep SelectTriggerRender as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the select trigger using the inherited size and chosen variant.
 /**
  * Renders the select trigger using the inherited size and chosen variant.
@@ -86,6 +89,7 @@ const SelectVal = SelectPrimitive.Value;
  *
  * @return The trigger and its optional dropdown chevron.
  */
+// @terra-test-source styling.components.ui.select.trigger-render
 function SelectTriggerRender(
   attrs: React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & {
     hideChevron?: boolean;
@@ -148,6 +152,7 @@ const SelectTrigger = React.forwardRef<
   }
 >(SelectTriggerRender);
 
+
 // hygiene-ignore single-use -- Keep SelectScrollUpButtonRender as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the control that scrolls the option list toward its start.
 /**
  * Renders the control that scrolls the option list toward its start.
@@ -157,6 +162,7 @@ const SelectTrigger = React.forwardRef<
  *
  * @return The labeled scroll-up control.
  */
+// @terra-test-source styling.components.ui.select.scroll-up-render
 function SelectScrollUpButtonRender(
   attrs: React.ComponentPropsWithoutRef<typeof SelectPrimitive.ScrollUpButton>,
   ref: React.ForwardedRef<
@@ -184,6 +190,7 @@ const SelectScrollUpButton = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.ScrollUpButton>
 >(SelectScrollUpButtonRender);
 
+
 // hygiene-ignore single-use -- Keep SelectScrollDownButtonRender as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the control that scrolls the option list toward its end.
 /**
  * Renders the control that scrolls the option list toward its end.
@@ -193,6 +200,7 @@ const SelectScrollUpButton = React.forwardRef<
  *
  * @return The labeled scroll-down control.
  */
+// @terra-test-source styling.components.ui.select.scroll-down-render
 function SelectScrollDownButtonRender(
   attrs: React.ComponentPropsWithoutRef<
     typeof SelectPrimitive.ScrollDownButton
@@ -222,6 +230,7 @@ const SelectScrollDownButton = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.ScrollDownButton>
 >(SelectScrollDownButtonRender);
 
+
 // hygiene-ignore single-use -- Keep SelectContentRender as a named declaration so its authored TSDoc stays attached. TSDoc: Renders option groups with optional portal placement and scroll controls.
 /**
  * Renders option groups with optional portal placement and scroll controls.
@@ -231,6 +240,7 @@ const SelectScrollDownButton = React.forwardRef<
  *
  * @return The scrollable option panel, optionally rendered in a portal.
  */
+// @terra-test-source styling.components.ui.select.content-render
 function SelectContentRender(
   attrs: React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content> & {
     portalled?: boolean;
@@ -283,6 +293,7 @@ const SelectContent = React.forwardRef<
   }
 >(SelectContentRender);
 
+
 // hygiene-ignore single-use -- Keep SelectLabelRender as a named React component to preserve its identity. TSDoc: Renders a group heading above related select options.
 /**
  * Renders a group heading above related select options.
@@ -292,6 +303,7 @@ const SelectContent = React.forwardRef<
  *
  * @return The styled option group label.
  */
+// @terra-test-source styling.components.ui.select.label-render
 function SelectLabelRender(
   attrs: React.ComponentPropsWithoutRef<typeof SelectPrimitive.Label>,
   ref: React.ForwardedRef<React.ElementRef<typeof SelectPrimitive.Label>>,
@@ -311,6 +323,7 @@ const SelectLabel = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Label>
 >(SelectLabelRender);
 
+
 // hygiene-ignore single-use -- Keep SelectItemRender as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a selectable option with size and selection styling.
 /**
  * Renders a selectable option with size and selection styling.
@@ -320,6 +333,7 @@ const SelectLabel = React.forwardRef<
  *
  * @return A selectable option row with an optional leading icon.
  */
+// @terra-test-source styling.components.ui.select.item-render
 function SelectItemRender(
   attrs: React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item> & {
     icon?: React.ReactNode;
@@ -367,6 +381,7 @@ const SelectItem = React.forwardRef<
   }
 >(SelectItemRender);
 
+
 // hygiene-ignore single-use -- Keep SelectSeparatorRender as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the divider between logical groups of select options.
 /**
  * Renders the divider between logical groups of select options.
@@ -376,6 +391,7 @@ const SelectItem = React.forwardRef<
  *
  * @return The option list separator line.
  */
+// @terra-test-source styling.components.ui.select.separator-render
 function SelectSeparatorRender(
   attrs: React.ComponentPropsWithoutRef<typeof SelectPrimitive.Separator>,
   ref: React.ForwardedRef<React.ElementRef<typeof SelectPrimitive.Separator>>,

@@ -14,6 +14,7 @@ import { cn } from "../../lib/cn.js";
 import * as React from "react";
 import * as SeparatorPrimitive from "@radix-ui/react-separator";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -27,6 +28,7 @@ COMPONENTS
  *
  * @return A horizontal or vertical divider with shared surface styling.
  */
+// @terra-test-source styling.components.ui.separator.render
 function renderSeparator(
   separatorProps: React.ComponentPropsWithoutRef<
     typeof SeparatorPrimitive.Root

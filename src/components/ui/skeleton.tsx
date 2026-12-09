@@ -10,6 +10,7 @@ IMPORTS
 // API
 import { cn } from "../../lib/cn.js";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -25,6 +26,7 @@ COMPONENTS
  *
  * @return A pulsing status placeholder.
  */
+// @terra-test-source styling.components.ui.skeleton
 function Skeleton({
   className,
   "aria-label": ariaLabel,

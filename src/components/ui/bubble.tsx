@@ -43,6 +43,7 @@ const BUBBLE_VARIANTS = cva(
   },
 );
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -57,6 +58,7 @@ COMPONENTS
  *
  * @return A message bubble with variant and alignment metadata.
  */
+// @terra-test-source styling.components.ui.bubble.render
 function Bubble({
   variant = "default",
   align = "start",
@@ -77,6 +79,7 @@ function Bubble({
   );
 }
 
+
 /**
  * Rounded, wrapping container for the bubble's body content.
  *
@@ -85,6 +88,7 @@ function Bubble({
  *
  * @return A rounded, wrapping div for message content.
  */
+// @terra-test-source styling.components.ui.bubble.content
 function BubbleContent({
   className,
   ...attrs

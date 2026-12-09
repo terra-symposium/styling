@@ -39,6 +39,7 @@ type CheckboxProps = React.ComponentPropsWithoutRef<
   name?: string;
 };
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -54,6 +55,7 @@ COMPONENTS
  *
  * @return Nothing; form state and the caller callback receive the change.
  */
+// @terra-test-source styling.components.ui.checkbox.update-value
 function updateCheckboxVal(
   next: Parameters<
     NonNullable<
@@ -75,6 +77,7 @@ function updateCheckboxVal(
   onCheckedChange?.(next);
 }
 
+
 // hygiene-ignore single-use -- Keep renderCheckbox as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a controlled or form-registered Radix checkbox.
 /**
  * Renders a controlled or form-registered Radix checkbox.
@@ -84,6 +87,7 @@ function updateCheckboxVal(
  *
  * @return A themed checkbox with form synchronization when available.
  */
+// @terra-test-source styling.components.ui.checkbox.render
 function renderCheckbox(
   checkboxProps: CheckboxProps,
   ref: React.ForwardedRef<React.ElementRef<typeof CheckboxPrimitive.Root>>,
@@ -98,10 +102,12 @@ function renderCheckbox(
   } = checkboxProps;
   const form = useOptionalFormCtx<FieldValues>();
   const formChecked = form && name ? form.watch(name) : undefined;
+
   // hygiene-ignore single-use -- Keep initializeFormValue as a named declaration so its authored TSDoc stays attached. TSDoc: Seeds a registered checkbox from its initial value without marking it dirty.
   /**
    * Seeds a registered checkbox from its initial value without marking it dirty.
    */
+  // @terra-test-source styling.components.ui.checkbox.initialize-form-value
   function initFormVal(): void {
     const initialVal = checked ?? defaultChecked;
     if (
@@ -114,6 +120,7 @@ function renderCheckbox(
     form.setValue(name, initialVal as never, { shouldDirty: false });
   }
   React.useEffect(initFormVal, [form, name, checked, defaultChecked]);
+
   // hygiene-ignore single-use -- Keep handleCheckedChange as a named declaration so its authored TSDoc stays attached. TSDoc: Persists the Radix state and notifies the optional caller callback.
   /**
    * Persists the Radix state and notifies the optional caller callback.
@@ -122,6 +129,7 @@ function renderCheckbox(
    *
    * @return Nothing; the form and caller receive the value in order.
    */
+  // @terra-test-source styling.components.ui.checkbox.handle-change
   function handleCheckedChange(
     next: Parameters<
       NonNullable<
@@ -169,6 +177,7 @@ const Checkbox = React.forwardRef<
   CheckboxProps
 >(renderCheckbox);
 
+
 // hygiene-ignore single-use -- Keep renderCheckboxIndicator as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the optional checkbox icon or mark inside Radix's indicator slot.
 /**
  * Renders the optional checkbox icon or mark inside Radix's indicator slot.
@@ -178,6 +187,7 @@ const Checkbox = React.forwardRef<
  *
  * @return The centered checkbox indicator.
  */
+// @terra-test-source styling.components.ui.checkbox.indicator
 function renderCheckboxIndicator(
   indicatorProps: React.ComponentPropsWithoutRef<
     typeof CheckboxPrimitive.Indicator

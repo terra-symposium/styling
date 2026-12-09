@@ -29,6 +29,7 @@ TYPES
  */
 type PasswordInputProps = Omit<InputProps, "type">;
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -42,6 +43,7 @@ COMPONENTS
  *
  * @return A password input with a show or hide control.
  */
+// @terra-test-source styling.components.ui.password-input.render
 function renderPasswordInput(
   inputProps: PasswordInputProps,
   ref: React.ForwardedRef<HTMLInputElement>,
@@ -49,6 +51,7 @@ function renderPasswordInput(
   const { className, ...props } = inputProps;
   const [visible, setVisible] = React.useState(false);
   const label = visible ? "Hide password" : "Show password";
+
   // hygiene-ignore single-use -- Keep invertVisibility as a named declaration so its authored TSDoc stays attached. TSDoc: Returns the opposite visibility state for React's state updater.
   /**
    * Returns the opposite visibility state for React's state updater.
@@ -57,15 +60,18 @@ function renderPasswordInput(
    *
    * @return The visibility state to apply next.
    */
+  // @terra-test-source styling.components.ui.password-input.invert-visibility
   function invertVisibility(curr: boolean): boolean {
     return !curr;
   }
+
   // hygiene-ignore single-use -- Keep toggleVisibility as a named declaration so its authored TSDoc stays attached. TSDoc: Toggles whether password characters are visible.
   /**
    * Toggles whether password characters are visible.
    *
    * @return Nothing; the input visibility state is inverted.
    */
+  // @terra-test-source styling.components.ui.password-input.toggle-visibility
   function toggleVisibility(): void {
     setVisible(invertVisibility);
   }

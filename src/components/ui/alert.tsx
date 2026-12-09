@@ -36,6 +36,7 @@ type AlertStatusProps = {
   title?: React.ReactNode;
 };
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -49,6 +50,7 @@ COMPONENTS
  *
  * @return An alert-role div using the selected surface treatment.
  */
+// @terra-test-source styling.components.ui.alert.render
 function renderAlert(
   alertProps: React.HTMLAttributes<HTMLDivElement> & {
     variant?: VariantProps<typeof SURFACE_VARIANTS>["variant"] | "default";
@@ -75,6 +77,7 @@ function renderAlert(
 }
 const Alert = React.forwardRef(renderAlert);
 
+
 // hygiene-ignore single-use -- Keep renderAlertTitle as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the alert heading with its shared text treatment.
 /**
  * Renders the alert heading with its shared text treatment.
@@ -84,6 +87,7 @@ const Alert = React.forwardRef(renderAlert);
  *
  * @return A styled alert heading element.
  */
+// @terra-test-source styling.components.ui.alert.title
 function renderAlertTitle(
   titleProps: React.HTMLAttributes<HTMLHeadingElement>,
   ref: React.ForwardedRef<HTMLParagraphElement>,
@@ -99,6 +103,7 @@ function renderAlertTitle(
 }
 const AlertTitle = React.forwardRef(renderAlertTitle);
 
+
 // hygiene-ignore single-use -- Keep renderAlertDescription as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the supporting text beneath an alert title.
 /**
  * Renders the supporting text beneath an alert title.
@@ -108,6 +113,7 @@ const AlertTitle = React.forwardRef(renderAlertTitle);
  *
  * @return A styled alert-description div.
  */
+// @terra-test-source styling.components.ui.alert.description
 function renderAlertDescription(
   descriptionProps: React.HTMLAttributes<HTMLParagraphElement>,
   ref: React.ForwardedRef<HTMLParagraphElement>,
@@ -122,6 +128,7 @@ function renderAlertDescription(
   );
 }
 const AlertDescription = React.forwardRef(renderAlertDescription);
+
 
 /*//////////////////////////////////////////////////
 HELPERS
@@ -140,6 +147,7 @@ HELPERS
  *
  * @return An alert with a heading and supporting description.
  */
+// @terra-test-source styling.components.ui.alert.status-helper
 function statusAlert(
   variant: NonNullable<VariantProps<typeof SURFACE_VARIANTS>["variant"]>,
   defaultTitle: string,
@@ -163,6 +171,7 @@ function statusAlert(
   );
 }
 
+
 /**
  * Renders an alert for destructive error feedback.
  *
@@ -170,9 +179,11 @@ function statusAlert(
  *
  * @return A destructive alert titled `Error` unless a custom title is provided.
  */
+// @terra-test-source styling.components.ui.alert.error
 export function AlertError(alertProps: AlertStatusProps): React.JSX.Element {
   return statusAlert("destructive-tonal", "Error", alertProps);
 }
+
 
 /**
  * Renders an alert for successful completion feedback.
@@ -181,9 +192,11 @@ export function AlertError(alertProps: AlertStatusProps): React.JSX.Element {
  *
  * @return A success alert titled `Success` unless a custom title is provided.
  */
+// @terra-test-source styling.components.ui.alert.success
 export function AlertSuccess(alertProps: AlertStatusProps): React.JSX.Element {
   return statusAlert("success-tonal", "Success", alertProps);
 }
+
 
 /**
  * Renders an alert for warnings that need attention.
@@ -192,9 +205,11 @@ export function AlertSuccess(alertProps: AlertStatusProps): React.JSX.Element {
  *
  * @return A caution-toned alert titled `Warning` unless a custom title is provided.
  */
+// @terra-test-source styling.components.ui.alert.warning
 export function AlertWarning(alertProps: AlertStatusProps): React.JSX.Element {
   return statusAlert("caution-tonal", "Warning", alertProps);
 }
+
 
 /**
  * Renders an informational alert.
@@ -206,6 +221,7 @@ export function AlertWarning(alertProps: AlertStatusProps): React.JSX.Element {
  * @docsUseWhen Use AlertInfo, AlertWarning, or AlertError for persistent feedback in the page; use toast() for brief notices.
  * @docsDont Avoid a hand-styled div with role="status" or role="alert"; use the matching Alert component for persistent feedback.
  */
+// @terra-test-source styling.components.ui.alert.info
 export function AlertInfo(alertProps: AlertStatusProps): React.JSX.Element {
   return statusAlert("secondary-tonal", "Information", alertProps);
 }

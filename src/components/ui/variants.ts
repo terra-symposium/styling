@@ -17,6 +17,7 @@ import { cva } from "class-variance-authority";
 // TYPES
 import type { FormControlVariant, UiColor, UiSize, UiType } from "./types.js";
 
+
 /*//////////////////////////////////////////////////
 MATRIX HELPERS
 //////////////////////////////////////////////////*/
@@ -28,6 +29,7 @@ MATRIX HELPERS
  *
  * @return A flat map whose keys match the CVA variant names.
  */
+// @terra-test-source styling.components.ui.variants.flatten-color-type-grid
 function flattenColorTypeGrid<T extends Record<string, Record<string, string>>>(
   grid: T,
 ): Record<string, string> {

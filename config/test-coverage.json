@@ -1,0 +1,6177 @@
+{
+  "version": 1,
+  "sources": [
+    "config/eslint.config.mjs",
+    "config/prettier.config.cjs",
+    "config/styling-docs-astro.mjs",
+    "config/tailwind.global.config.mjs",
+    "config/tailwind.postcss.config.cjs",
+    "scripts/clean-build.mjs",
+    "scripts/compile-effects.cjs",
+    "scripts/docs-site-process.mjs",
+    "scripts/generate-component-tsdocs.mjs",
+    "scripts/powerpoint-template.mjs",
+    "scripts/serve-docs-preview.mjs",
+    "scripts/test-report.mjs",
+    "src/components/data-list.tsx",
+    "src/components/data-table.tsx",
+    "src/components/docs/toolbar-frame.tsx",
+    "src/components/field.tsx",
+    "src/components/forms.tsx",
+    "src/components/ui/accordion.tsx",
+    "src/components/ui/alert-dialog.tsx",
+    "src/components/ui/alert.tsx",
+    "src/components/ui/avatar.tsx",
+    "src/components/ui/badge.tsx",
+    "src/components/ui/bubble.tsx",
+    "src/components/ui/button-group.tsx",
+    "src/components/ui/button.tsx",
+    "src/components/ui/calendar.tsx",
+    "src/components/ui/card.tsx",
+    "src/components/ui/carousel.tsx",
+    "src/components/ui/checkbox.tsx",
+    "src/components/ui/collapsible.tsx",
+    "src/components/ui/combobox.tsx",
+    "src/components/ui/command.tsx",
+    "src/components/ui/context-menu.tsx",
+    "src/components/ui/dialog.tsx",
+    "src/components/ui/drawer.tsx",
+    "src/components/ui/dropdown-menu.tsx",
+    "src/components/ui/empty.tsx",
+    "src/components/ui/form-select.tsx",
+    "src/components/ui/form.tsx",
+    "src/components/ui/hint.tsx",
+    "src/components/ui/input-otp.tsx",
+    "src/components/ui/input.tsx",
+    "src/components/ui/label.tsx",
+    "src/components/ui/message-scroller.tsx",
+    "src/components/ui/message.tsx",
+    "src/components/ui/pagination.tsx",
+    "src/components/ui/password-input.tsx",
+    "src/components/ui/popover.tsx",
+    "src/components/ui/portal-container.tsx",
+    "src/components/ui/progress.tsx",
+    "src/components/ui/radio-group.tsx",
+    "src/components/ui/resizable.tsx",
+    "src/components/ui/scroll-area.tsx",
+    "src/components/ui/select.tsx",
+    "src/components/ui/separator.tsx",
+    "src/components/ui/sheet.tsx",
+    "src/components/ui/skeleton.tsx",
+    "src/components/ui/slider.tsx",
+    "src/components/ui/sonner.tsx",
+    "src/components/ui/spinner.tsx",
+    "src/components/ui/switch.tsx",
+    "src/components/ui/table.tsx",
+    "src/components/ui/tabs.tsx",
+    "src/components/ui/textarea.tsx",
+    "src/components/ui/toggle-group.tsx",
+    "src/components/ui/toggle.tsx",
+    "src/components/ui/tooltip.tsx",
+    "src/components/ui/variants.ts",
+    "src/documents/document.ts",
+    "src/documents/index.ts",
+    "src/documents/spreadsheet.ts",
+    "src/documents/theme.ts",
+    "src/lib/avatar.ts",
+    "src/lib/cn.ts",
+    "src/lib/hue.ts",
+    "src/lib/tailwind-preset.ts"
+  ],
+  "items": [
+    {
+      "id": "styling.components.data-list.mapped-list",
+      "source": "src/components/data-list.tsx",
+      "kind": "behavior",
+      "functions": [
+        "MappedList"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.data-list.mapped-list.ordered-custom",
+          "file": "tests/ui/data-list.test.ts"
+        },
+        {
+          "id": "styling.components.data-list.mapped-list.nodes-default",
+          "file": "tests/ui/data-list.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.data-list.metric-grid",
+      "source": "src/components/data-list.tsx",
+      "kind": "behavior",
+      "functions": [
+        "MetricGrid"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.data-list.metric-grid.render",
+          "file": "tests/ui/data-list.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.data-table.cell",
+      "source": "src/components/data-table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderCell"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.data-table.row.presentation",
+          "file": "tests/ui/data-table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.data-table.cell-classes",
+      "source": "src/components/data-table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "cellContentClass"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.data-table.row.presentation",
+          "file": "tests/ui/data-table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.data-table.column-header",
+      "source": "src/components/data-table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderColHeader"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.data-table.content.rows",
+          "file": "tests/ui/data-table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.data-table.content",
+      "source": "src/components/data-table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "DataTableContent"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.data-table.content.rows",
+          "file": "tests/ui/data-table.test.ts"
+        },
+        {
+          "id": "styling.components.data-table.content.empty",
+          "file": "tests/ui/data-table.test.ts"
+        },
+        {
+          "id": "styling.components.data-table.content.mapped-fields",
+          "file": "tests/ui/data-table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.data-table.row",
+      "source": "src/components/data-table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "DataTableRow"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.data-table.row.presentation",
+          "file": "tests/ui/data-table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.data-table.table-row",
+      "source": "src/components/data-table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderTableRow"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.data-table.content.rows",
+          "file": "tests/ui/data-table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.data-table.card",
+      "source": "src/components/data-table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "DataTableCard"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.data-table.card.render",
+          "file": "tests/ui/data-table-card.test.tsx"
+        },
+        {
+          "id": "styling.components.data-table.card.toolbar",
+          "file": "tests/ui/data-table-card.test.tsx"
+        },
+        {
+          "id": "styling.components.data-table.card.actions",
+          "file": "tests/ui/data-table-card.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.docs.toolbar-frame",
+      "source": "src/components/docs/toolbar-frame.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.docs.toolbar-frame.render",
+          "file": "tests/ui/toolbar-frame.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.field.description",
+      "source": "src/components/field.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FieldDescription"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.field.label-description",
+          "file": "tests/ui/field.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.field.error",
+      "source": "src/components/field.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FieldError"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.field.error-states",
+          "file": "tests/ui/field.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.field.group",
+      "source": "src/components/field.tsx",
+      "kind": "behavior",
+      "functions": [
+        "Field"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.field.orientation-and-props",
+          "file": "tests/ui/field.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.field.label",
+      "source": "src/components/field.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FieldLabel"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.field.label-description",
+          "file": "tests/ui/field.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.checkbox-change",
+      "source": "src/components/forms.tsx",
+      "kind": "excluded",
+      "functions": [
+        "handleCheckedChange"
+      ],
+      "category": "owner-covered",
+      "reason": "Checkbox indeterminate normalization and checked forwarding are exercised through the mapped control change case.",
+      "tests": [
+        {
+          "id": "styling.components.forms.control-changes",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.confirmation-actions",
+      "source": "src/components/forms.tsx",
+      "kind": "behavior",
+      "functions": [
+        "ConfirmationActions"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.forms.confirmation-actions",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.control",
+      "source": "src/components/forms.tsx",
+      "kind": "behavior",
+      "functions": [
+        "MappedFormControl"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.forms.input-accessibility",
+          "file": "tests/ui/forms.test.ts"
+        },
+        {
+          "id": "styling.components.forms.control-changes",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.error-text",
+      "source": "src/components/forms.tsx",
+      "kind": "excluded",
+      "functions": [
+        "FormErrText"
+      ],
+      "category": "owner-covered",
+      "reason": "Shared alert markup is asserted through both field-layout and mapped field-error output.",
+      "tests": [
+        {
+          "id": "styling.components.forms.field-layout",
+          "file": "tests/ui/forms.test.ts"
+        },
+        {
+          "id": "styling.components.forms.field-error",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.field-error",
+      "source": "src/components/forms.tsx",
+      "kind": "behavior",
+      "functions": [
+        "MappedFormFieldError"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.forms.field-error",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.field-layout",
+      "source": "src/components/forms.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FormFieldLayout"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.forms.field-layout",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.fields",
+      "source": "src/components/forms.tsx",
+      "kind": "behavior",
+      "functions": [
+        "MappedFormFields"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.forms.fields.titled-grid",
+          "file": "tests/ui/forms.test.ts"
+        },
+        {
+          "id": "styling.components.forms.fields.groups",
+          "file": "tests/ui/forms.test.ts"
+        },
+        {
+          "id": "styling.components.forms.radio-options",
+          "file": "tests/ui/forms.test.ts"
+        },
+        {
+          "id": "styling.components.forms.checkbox.default-orientation",
+          "file": "tests/ui/forms.test.ts"
+        },
+        {
+          "id": "styling.components.forms.checkbox.horizontal-orientation",
+          "file": "tests/ui/forms.test.ts"
+        },
+        {
+          "id": "styling.components.forms.checkbox.generated-id",
+          "file": "tests/ui/forms.test.ts"
+        },
+        {
+          "id": "styling.components.forms.checkbox.custom-control",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.input-change",
+      "source": "src/components/forms.tsx",
+      "kind": "excluded",
+      "functions": [
+        "handleInputChange"
+      ],
+      "category": "owner-covered",
+      "reason": "Input value extraction is exercised through the mapped control change case.",
+      "tests": [
+        {
+          "id": "styling.components.forms.control-changes",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.layout-class-name",
+      "source": "src/components/forms.tsx",
+      "kind": "behavior",
+      "functions": [
+        "formLayoutClassName"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.forms.layouts",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.radio-option",
+      "source": "src/components/forms.tsx",
+      "kind": "excluded",
+      "functions": [
+        "renderRadioOpt"
+      ],
+      "category": "owner-covered",
+      "reason": "Each option projection is asserted through public radio label, selected, and disabled output.",
+      "tests": [
+        {
+          "id": "styling.components.forms.radio-options",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.render-field",
+      "source": "src/components/forms.tsx",
+      "kind": "excluded",
+      "functions": [
+        "renderField"
+      ],
+      "category": "owner-covered",
+      "reason": "Field id, label, control, and feedback composition is asserted through the public mapped fields cases.",
+      "tests": [
+        {
+          "id": "styling.components.forms.fields.titled-grid",
+          "file": "tests/ui/forms.test.ts"
+        },
+        {
+          "id": "styling.components.forms.fields.groups",
+          "file": "tests/ui/forms.test.ts"
+        },
+        {
+          "id": "styling.components.forms.radio-options",
+          "file": "tests/ui/forms.test.ts"
+        },
+        {
+          "id": "styling.components.forms.input-accessibility",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.render-group",
+      "source": "src/components/forms.tsx",
+      "kind": "excluded",
+      "functions": [
+        "renderGroup variable"
+      ],
+      "category": "owner-covered",
+      "reason": "Group layout, title linkage, and custom grid selection are asserted through public mapped fields cases.",
+      "tests": [
+        {
+          "id": "styling.components.forms.fields.titled-grid",
+          "file": "tests/ui/forms.test.ts"
+        },
+        {
+          "id": "styling.components.forms.fields.groups",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.render-mapped-field",
+      "source": "src/components/forms.tsx",
+      "kind": "excluded",
+      "functions": [
+        "field callback"
+      ],
+      "category": "owner-covered",
+      "reason": "The per-group field mapping and generated group-scoped IDs are asserted through the groups data case.",
+      "tests": [
+        {
+          "id": "styling.components.forms.fields.groups",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.render-mapped-group",
+      "source": "src/components/forms.tsx",
+      "kind": "excluded",
+      "functions": [
+        "group callback"
+      ],
+      "category": "owner-covered",
+      "reason": "The per-group mapping preserves each title, grid, and generated field identity in the groups data case.",
+      "tests": [
+        {
+          "id": "styling.components.forms.fields.groups",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.slider-change",
+      "source": "src/components/forms.tsx",
+      "kind": "excluded",
+      "functions": [
+        "handleSliderChange"
+      ],
+      "category": "owner-covered",
+      "reason": "Slider first-value selection and empty-value handling are exercised through the mapped control change case.",
+      "tests": [
+        {
+          "id": "styling.components.forms.control-changes",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.forms.textarea-change",
+      "source": "src/components/forms.tsx",
+      "kind": "excluded",
+      "functions": [
+        "handleTextareaChange"
+      ],
+      "category": "owner-covered",
+      "reason": "Textarea value extraction is exercised through the mapped control change case.",
+      "tests": [
+        {
+          "id": "styling.components.forms.control-changes",
+          "file": "tests/ui/forms.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.accordion.content-render",
+      "source": "src/components/ui/accordion.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.accordion.root-variants",
+          "file": "tests/ui/accordion.test.ts"
+        },
+        {
+          "id": "styling.components.ui.accordion.part-overrides",
+          "file": "tests/ui/accordion.test.ts"
+        },
+        {
+          "id": "styling.components.ui.accordion.relationships",
+          "file": "tests/ui/interactive-controls.test.ts"
+        }
+      ],
+      "functions": [
+        "AccordionContentRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.accordion.item-render",
+      "source": "src/components/ui/accordion.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.accordion.root-variants",
+          "file": "tests/ui/accordion.test.ts"
+        },
+        {
+          "id": "styling.components.ui.accordion.part-overrides",
+          "file": "tests/ui/accordion.test.ts"
+        }
+      ],
+      "functions": [
+        "AccordionItemRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.accordion.root",
+      "source": "src/components/ui/accordion.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.accordion.root-variants",
+          "file": "tests/ui/accordion.test.ts"
+        },
+        {
+          "id": "styling.components.ui.accordion.part-overrides",
+          "file": "tests/ui/accordion.test.ts"
+        },
+        {
+          "id": "styling.components.ui.accordion.relationships",
+          "file": "tests/ui/interactive-controls.test.ts"
+        }
+      ],
+      "functions": [
+        "Accordion"
+      ]
+    },
+    {
+      "id": "styling.components.ui.accordion.trigger-render",
+      "source": "src/components/ui/accordion.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.accordion.root-variants",
+          "file": "tests/ui/accordion.test.ts"
+        },
+        {
+          "id": "styling.components.ui.accordion.part-overrides",
+          "file": "tests/ui/accordion.test.ts"
+        },
+        {
+          "id": "styling.components.ui.accordion.relationships",
+          "file": "tests/ui/interactive-controls.test.ts"
+        }
+      ],
+      "functions": [
+        "AccordionTriggerRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.accordion.variant",
+      "source": "src/components/ui/accordion.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.accordion.root-variants",
+          "file": "tests/ui/accordion.test.ts"
+        },
+        {
+          "id": "styling.components.ui.accordion.part-overrides",
+          "file": "tests/ui/accordion.test.ts"
+        }
+      ],
+      "functions": [
+        "useAccordionVariant"
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert-dialog.action",
+      "source": "src/components/ui/alert-dialog.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.alert-dialog.action",
+          "file": "tests/ui/alert-dialog.test.tsx"
+        }
+      ],
+      "functions": [
+        "AlertDialogAction"
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert-dialog.cancel",
+      "source": "src/components/ui/alert-dialog.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.alert-dialog.cancel",
+          "file": "tests/ui/alert-dialog.test.tsx"
+        }
+      ],
+      "functions": [
+        "AlertDialogCancel"
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert-dialog.content",
+      "source": "src/components/ui/alert-dialog.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.alert-dialog.content",
+          "file": "tests/ui/alert-dialog.test.tsx"
+        }
+      ],
+      "functions": [
+        "AlertDialogContent"
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert-dialog.description",
+      "source": "src/components/ui/alert-dialog.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.alert-dialog.description",
+          "file": "tests/ui/alert-dialog.test.tsx"
+        }
+      ],
+      "functions": [
+        "AlertDialogDescription"
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert-dialog.footer",
+      "source": "src/components/ui/alert-dialog.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.alert-dialog.footer",
+          "file": "tests/ui/alert-dialog.test.tsx"
+        }
+      ],
+      "functions": [
+        "AlertDialogFooter"
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert-dialog.header",
+      "source": "src/components/ui/alert-dialog.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.alert-dialog.header",
+          "file": "tests/ui/alert-dialog.test.tsx"
+        }
+      ],
+      "functions": [
+        "AlertDialogHeader"
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert-dialog.overlay",
+      "source": "src/components/ui/alert-dialog.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.alert-dialog.overlay",
+          "file": "tests/ui/alert-dialog.test.tsx"
+        }
+      ],
+      "functions": [
+        "AlertDialogOverlay"
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert-dialog.portal",
+      "source": "src/components/ui/alert-dialog.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.alert-dialog.portal",
+          "file": "tests/ui/alert-dialog.test.tsx"
+        }
+      ],
+      "functions": [
+        "AlertDialogPortal"
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert-dialog.root",
+      "source": "src/components/ui/alert-dialog.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.alert-dialog.root",
+          "file": "tests/ui/alert-dialog.test.tsx"
+        }
+      ],
+      "functions": [
+        "AlertDialog"
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert-dialog.title",
+      "source": "src/components/ui/alert-dialog.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.alert-dialog.title",
+          "file": "tests/ui/alert-dialog.test.tsx"
+        }
+      ],
+      "functions": [
+        "AlertDialogTitle"
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert.description",
+      "source": "src/components/ui/alert.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderAlertDescription"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.alert.parts",
+          "file": "tests/ui/alert.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert.error",
+      "source": "src/components/ui/alert.tsx",
+      "kind": "behavior",
+      "functions": [
+        "AlertError"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.alert.status",
+          "file": "tests/ui/alert.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.alert.custom-content",
+          "file": "tests/ui/alert.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert.info",
+      "source": "src/components/ui/alert.tsx",
+      "kind": "behavior",
+      "functions": [
+        "AlertInfo"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.alert.status",
+          "file": "tests/ui/alert.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.alert.custom-content",
+          "file": "tests/ui/alert.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert.render",
+      "source": "src/components/ui/alert.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderAlert"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.alert.surface",
+          "file": "tests/ui/alert.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert.status-helper",
+      "source": "src/components/ui/alert.tsx",
+      "kind": "behavior",
+      "functions": [
+        "statusAlert"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.alert.custom-content",
+          "file": "tests/ui/alert.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.alert.description-fallback",
+          "file": "tests/ui/alert.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert.success",
+      "source": "src/components/ui/alert.tsx",
+      "kind": "behavior",
+      "functions": [
+        "AlertSuccess"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.alert.status",
+          "file": "tests/ui/alert.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.alert.custom-content",
+          "file": "tests/ui/alert.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert.title",
+      "source": "src/components/ui/alert.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderAlertTitle"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.alert.parts",
+          "file": "tests/ui/alert.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.alert.warning",
+      "source": "src/components/ui/alert.tsx",
+      "kind": "behavior",
+      "functions": [
+        "AlertWarning"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.alert.status",
+          "file": "tests/ui/alert.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.alert.custom-content",
+          "file": "tests/ui/alert.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.avatar.fallback",
+      "source": "src/components/ui/avatar.tsx",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "functions": [
+        "renderAvatarFallback"
+      ],
+      "reason": "The private fallback renderer is asserted through the exported AvatarFallback wrapper and both public identity wrappers.",
+      "tests": [
+        {
+          "id": "styling.components.ui.avatar.primitives",
+          "file": "tests/ui/avatar.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.avatar.image",
+      "source": "src/components/ui/avatar.tsx",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "functions": [
+        "renderAvatarImg"
+      ],
+      "reason": "The private image renderer is asserted through its exported AvatarImage wrapper and public identity image props.",
+      "tests": [
+        {
+          "id": "styling.components.ui.avatar.primitives",
+          "file": "tests/ui/avatar.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.avatar.organisation",
+      "source": "src/components/ui/avatar.tsx",
+      "kind": "behavior",
+      "functions": [
+        "OrganisationAvatar"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.avatar.organisation",
+          "file": "tests/ui/avatar.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.avatar.root",
+      "source": "src/components/ui/avatar.tsx",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "functions": [
+        "renderAvatarRoot"
+      ],
+      "reason": "The private root renderer is asserted through the exported Avatar primitive and both public identity wrappers.",
+      "tests": [
+        {
+          "id": "styling.components.ui.avatar.primitives",
+          "file": "tests/ui/avatar.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.avatar.user",
+      "source": "src/components/ui/avatar.tsx",
+      "kind": "behavior",
+      "functions": [
+        "UserAvatar"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.avatar.user",
+          "file": "tests/ui/avatar.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.badge",
+      "source": "src/components/ui/badge.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.badge.defaults",
+          "file": "tests/ui/badge.test.ts"
+        },
+        {
+          "id": "styling.components.ui.badge.props",
+          "file": "tests/ui/badge.test.ts"
+        },
+        {
+          "id": "styling.components.ui.badge.as-child",
+          "file": "tests/ui/badge.test.ts"
+        }
+      ],
+      "functions": [
+        "Badge"
+      ]
+    },
+    {
+      "id": "styling.components.ui.bubble.content",
+      "source": "src/components/ui/bubble.tsx",
+      "kind": "behavior",
+      "functions": [
+        "BubbleContent"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.bubble.content",
+          "file": "tests/ui/bubble.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.bubble.render",
+      "source": "src/components/ui/bubble.tsx",
+      "kind": "behavior",
+      "functions": [
+        "Bubble"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.bubble.render",
+          "file": "tests/ui/bubble.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.bubble.variant-matrix",
+          "file": "tests/ui/bubble.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.button-group",
+      "source": "src/components/ui/button-group.tsx",
+      "kind": "behavior",
+      "functions": [
+        "ButtonGroup"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.button-group",
+          "file": "tests/ui/button-group.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.button.link",
+      "source": "src/components/ui/button.tsx",
+      "kind": "behavior",
+      "functions": [
+        "ButtonLinkRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.button.link",
+          "file": "tests/ui/button.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.button.render",
+      "source": "src/components/ui/button.tsx",
+      "kind": "behavior",
+      "functions": [
+        "ButtonRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.button.render",
+          "file": "tests/ui/button.test.ts"
+        },
+        {
+          "id": "styling.components.ui.button.loading",
+          "file": "tests/ui/button.test.ts"
+        },
+        {
+          "id": "styling.components.ui.button.as-child",
+          "file": "tests/ui/button.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.calendar.chevron",
+      "source": "src/components/ui/calendar.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CalendarChevron"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.calendar.chevron",
+          "file": "tests/ui/calendar.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.calendar.day-button",
+      "source": "src/components/ui/calendar.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CalendarDayButton"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.calendar.day-button",
+          "file": "tests/ui/calendar.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.calendar.focus-effect",
+      "source": "src/components/ui/calendar.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.calendar.focus-effect",
+          "file": "tests/ui/calendar-focus.spec.ts"
+        }
+      ],
+      "functions": [
+        "focusDayButton"
+      ]
+    },
+    {
+      "id": "styling.components.ui.calendar.month-dropdown",
+      "source": "src/components/ui/calendar.tsx",
+      "kind": "behavior",
+      "functions": [
+        "fmtMonthDropdown"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.calendar.month-dropdown",
+          "file": "tests/ui/calendar.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.calendar.nav-classes",
+      "source": "src/components/ui/calendar.tsx",
+      "kind": "behavior",
+      "functions": [
+        "getNavButtonClassName"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.calendar.nav-classes",
+          "file": "tests/ui/calendar.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.calendar.render",
+      "source": "src/components/ui/calendar.tsx",
+      "kind": "behavior",
+      "functions": [
+        "Calendar"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.calendar.render",
+          "file": "tests/ui/calendar.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.calendar.root",
+      "source": "src/components/ui/calendar.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CalendarRoot"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.calendar.root",
+          "file": "tests/ui/calendar.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.calendar.week-number",
+      "source": "src/components/ui/calendar.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CalendarWeekNumber"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.calendar.week-number",
+          "file": "tests/ui/calendar.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.card.action",
+      "source": "src/components/ui/card.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CardActionRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.card.action",
+          "file": "tests/ui/card.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.card.content",
+      "source": "src/components/ui/card.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CardContentRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.card.content",
+          "file": "tests/ui/card.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.card.description",
+      "source": "src/components/ui/card.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CardDescriptionRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.card.description",
+          "file": "tests/ui/card.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.card.footer",
+      "source": "src/components/ui/card.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CardFooterRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.card.footer",
+          "file": "tests/ui/card.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.card.header",
+      "source": "src/components/ui/card.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CardHeaderRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.card.header",
+          "file": "tests/ui/card.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.card.heading",
+      "source": "src/components/ui/card.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CardHeadingRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.card.heading",
+          "file": "tests/ui/card.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.card.meta",
+      "source": "src/components/ui/card.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CardMetaRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.card.meta",
+          "file": "tests/ui/card.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.card.quote",
+      "source": "src/components/ui/card.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CardQuoteRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.card.quote",
+          "file": "tests/ui/card.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.card.root",
+      "source": "src/components/ui/card.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CardRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.card.root",
+          "file": "tests/ui/card.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.card.summary",
+      "source": "src/components/ui/card.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CardSummary"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.card.summary",
+          "file": "tests/ui/card.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.card.text",
+      "source": "src/components/ui/card.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CardTextRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.card.text",
+          "file": "tests/ui/card.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.card.title",
+      "source": "src/components/ui/card.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CardTitleRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.card.title",
+          "file": "tests/ui/card.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.carousel.content",
+      "source": "src/components/ui/carousel.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.carousel.content",
+          "file": "tests/ui/carousel.spec.ts"
+        }
+      ],
+      "functions": [
+        "renderCarouselContent"
+      ]
+    },
+    {
+      "id": "styling.components.ui.carousel.context",
+      "source": "src/components/ui/carousel.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.carousel.context",
+          "file": "tests/ui/carousel.spec.ts"
+        }
+      ],
+      "functions": [
+        "useCarousel"
+      ]
+    },
+    {
+      "id": "styling.components.ui.carousel.item",
+      "source": "src/components/ui/carousel.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.carousel.item",
+          "file": "tests/ui/carousel.spec.ts"
+        }
+      ],
+      "functions": [
+        "renderCarouselItem"
+      ]
+    },
+    {
+      "id": "styling.components.ui.carousel.keyboard-navigation",
+      "source": "src/components/ui/carousel.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.carousel.keyboard-navigation",
+          "file": "tests/ui/carousel.spec.ts"
+        }
+      ],
+      "functions": [
+        "handleCarouselKeyDown"
+      ]
+    },
+    {
+      "id": "styling.components.ui.carousel.move-next",
+      "source": "src/components/ui/carousel.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.carousel.move-next",
+          "file": "tests/ui/carousel.spec.ts"
+        }
+      ],
+      "functions": [
+        "moveToNextSlide"
+      ]
+    },
+    {
+      "id": "styling.components.ui.carousel.move-previous",
+      "source": "src/components/ui/carousel.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.carousel.move-previous",
+          "file": "tests/ui/carousel.spec.ts"
+        }
+      ],
+      "functions": [
+        "moveToPrevSlide"
+      ]
+    },
+    {
+      "id": "styling.components.ui.carousel.next-control",
+      "source": "src/components/ui/carousel.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.carousel.next-control",
+          "file": "tests/ui/carousel.spec.ts"
+        }
+      ],
+      "functions": [
+        "renderCarouselNext"
+      ]
+    },
+    {
+      "id": "styling.components.ui.carousel.previous-control",
+      "source": "src/components/ui/carousel.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.carousel.previous-control",
+          "file": "tests/ui/carousel.spec.ts"
+        }
+      ],
+      "functions": [
+        "renderCarouselPrev"
+      ]
+    },
+    {
+      "id": "styling.components.ui.carousel.publish-api",
+      "source": "src/components/ui/carousel.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.carousel.publish-api",
+          "file": "tests/ui/carousel.spec.ts"
+        }
+      ],
+      "functions": [
+        "publishCarouselApi"
+      ]
+    },
+    {
+      "id": "styling.components.ui.carousel.remove-selection-listener",
+      "source": "src/components/ui/carousel.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.carousel.remove-selection-listener",
+          "file": "tests/ui/carousel.spec.ts"
+        }
+      ],
+      "functions": [
+        "removeCarouselSelectionListener"
+      ]
+    },
+    {
+      "id": "styling.components.ui.carousel.render",
+      "source": "src/components/ui/carousel.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.carousel.render",
+          "file": "tests/ui/carousel.spec.ts"
+        }
+      ],
+      "functions": [
+        "CarouselRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.carousel.subscribe-selection",
+      "source": "src/components/ui/carousel.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.carousel.subscribe-selection",
+          "file": "tests/ui/carousel.spec.ts"
+        }
+      ],
+      "functions": [
+        "subscribeToCarouselSelection"
+      ]
+    },
+    {
+      "id": "styling.components.ui.carousel.update-selection",
+      "source": "src/components/ui/carousel.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.carousel.update-selection",
+          "file": "tests/ui/carousel.spec.ts"
+        }
+      ],
+      "functions": [
+        "updateCarouselSelection"
+      ]
+    },
+    {
+      "id": "styling.components.ui.checkbox.handle-change",
+      "source": "src/components/ui/checkbox.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.checkbox.persists-change",
+          "file": "tests/ui/checkbox-form.spec.ts"
+        }
+      ],
+      "functions": [
+        "handleCheckedChange"
+      ]
+    },
+    {
+      "id": "styling.components.ui.checkbox.indicator",
+      "source": "src/components/ui/checkbox.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.checkbox.indicator-render",
+          "file": "tests/ui/checkbox.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderCheckboxIndicator"
+      ]
+    },
+    {
+      "id": "styling.components.ui.checkbox.initialize-form-value",
+      "source": "src/components/ui/checkbox.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.checkbox.initializes-form-value",
+          "file": "tests/ui/checkbox-form.spec.ts"
+        }
+      ],
+      "functions": [
+        "initFormVal"
+      ]
+    },
+    {
+      "id": "styling.components.ui.checkbox.render",
+      "source": "src/components/ui/checkbox.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.checkbox.public-render",
+          "file": "tests/ui/checkbox.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderCheckbox"
+      ]
+    },
+    {
+      "id": "styling.components.ui.checkbox.update-value",
+      "source": "src/components/ui/checkbox.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.checkbox.callback-after-persist",
+          "file": "tests/ui/checkbox-form.spec.ts"
+        }
+      ],
+      "functions": [
+        "updateCheckboxVal"
+      ]
+    },
+    {
+      "id": "styling.components.ui.collapsible.content",
+      "source": "src/components/ui/collapsible.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.collapsible.content",
+          "file": "tests/ui/collapsible.test.tsx"
+        }
+      ],
+      "functions": [
+        "CollapsibleContent"
+      ]
+    },
+    {
+      "id": "styling.components.ui.collapsible.root",
+      "source": "src/components/ui/collapsible.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.collapsible.root",
+          "file": "tests/ui/collapsible.test.tsx"
+        }
+      ],
+      "functions": [
+        "Collapsible"
+      ]
+    },
+    {
+      "id": "styling.components.ui.collapsible.trigger",
+      "source": "src/components/ui/collapsible.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.collapsible.trigger",
+          "file": "tests/ui/collapsible.test.tsx"
+        }
+      ],
+      "functions": [
+        "CollapsibleTrigger"
+      ]
+    },
+    {
+      "id": "styling.components.ui.combobox.clear-search",
+      "source": "src/components/ui/combobox.tsx",
+      "kind": "behavior",
+      "functions": [
+        "handleSearchClear"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.combobox.clear-search",
+          "file": "tests/ui/combobox.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.combobox.no-callback",
+      "source": "src/components/ui/combobox.tsx",
+      "kind": "behavior",
+      "functions": [
+        "ignoreValChange"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.combobox.no-callback",
+          "file": "tests/ui/combobox.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.combobox.render",
+      "source": "src/components/ui/combobox.tsx",
+      "kind": "behavior",
+      "functions": [
+        "Combobox"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.combobox.render",
+          "file": "tests/ui/combobox.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.combobox.render-option",
+      "source": "src/components/ui/combobox.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderOptItem"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.combobox.render-option",
+          "file": "tests/ui/combobox.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.combobox.resolve-selection",
+      "source": "src/components/ui/combobox.tsx",
+      "kind": "behavior",
+      "functions": [
+        "findOpt"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.combobox.resolve-selection",
+          "file": "tests/ui/combobox.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.combobox.select-option",
+      "source": "src/components/ui/combobox.tsx",
+      "kind": "behavior",
+      "functions": [
+        "handleOptSelect"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.combobox.select-option",
+          "file": "tests/ui/combobox.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.combobox.stale-selection",
+      "source": "src/components/ui/combobox.tsx",
+      "kind": "behavior",
+      "functions": [
+        "reportClearedSelection"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.combobox.stale-selection",
+          "file": "tests/ui/combobox.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.command.dialog",
+      "source": "src/components/ui/command.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CmdDialog"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.command.dialog",
+          "file": "tests/ui/command.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.command.empty",
+      "source": "src/components/ui/command.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.command.empty",
+          "file": "tests/ui/command.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderCmdEmpty"
+      ]
+    },
+    {
+      "id": "styling.components.ui.command.group",
+      "source": "src/components/ui/command.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.command.group",
+          "file": "tests/ui/command.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderCmdGroup"
+      ]
+    },
+    {
+      "id": "styling.components.ui.command.input",
+      "source": "src/components/ui/command.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.command.input",
+          "file": "tests/ui/command.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderCmdInput"
+      ]
+    },
+    {
+      "id": "styling.components.ui.command.item",
+      "source": "src/components/ui/command.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.command.item",
+          "file": "tests/ui/command.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderCmdItem"
+      ]
+    },
+    {
+      "id": "styling.components.ui.command.list",
+      "source": "src/components/ui/command.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.command.list",
+          "file": "tests/ui/command.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderCmdList"
+      ]
+    },
+    {
+      "id": "styling.components.ui.command.root",
+      "source": "src/components/ui/command.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.command.root",
+          "file": "tests/ui/command.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderCmdRoot"
+      ]
+    },
+    {
+      "id": "styling.components.ui.command.search-dialog",
+      "source": "src/components/ui/command.tsx",
+      "kind": "behavior",
+      "functions": [
+        "SearchDialog"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.command.search-dialog",
+          "file": "tests/ui/command.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.command.search-empty",
+      "source": "src/components/ui/command.tsx",
+      "kind": "behavior",
+      "functions": [
+        "SearchEmpty"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.command.search-empty.queries",
+          "file": "tests/ui/command.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.command.separator",
+      "source": "src/components/ui/command.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.command.separator",
+          "file": "tests/ui/command.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderCmdSeparator"
+      ]
+    },
+    {
+      "id": "styling.components.ui.command.shortcut",
+      "source": "src/components/ui/command.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.command.shortcut",
+          "file": "tests/ui/command.test.tsx"
+        }
+      ],
+      "functions": [
+        "CmdShortcut"
+      ]
+    },
+    {
+      "id": "styling.components.ui.context-menu.checkbox-item",
+      "source": "src/components/ui/context-menu.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CtxMenuCheckboxItemRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.context-menu.checkbox-item",
+          "file": "tests/ui/context-menu.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.context-menu.content",
+      "source": "src/components/ui/context-menu.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CtxMenuContentRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.context-menu.content",
+          "file": "tests/ui/context-menu.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.context-menu.item",
+      "source": "src/components/ui/context-menu.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CtxMenuItemRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.context-menu.item",
+          "file": "tests/ui/context-menu.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.context-menu.label",
+      "source": "src/components/ui/context-menu.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CtxMenuLabelRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.context-menu.label",
+          "file": "tests/ui/context-menu.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.context-menu.radio-item",
+      "source": "src/components/ui/context-menu.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CtxMenuRadioItemRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.context-menu.radio-item",
+          "file": "tests/ui/context-menu.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.context-menu.separator",
+      "source": "src/components/ui/context-menu.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CtxMenuSeparatorRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.context-menu.separator",
+          "file": "tests/ui/context-menu.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.context-menu.shortcut",
+      "source": "src/components/ui/context-menu.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CtxMenuShortcutRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.context-menu.shortcut",
+          "file": "tests/ui/context-menu.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.context-menu.sub-content",
+      "source": "src/components/ui/context-menu.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CtxMenuSubContentRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.context-menu.sub-content",
+          "file": "tests/ui/context-menu.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.context-menu.sub-trigger",
+      "source": "src/components/ui/context-menu.tsx",
+      "kind": "behavior",
+      "functions": [
+        "CtxMenuSubTriggerRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.context-menu.sub-trigger",
+          "file": "tests/ui/context-menu.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.dialog.content",
+      "source": "src/components/ui/dialog.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderDialogContent"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.dialog.content",
+          "file": "tests/ui/dialog.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.dialog.description",
+      "source": "src/components/ui/dialog.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderDialogDescription"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.dialog.description",
+          "file": "tests/ui/dialog.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.dialog.footer",
+      "source": "src/components/ui/dialog.tsx",
+      "kind": "behavior",
+      "functions": [
+        "DialogFooter"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.dialog.footer",
+          "file": "tests/ui/dialog.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.dialog.header",
+      "source": "src/components/ui/dialog.tsx",
+      "kind": "behavior",
+      "functions": [
+        "DialogHeader"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.dialog.header",
+          "file": "tests/ui/dialog.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.dialog.overlay",
+      "source": "src/components/ui/dialog.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderDialogOverlay"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.dialog.overlay",
+          "file": "tests/ui/dialog.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.dialog.root",
+      "source": "src/components/ui/dialog.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.dialog.root",
+          "file": "tests/ui/dialog.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.dialog.title",
+      "source": "src/components/ui/dialog.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderDialogTitle"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.dialog.title",
+          "file": "tests/ui/dialog.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.dialog.trigger",
+      "source": "src/components/ui/dialog.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderDialogTrigger"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.dialog.trigger",
+          "file": "tests/ui/dialog.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.drawer.content",
+      "source": "src/components/ui/drawer.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.drawer.content",
+          "file": "tests/ui/drawer.test.tsx"
+        }
+      ],
+      "functions": [
+        "DrawerContentRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.drawer.description",
+      "source": "src/components/ui/drawer.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.drawer.description",
+          "file": "tests/ui/drawer.test.tsx"
+        }
+      ],
+      "functions": [
+        "DrawerDescriptionRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.drawer.footer",
+      "source": "src/components/ui/drawer.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.drawer.footer",
+          "file": "tests/ui/drawer.test.tsx"
+        }
+      ],
+      "functions": [
+        "DrawerFooter"
+      ]
+    },
+    {
+      "id": "styling.components.ui.drawer.header",
+      "source": "src/components/ui/drawer.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.drawer.header",
+          "file": "tests/ui/drawer.test.tsx"
+        }
+      ],
+      "functions": [
+        "DrawerHeader"
+      ]
+    },
+    {
+      "id": "styling.components.ui.drawer.overlay",
+      "source": "src/components/ui/drawer.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.drawer.overlay",
+          "file": "tests/ui/drawer.test.tsx"
+        }
+      ],
+      "functions": [
+        "DrawerOverlayRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.drawer.root",
+      "source": "src/components/ui/drawer.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.drawer.root",
+          "file": "tests/ui/drawer.test.tsx"
+        }
+      ],
+      "functions": [
+        "Drawer"
+      ]
+    },
+    {
+      "id": "styling.components.ui.drawer.title",
+      "source": "src/components/ui/drawer.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.drawer.title",
+          "file": "tests/ui/drawer.test.tsx"
+        }
+      ],
+      "functions": [
+        "DrawerTitleRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.dropdown-menu.checkbox-item",
+      "source": "src/components/ui/dropdown-menu.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.dropdown-menu.checkbox-item",
+          "file": "tests/ui/dropdown-menu.test.tsx"
+        }
+      ],
+      "functions": [
+        "DropdownMenuCheckboxItemRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.dropdown-menu.content",
+      "source": "src/components/ui/dropdown-menu.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.dropdown-menu.content",
+          "file": "tests/ui/dropdown-menu.test.tsx"
+        }
+      ],
+      "functions": [
+        "DropdownMenuContentRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.dropdown-menu.item",
+      "source": "src/components/ui/dropdown-menu.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.dropdown-menu.item",
+          "file": "tests/ui/dropdown-menu.test.tsx"
+        }
+      ],
+      "functions": [
+        "DropdownMenuItemRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.dropdown-menu.label",
+      "source": "src/components/ui/dropdown-menu.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.dropdown-menu.label",
+          "file": "tests/ui/dropdown-menu.test.tsx"
+        }
+      ],
+      "functions": [
+        "DropdownMenuLabelRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.dropdown-menu.radio-item",
+      "source": "src/components/ui/dropdown-menu.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.dropdown-menu.radio-item",
+          "file": "tests/ui/dropdown-menu.test.tsx"
+        }
+      ],
+      "functions": [
+        "DropdownMenuRadioItemRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.dropdown-menu.separator",
+      "source": "src/components/ui/dropdown-menu.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.dropdown-menu.separator",
+          "file": "tests/ui/dropdown-menu.test.tsx"
+        }
+      ],
+      "functions": [
+        "DropdownMenuSeparatorRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.dropdown-menu.shortcut",
+      "source": "src/components/ui/dropdown-menu.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.dropdown-menu.shortcut",
+          "file": "tests/ui/dropdown-menu.test.tsx"
+        }
+      ],
+      "functions": [
+        "DropdownMenuShortcutRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.dropdown-menu.sub-content",
+      "source": "src/components/ui/dropdown-menu.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.dropdown-menu.sub-content",
+          "file": "tests/ui/dropdown-menu.test.tsx"
+        }
+      ],
+      "functions": [
+        "DropdownMenuSubContentRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.dropdown-menu.sub-trigger",
+      "source": "src/components/ui/dropdown-menu.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.dropdown-menu.sub-trigger",
+          "file": "tests/ui/dropdown-menu.test.tsx"
+        }
+      ],
+      "functions": [
+        "DropdownMenuSubTriggerRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.empty-state.render",
+      "source": "src/components/ui/empty.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.empty-state.render",
+          "file": "tests/ui/empty.test.tsx"
+        }
+      ],
+      "functions": [
+        "EmptyState"
+      ]
+    },
+    {
+      "id": "styling.components.ui.empty.drag-leave",
+      "source": "src/components/ui/empty.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.empty.drag-leave",
+          "file": "tests/ui/empty.spec.ts"
+        }
+      ],
+      "functions": [
+        "handleDragLeave"
+      ]
+    },
+    {
+      "id": "styling.components.ui.empty.drag-over",
+      "source": "src/components/ui/empty.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.empty.drag-over",
+          "file": "tests/ui/empty.spec.ts"
+        }
+      ],
+      "functions": [
+        "handleDragOver"
+      ]
+    },
+    {
+      "id": "styling.components.ui.empty.drop",
+      "source": "src/components/ui/empty.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.empty.drop",
+          "file": "tests/ui/empty.spec.ts"
+        }
+      ],
+      "functions": [
+        "handleDrop"
+      ]
+    },
+    {
+      "id": "styling.components.ui.empty.file-change",
+      "source": "src/components/ui/empty.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.empty.file-change",
+          "file": "tests/ui/empty.spec.ts"
+        }
+      ],
+      "functions": [
+        "handleFileChange"
+      ]
+    },
+    {
+      "id": "styling.components.ui.empty.render",
+      "source": "src/components/ui/empty.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.empty.render",
+          "file": "tests/ui/empty.test.tsx"
+        }
+      ],
+      "functions": [
+        "Empty"
+      ]
+    },
+    {
+      "id": "styling.components.ui.form-select.initial-value",
+      "source": "src/components/ui/form-select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "getInitialVal"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form-select.hydrated-rhf-selection",
+          "file": "tests/ui/form-select.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form-select.initialize-field",
+      "source": "src/components/ui/form-select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "initFormField"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form-select.hydrated-rhf-selection",
+          "file": "tests/ui/form-select.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form-select.option",
+      "source": "src/components/ui/form-select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FormSelectOption"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form-select.composed-options",
+          "file": "tests/ui/form-select.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form-select.options",
+      "source": "src/components/ui/form-select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FormSelectOpts"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form-select.composed-options",
+          "file": "tests/ui/form-select.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form-select.options-render-option",
+      "source": "src/components/ui/form-select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "first renderOpt"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form-select.composed-options",
+          "file": "tests/ui/form-select.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form-select.render",
+      "source": "src/components/ui/form-select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FormSelect"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form-select.render",
+          "file": "tests/ui/form-select.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form-select.render-option",
+      "source": "src/components/ui/form-select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "second renderOpt"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form-select.hydrated-rhf-selection",
+          "file": "tests/ui/form-select.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form-select.to-primitive-value",
+      "source": "src/components/ui/form-select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "toPrimitiveVal"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form-select.empty-standalone",
+          "file": "tests/ui/form-select.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form-select.value-change",
+      "source": "src/components/ui/form-select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "handleValChange"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form-select.hydrated-rhf-selection",
+          "file": "tests/ui/form-select.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form.control",
+      "source": "src/components/ui/form.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FormControlRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form.control",
+          "file": "tests/ui/form.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form.description",
+      "source": "src/components/ui/form.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FormDescriptionRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form.description",
+          "file": "tests/ui/form.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form.field-context",
+      "source": "src/components/ui/form.tsx",
+      "kind": "behavior",
+      "functions": [
+        "useFormField"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form.field-context",
+          "file": "tests/ui/form.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form.field-controller",
+      "source": "src/components/ui/form.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FormField"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form.field-controller",
+          "file": "tests/ui/form.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form.item",
+      "source": "src/components/ui/form.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FormItemRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form.item",
+          "file": "tests/ui/form.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form.label",
+      "source": "src/components/ui/form.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FormLabelRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form.label",
+          "file": "tests/ui/form.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form.message",
+      "source": "src/components/ui/form.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FormMessageRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form.message",
+          "file": "tests/ui/form.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form.optional-context",
+      "source": "src/components/ui/form.tsx",
+      "kind": "behavior",
+      "functions": [
+        "useOptionalFormCtx"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form.optional-context",
+          "file": "tests/ui/form.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.hint",
+      "source": "src/components/ui/hint.tsx",
+      "kind": "behavior",
+      "functions": [
+        "Hint"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.hint.default-icon",
+          "file": "tests/ui/hint.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.hint.no-icon",
+          "file": "tests/ui/hint.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.hint.disabled-trigger",
+          "file": "tests/ui/hint.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.input-otp.group",
+      "source": "src/components/ui/input-otp.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderInputOTPGroup"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.input-otp.group",
+          "file": "tests/ui/input-otp.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.input-otp.root",
+      "source": "src/components/ui/input-otp.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderInputOTP"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.input-otp.root",
+          "file": "tests/ui/input-otp.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.input-otp.separator",
+      "source": "src/components/ui/input-otp.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderInputOTPSeparator"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.input-otp.separator",
+          "file": "tests/ui/input-otp.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.input-otp.slot",
+      "source": "src/components/ui/input-otp.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderInputOTPSlot"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.input-otp.slot",
+          "file": "tests/ui/input-otp.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.input.blur",
+      "source": "src/components/ui/input.tsx",
+      "kind": "behavior",
+      "functions": [
+        "handleInputBlur"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.input.adapters",
+          "file": "tests/ui/input.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.input.change",
+      "source": "src/components/ui/input.tsx",
+      "kind": "behavior",
+      "functions": [
+        "handleInputChange"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.input.adapters",
+          "file": "tests/ui/input.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.input.clear",
+      "source": "src/components/ui/input.tsx",
+      "kind": "behavior",
+      "functions": [
+        "clearInput"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.input.adapters",
+          "file": "tests/ui/input.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.input.normalize",
+      "source": "src/components/ui/input.tsx",
+      "kind": "behavior",
+      "functions": [
+        "normRegisteredVal"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.input.adapters",
+          "file": "tests/ui/input.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.input.ref",
+      "source": "src/components/ui/input.tsx",
+      "kind": "behavior",
+      "functions": [
+        "attachInputRef"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.input.adapters",
+          "file": "tests/ui/input.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.input.render",
+      "source": "src/components/ui/input.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderInput"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.input.render",
+          "file": "tests/ui/input.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.label.render",
+      "source": "src/components/ui/label.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderLabel"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.label.default",
+          "file": "tests/ui/label.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.label.forwarded-props",
+          "file": "tests/ui/label.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.message-scroller.content",
+      "source": "src/components/ui/message-scroller.tsx",
+      "kind": "behavior",
+      "functions": [
+        "MessageScrollerContent"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.message-scroller.content",
+          "file": "tests/ui/message-scroller.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.message-scroller.item",
+      "source": "src/components/ui/message-scroller.tsx",
+      "kind": "behavior",
+      "functions": [
+        "MessageScrollerItem"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.message-scroller.item",
+          "file": "tests/ui/message-scroller.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.message-scroller.provider",
+      "source": "src/components/ui/message-scroller.tsx",
+      "kind": "behavior",
+      "functions": [
+        "MessageScrollerProvider"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.message-scroller.provider",
+          "file": "tests/ui/message-scroller.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.message-scroller.root",
+      "source": "src/components/ui/message-scroller.tsx",
+      "kind": "behavior",
+      "functions": [
+        "MessageScroller"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.message-scroller.root",
+          "file": "tests/ui/message-scroller.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.message-scroller.viewport",
+      "source": "src/components/ui/message-scroller.tsx",
+      "kind": "behavior",
+      "functions": [
+        "MessageScrollerViewport"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.message-scroller.viewport",
+          "file": "tests/ui/message-scroller.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.message.content",
+      "source": "src/components/ui/message.tsx",
+      "kind": "behavior",
+      "functions": [
+        "MessageContent"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.message.content",
+          "file": "tests/ui/message.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.message.group",
+      "source": "src/components/ui/message.tsx",
+      "kind": "behavior",
+      "functions": [
+        "MessageGroup"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.message.group",
+          "file": "tests/ui/message.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.message.header",
+      "source": "src/components/ui/message.tsx",
+      "kind": "behavior",
+      "functions": [
+        "MessageHeader"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.message.header",
+          "file": "tests/ui/message.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.message.row",
+      "source": "src/components/ui/message.tsx",
+      "kind": "behavior",
+      "functions": [
+        "Message"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.message.row",
+          "file": "tests/ui/message.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.pagination.content",
+      "source": "src/components/ui/pagination.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.pagination.content",
+          "file": "tests/ui/pagination.test.tsx"
+        }
+      ],
+      "functions": [
+        "PaginationContentRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.pagination.disabled-click",
+      "source": "src/components/ui/pagination.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.pagination.disabled-click",
+          "file": "tests/ui/pagination.test.tsx"
+        }
+      ],
+      "functions": [
+        "preventDisabledPaginationNavigation"
+      ]
+    },
+    {
+      "id": "styling.components.ui.pagination.item",
+      "source": "src/components/ui/pagination.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.pagination.item",
+          "file": "tests/ui/pagination.test.tsx"
+        }
+      ],
+      "functions": [
+        "PaginationItemRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.pagination.link",
+      "source": "src/components/ui/pagination.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.pagination.link",
+          "file": "tests/ui/pagination.test.tsx"
+        }
+      ],
+      "functions": [
+        "PaginationLink"
+      ]
+    },
+    {
+      "id": "styling.components.ui.pagination.next",
+      "source": "src/components/ui/pagination.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.pagination.next",
+          "file": "tests/ui/pagination.test.tsx"
+        }
+      ],
+      "functions": [
+        "PaginationNext"
+      ]
+    },
+    {
+      "id": "styling.components.ui.pagination.previous",
+      "source": "src/components/ui/pagination.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.pagination.previous",
+          "file": "tests/ui/pagination.test.tsx"
+        }
+      ],
+      "functions": [
+        "PaginationPrev"
+      ]
+    },
+    {
+      "id": "styling.components.ui.pagination.root",
+      "source": "src/components/ui/pagination.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.pagination.root",
+          "file": "tests/ui/pagination.test.tsx"
+        }
+      ],
+      "functions": [
+        "Pagination"
+      ]
+    },
+    {
+      "id": "styling.components.ui.password-input.invert-visibility",
+      "source": "src/components/ui/password-input.tsx",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "The public button lifecycle exercises the functional state inversion from hidden to visible and back.",
+      "tests": [
+        {
+          "id": "styling.components.ui.password-input.initial-and-toggle",
+          "file": "tests/ui/password-input.spec.ts"
+        }
+      ],
+      "functions": [
+        "invertVisibility"
+      ]
+    },
+    {
+      "id": "styling.components.ui.password-input.render",
+      "source": "src/components/ui/password-input.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.password-input.initial-and-toggle",
+          "file": "tests/ui/password-input.spec.ts"
+        }
+      ],
+      "functions": [
+        "renderPasswordInput"
+      ]
+    },
+    {
+      "id": "styling.components.ui.password-input.toggle-visibility",
+      "source": "src/components/ui/password-input.tsx",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "The public button lifecycle asserts both visibility transitions and the accessible pressed state.",
+      "tests": [
+        {
+          "id": "styling.components.ui.password-input.initial-and-toggle",
+          "file": "tests/ui/password-input.spec.ts"
+        }
+      ],
+      "functions": [
+        "toggleVisibility"
+      ]
+    },
+    {
+      "id": "styling.components.ui.popover.content",
+      "source": "src/components/ui/popover.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.popover.content",
+          "file": "tests/ui/popover.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderPopoverContent"
+      ]
+    },
+    {
+      "id": "styling.components.ui.popover.stop-scroll",
+      "source": "src/components/ui/popover.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.popover.stop-scroll",
+          "file": "tests/ui/popover.test.tsx"
+        }
+      ],
+      "functions": [
+        "stopContentScrollPropagation"
+      ]
+    },
+    {
+      "id": "styling.components.ui.portal-container.hook",
+      "source": "src/components/ui/portal-container.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.portal-container.hook",
+          "file": "tests/ui/portal-container.test.ts"
+        }
+      ],
+      "functions": [
+        "usePortalContainer"
+      ]
+    },
+    {
+      "id": "styling.components.ui.portal-container.portal",
+      "source": "src/components/ui/portal-container.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.portal-container.portal",
+          "file": "tests/ui/portal-container.test.ts"
+        }
+      ],
+      "functions": [
+        "createTerraPortal"
+      ]
+    },
+    {
+      "id": "styling.components.ui.portal-container.provider",
+      "source": "src/components/ui/portal-container.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.portal-container.provider",
+          "file": "tests/ui/portal-container.test.ts"
+        }
+      ],
+      "functions": [
+        "PortalContainerProvider"
+      ]
+    },
+    {
+      "id": "styling.components.ui.portal-container.themed-wrapper",
+      "source": "src/components/ui/portal-container.tsx",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "The private wrapper delegates to the exported portal factory and is asserted through default and explicit target behavior.",
+      "tests": [
+        {
+          "id": "styling.components.ui.portal-container.portal",
+          "file": "tests/ui/portal-container.test.ts"
+        }
+      ],
+      "functions": [
+        "ThemedPortal"
+      ]
+    },
+    {
+      "id": "styling.components.ui.progress",
+      "source": "src/components/ui/progress.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.progress.render",
+          "file": "tests/ui/interactive-controls.test.ts"
+        }
+      ],
+      "functions": [
+        "Progress"
+      ]
+    },
+    {
+      "id": "styling.components.ui.radio-group.card",
+      "source": "src/components/ui/radio-group.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.radio-group.card",
+          "file": "tests/ui/radio-group.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderRadioGroupCard"
+      ]
+    },
+    {
+      "id": "styling.components.ui.radio-group.change",
+      "source": "src/components/ui/radio-group.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.radio-group.change",
+          "file": "tests/ui/radio-group.spec.ts"
+        }
+      ],
+      "functions": [
+        "handleRadioValChange"
+      ]
+    },
+    {
+      "id": "styling.components.ui.radio-group.indicator",
+      "source": "src/components/ui/radio-group.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.radio-group.indicator",
+          "file": "tests/ui/radio-group.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderRadioGroupIndicator"
+      ]
+    },
+    {
+      "id": "styling.components.ui.radio-group.initialize",
+      "source": "src/components/ui/radio-group.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.radio-group.initializes",
+          "file": "tests/ui/radio-group.spec.ts"
+        }
+      ],
+      "functions": [
+        "initRadioVal"
+      ]
+    },
+    {
+      "id": "styling.components.ui.radio-group.item",
+      "source": "src/components/ui/radio-group.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.radio-group.item",
+          "file": "tests/ui/radio-group.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderRadioGroupItem"
+      ]
+    },
+    {
+      "id": "styling.components.ui.radio-group.render",
+      "source": "src/components/ui/radio-group.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.radio-group.render",
+          "file": "tests/ui/radio-group.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderRadioGroup"
+      ]
+    },
+    {
+      "id": "styling.components.ui.resizable.grip",
+      "source": "src/components/ui/resizable.tsx",
+      "kind": "behavior",
+      "functions": [
+        "ResizableGrip"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.resizable.grip",
+          "file": "tests/ui/resizable.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.scroll-area.layout",
+      "source": "src/components/ui/scroll-area.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderScrollArea"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.scroll-area.layout",
+          "file": "tests/ui/scroll-area.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.scroll-area.scrollbar",
+      "source": "src/components/ui/scroll-area.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderScrollBar"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.scroll-area.scrollbar",
+          "file": "tests/ui/scroll-area.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.select.content-render",
+      "source": "src/components/ui/select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "SelectContentRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.select.content-scroll-controls",
+          "file": "tests/ui/select.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.select.item-render",
+      "source": "src/components/ui/select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "SelectItemRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.select.root-trigger",
+          "file": "tests/ui/select.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.select.label-render",
+      "source": "src/components/ui/select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "SelectLabelRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.select.root-trigger",
+          "file": "tests/ui/select.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.select.root",
+      "source": "src/components/ui/select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "Select"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.select.root-trigger",
+          "file": "tests/ui/select.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.select.scroll-down-render",
+      "source": "src/components/ui/select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "SelectScrollDownButtonRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.select.content-scroll-controls",
+          "file": "tests/ui/select.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.select.scroll-up-render",
+      "source": "src/components/ui/select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "SelectScrollUpButtonRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.select.content-scroll-controls",
+          "file": "tests/ui/select.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.select.separator-render",
+      "source": "src/components/ui/select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "SelectSeparatorRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.select.root-trigger",
+          "file": "tests/ui/select.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.select.trigger-render",
+      "source": "src/components/ui/select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "SelectTriggerRender"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.select.trigger-variants",
+          "file": "tests/ui/select.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.separator.render",
+      "source": "src/components/ui/separator.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderSeparator"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.separator.default",
+          "file": "tests/ui/separator.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.separator.semantics",
+          "file": "tests/ui/separator.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.separator.orientation",
+          "file": "tests/ui/separator.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.sheet.content-render",
+      "source": "src/components/ui/sheet.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.sheet.content-render",
+          "file": "tests/ui/sheet.test.tsx"
+        }
+      ],
+      "functions": [
+        "SheetContentRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.sheet.description-render",
+      "source": "src/components/ui/sheet.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.sheet.description-render",
+          "file": "tests/ui/sheet.test.tsx"
+        }
+      ],
+      "functions": [
+        "SheetDescriptionRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.sheet.footer",
+      "source": "src/components/ui/sheet.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.sheet.footer",
+          "file": "tests/ui/sheet.test.tsx"
+        }
+      ],
+      "functions": [
+        "SheetFooter"
+      ]
+    },
+    {
+      "id": "styling.components.ui.sheet.header",
+      "source": "src/components/ui/sheet.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.sheet.header",
+          "file": "tests/ui/sheet.test.tsx"
+        }
+      ],
+      "functions": [
+        "SheetHeader"
+      ]
+    },
+    {
+      "id": "styling.components.ui.sheet.overlay-render",
+      "source": "src/components/ui/sheet.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.sheet.overlay-render",
+          "file": "tests/ui/sheet.test.tsx"
+        }
+      ],
+      "functions": [
+        "SheetOverlayRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.sheet.title-render",
+      "source": "src/components/ui/sheet.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.sheet.title-render",
+          "file": "tests/ui/sheet.test.tsx"
+        }
+      ],
+      "functions": [
+        "SheetTitleRender"
+      ]
+    },
+    {
+      "id": "styling.components.ui.skeleton",
+      "source": "src/components/ui/skeleton.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.skeleton.default-status",
+          "file": "tests/ui/skeleton.test.ts"
+        },
+        {
+          "id": "styling.components.ui.skeleton.accessible-override",
+          "file": "tests/ui/skeleton.test.ts"
+        },
+        {
+          "id": "styling.components.ui.skeleton.explicit-visibility",
+          "file": "tests/ui/skeleton.test.ts"
+        }
+      ],
+      "functions": [
+        "Skeleton"
+      ]
+    },
+    {
+      "id": "styling.components.ui.slider.range",
+      "source": "src/components/ui/slider.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderSliderRange"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.slider.parts",
+          "file": "tests/ui/slider.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.slider.root",
+      "source": "src/components/ui/slider.tsx",
+      "kind": "behavior",
+      "functions": [
+        "Slider"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.slider.values",
+          "file": "tests/ui/slider.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.slider.multiple-labels",
+          "file": "tests/ui/slider.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.slider.parts",
+          "file": "tests/ui/slider.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.slider.thumb",
+      "source": "src/components/ui/slider.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderSliderThumb"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.slider.parts",
+          "file": "tests/ui/slider.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.slider.thumb-labels",
+      "source": "src/components/ui/slider.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderThumb"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.slider.values",
+          "file": "tests/ui/slider.test.tsx"
+        },
+        {
+          "id": "styling.components.ui.slider.multiple-labels",
+          "file": "tests/ui/slider.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.slider.track",
+      "source": "src/components/ui/slider.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderSliderTrack"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.slider.parts",
+          "file": "tests/ui/slider.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.slider.values",
+      "source": "src/components/ui/slider.tsx",
+      "kind": "behavior",
+      "functions": [
+        "getSliderVals"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.slider.values",
+          "file": "tests/ui/slider.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.sonner.toaster",
+      "source": "src/components/ui/sonner.tsx",
+      "kind": "behavior",
+      "functions": [
+        "Toaster"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.sonner.accessible-region",
+          "file": "tests/ui/sonner.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.spinner",
+      "source": "src/components/ui/spinner.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.spinner.render",
+          "file": "tests/ui/interactive-controls.test.ts"
+        }
+      ],
+      "functions": [
+        "Spinner"
+      ]
+    },
+    {
+      "id": "styling.components.ui.switch.state",
+      "source": "src/components/ui/switch.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderSwitch"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.switch.state",
+          "file": "tests/ui/switch.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.switch.thumb",
+      "source": "src/components/ui/switch.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderSwitchThumb"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.switch.thumb",
+          "file": "tests/ui/switch.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.table.body",
+      "source": "src/components/ui/table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderTableBody"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.table.body",
+          "file": "tests/ui/table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.table.caption",
+      "source": "src/components/ui/table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderTableCaption"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.table.caption",
+          "file": "tests/ui/table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.table.cell",
+      "source": "src/components/ui/table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderTableCell"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.table.cell",
+          "file": "tests/ui/table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.table.footer",
+      "source": "src/components/ui/table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderTableFooter"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.table.footer",
+          "file": "tests/ui/table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.table.head-cell",
+      "source": "src/components/ui/table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderTableHead"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.table.head-cell",
+          "file": "tests/ui/table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.table.header",
+      "source": "src/components/ui/table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderTableHeader"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.table.header",
+          "file": "tests/ui/table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.table.root",
+      "source": "src/components/ui/table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderTable"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.table.root",
+          "file": "tests/ui/table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.table.row",
+      "source": "src/components/ui/table.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderTableRow"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.table.row",
+          "file": "tests/ui/table.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.tabs.content",
+      "source": "src/components/ui/tabs.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.tabs.render",
+          "file": "tests/ui/interactive-controls.test.ts"
+        }
+      ],
+      "functions": [
+        "renderTabsContent"
+      ]
+    },
+    {
+      "id": "styling.components.ui.tabs.list",
+      "source": "src/components/ui/tabs.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.tabs.render",
+          "file": "tests/ui/interactive-controls.test.ts"
+        }
+      ],
+      "functions": [
+        "renderTabsList"
+      ]
+    },
+    {
+      "id": "styling.components.ui.tabs.trigger",
+      "source": "src/components/ui/tabs.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.tabs.render",
+          "file": "tests/ui/interactive-controls.test.ts"
+        }
+      ],
+      "functions": [
+        "renderTabsTrigger"
+      ]
+    },
+    {
+      "id": "styling.components.ui.textarea.blur",
+      "source": "src/components/ui/textarea.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.textarea.blur",
+          "file": "tests/ui/textarea.test.tsx"
+        }
+      ],
+      "functions": [
+        "handleTextareaBlur"
+      ]
+    },
+    {
+      "id": "styling.components.ui.textarea.change",
+      "source": "src/components/ui/textarea.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.textarea.change",
+          "file": "tests/ui/textarea.test.tsx"
+        }
+      ],
+      "functions": [
+        "handleTextareaChange"
+      ]
+    },
+    {
+      "id": "styling.components.ui.textarea.ref",
+      "source": "src/components/ui/textarea.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.textarea.ref",
+          "file": "tests/ui/textarea.test.tsx"
+        }
+      ],
+      "functions": [
+        "attachTextareaRef"
+      ]
+    },
+    {
+      "id": "styling.components.ui.textarea.render",
+      "source": "src/components/ui/textarea.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.textarea.render",
+          "file": "tests/ui/textarea.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderTextarea"
+      ]
+    },
+    {
+      "id": "styling.components.ui.toggle-group.render-group",
+      "source": "src/components/ui/toggle-group.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.toggle-group.render-group.inheritance",
+          "file": "tests/ui/toggle-group.test.ts"
+        },
+        {
+          "id": "styling.components.ui.toggle-group.render-group.forwarded-props",
+          "file": "tests/ui/toggle-group.test.ts"
+        }
+      ],
+      "functions": [
+        "renderToggleGroup"
+      ]
+    },
+    {
+      "id": "styling.components.ui.toggle-group.render-item",
+      "source": "src/components/ui/toggle-group.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.toggle-group.render-item.inheritance",
+          "file": "tests/ui/toggle-group.test.ts"
+        },
+        {
+          "id": "styling.components.ui.toggle-group.render-item.override-and-state",
+          "file": "tests/ui/toggle-group.test.ts"
+        }
+      ],
+      "functions": [
+        "renderToggleGroupItem"
+      ]
+    },
+    {
+      "id": "styling.components.ui.toggle.render",
+      "source": "src/components/ui/toggle.tsx",
+      "kind": "behavior",
+      "functions": [
+        "renderToggle"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.toggle.render",
+          "file": "tests/ui/toggle.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.tooltip.arrow",
+      "source": "src/components/ui/tooltip.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.tooltip.arrow",
+          "file": "tests/ui/tooltip.test.tsx"
+        }
+      ],
+      "functions": [
+        "Arrow"
+      ]
+    },
+    {
+      "id": "styling.components.ui.tooltip.content",
+      "source": "src/components/ui/tooltip.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.tooltip.content",
+          "file": "tests/ui/tooltip.test.tsx"
+        }
+      ],
+      "functions": [
+        "renderTooltipContent"
+      ]
+    },
+    {
+      "id": "styling.components.ui.tooltip.text",
+      "source": "src/components/ui/tooltip.tsx",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.tooltip.text",
+          "file": "tests/ui/tooltip.test.tsx"
+        }
+      ],
+      "functions": [
+        "TextTooltip"
+      ]
+    },
+    {
+      "id": "styling.components.ui.variants.flatten-color-type-grid",
+      "source": "src/components/ui/variants.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.components.ui.variants.flatten-color-type-grid",
+          "file": "tests/ui/variants.test.ts"
+        }
+      ],
+      "functions": [
+        "flattenColorTypeGrid"
+      ]
+    },
+    {
+      "id": "styling.config.docs.alias-entry",
+      "source": "config/styling-docs-astro.mjs",
+      "kind": "behavior",
+      "functions": [
+        "toStylingAliasEntry"
+      ],
+      "tests": [
+        {
+          "id": "styling.config.docs.alias-entry.shapes",
+          "file": "tests/package/docs-config.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.config.eslint.effective-rules",
+      "source": "config/eslint.config.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.config.eslint.typescript-unused-vars",
+          "file": "tests/package/eslint-config.test.ts"
+        },
+        {
+          "id": "styling.config.eslint.cjs-require",
+          "file": "tests/package/eslint-config.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.config.prettier.output-contract",
+      "source": "config/prettier.config.cjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.config.prettier.output-contract",
+          "file": "tests/package/prettier-config.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.config.tailwind-global.package-config",
+      "source": "config/tailwind.global.config.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.config.tailwind-global.package-config.behavior",
+          "file": "tests/package/tailwind-global.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.config.tailwind-postcss.pipeline",
+      "source": "config/tailwind.postcss.config.cjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.config.tailwind-postcss.pipeline.behavior",
+          "file": "tests/package/postcss-config.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.resolve-template",
+      "source": "src/documents/index.ts",
+      "kind": "behavior",
+      "functions": [
+        "resolveDocumentTemplate"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.resolve-template.packaged-starters",
+          "file": "tests/package/exports.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.spreadsheet.argb",
+      "source": "src/documents/spreadsheet.ts",
+      "kind": "behavior",
+      "functions": [
+        "argb"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.spreadsheet.create-template",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.spreadsheet.create-template",
+      "source": "src/documents/spreadsheet.ts",
+      "kind": "behavior",
+      "functions": [
+        "createSpreadsheetTemplate"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.spreadsheet.create-template",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.spreadsheet.edit-template",
+      "source": "src/documents/spreadsheet.ts",
+      "kind": "behavior",
+      "functions": [
+        "editSpreadsheetTemplate"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.spreadsheet.edit-template",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.spreadsheet.fill-region",
+      "source": "src/documents/spreadsheet.ts",
+      "kind": "behavior",
+      "functions": [
+        "fillRegion"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.spreadsheet.create-template",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.spreadsheet.style-header",
+      "source": "src/documents/spreadsheet.ts",
+      "kind": "behavior",
+      "functions": [
+        "styleHeader"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.spreadsheet.create-template",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.spreadsheet.style-table-borders",
+      "source": "src/documents/spreadsheet.ts",
+      "kind": "behavior",
+      "functions": [
+        "styleTableBorders"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.spreadsheet.create-template",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.theme.create-brand",
+      "source": "src/documents/theme.ts",
+      "kind": "behavior",
+      "functions": [
+        "createDocumentBrand"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.theme.create-brand",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.theme.hex",
+      "source": "src/documents/theme.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "functions": [
+        "hex"
+      ],
+      "reason": "Private RGB conversion is verified through the resolved public document palette color values.",
+      "tests": [
+        {
+          "id": "styling.documents.theme.create-brand",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.theme.random-hue",
+      "source": "src/documents/theme.ts",
+      "kind": "behavior",
+      "functions": [
+        "randomDocumentHue"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.theme.random-hue",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.theme.token",
+      "source": "src/documents/theme.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "functions": [
+        "token"
+      ],
+      "reason": "Private scale selection is verified through the resolved public document palette roles.",
+      "tests": [
+        {
+          "id": "styling.documents.theme.create-brand",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.word.cell",
+      "source": "src/documents/document.ts",
+      "kind": "behavior",
+      "functions": [
+        "cell"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.word.cell",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.word.color-fill",
+      "source": "src/documents/document.ts",
+      "kind": "behavior",
+      "functions": [
+        "colorFill"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.word.color-fill",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.word.create-template",
+      "source": "src/documents/document.ts",
+      "kind": "behavior",
+      "functions": [
+        "createWordTemplate"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.word.create-template",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.word.edit-template",
+      "source": "src/documents/document.ts",
+      "kind": "behavior",
+      "functions": [
+        "editWordTemplate"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.word.edit-template",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.word.escape-xml",
+      "source": "src/documents/document.ts",
+      "kind": "behavior",
+      "functions": [
+        "escapeXml"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.word.escape-xml",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.word.heading",
+      "source": "src/documents/document.ts",
+      "kind": "behavior",
+      "functions": [
+        "heading"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.word.heading",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.word.make-table",
+      "source": "src/documents/document.ts",
+      "kind": "behavior",
+      "functions": [
+        "makeTable"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.word.make-table",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.word.paragraph",
+      "source": "src/documents/document.ts",
+      "kind": "behavior",
+      "functions": [
+        "paragraph"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.word.paragraph",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.word.replace-text",
+      "source": "src/documents/document.ts",
+      "kind": "behavior",
+      "functions": [
+        "replaceWordText"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.word.replace-text",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.word.run-text",
+      "source": "src/documents/document.ts",
+      "kind": "behavior",
+      "functions": [
+        "runText"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.word.run-text",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.word.table-text",
+      "source": "src/documents/document.ts",
+      "kind": "behavior",
+      "functions": [
+        "tableText"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.word.table-text",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.word.table-total",
+      "source": "src/documents/document.ts",
+      "kind": "behavior",
+      "functions": [
+        "tableTotal"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.word.table-total",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.documents.word.write-template",
+      "source": "src/documents/document.ts",
+      "kind": "behavior",
+      "functions": [
+        "writeWordTemplate"
+      ],
+      "tests": [
+        {
+          "id": "styling.documents.word.write-template",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.lib.avatar.get-initials",
+      "source": "src/lib/avatar.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.lib.avatar.get-initials.priority",
+          "file": "tests/theme/utilities.test.ts"
+        },
+        {
+          "id": "styling.lib.avatar.get-initials.whitespace-fallback",
+          "file": "tests/theme/utilities.test.ts"
+        }
+      ],
+      "functions": [
+        "getInitials"
+      ]
+    },
+    {
+      "id": "styling.lib.cn.append-child-text",
+      "source": "src/lib/cn.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private child accumulation is exercised through the exported recursive text conversion behavior.",
+      "tests": [
+        {
+          "id": "styling.lib.cn.append-child-text.owner",
+          "file": "tests/theme/utilities.test.ts"
+        }
+      ],
+      "functions": [
+        "appendChildText"
+      ]
+    },
+    {
+      "id": "styling.lib.cn.child-to-string",
+      "source": "src/lib/cn.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private primitive conversion is exercised through the exported React child text conversion behavior.",
+      "tests": [
+        {
+          "id": "styling.lib.cn.child-to-string.owner",
+          "file": "tests/theme/utilities.test.ts"
+        },
+        {
+          "id": "styling.lib.cn.child-to-string.zero-bigint",
+          "file": "tests/theme/utilities.test.ts"
+        }
+      ],
+      "functions": [
+        "childToString"
+      ]
+    },
+    {
+      "id": "styling.lib.cn.merge",
+      "source": "src/lib/cn.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.lib.cn.merge.behavior",
+          "file": "tests/theme/utilities.test.ts"
+        }
+      ],
+      "functions": [
+        "cn"
+      ]
+    },
+    {
+      "id": "styling.lib.cn.transform-children",
+      "source": "src/lib/cn.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.lib.cn.transform.behavior",
+          "file": "tests/theme/utilities.test.ts"
+        },
+        {
+          "id": "styling.lib.cn.transform.zero-bigint",
+          "file": "tests/theme/utilities.test.ts"
+        }
+      ],
+      "functions": [
+        "transformChildrenToString"
+      ]
+    },
+    {
+      "id": "styling.lib.tailwind-preset.apply-opacity",
+      "source": "src/lib/tailwind-preset.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "The returned private opacity callback is asserted through public color entries for explicit, zero, and default alpha values.",
+      "tests": [
+        {
+          "id": "styling.lib.tailwind-preset.opacity-and-scales",
+          "file": "tests/theme/tailwind-preset.test.ts"
+        },
+        {
+          "id": "styling.lib.tailwind-preset.opacity-boundaries",
+          "file": "tests/theme/tailwind-preset.test.ts"
+        }
+      ],
+      "functions": [
+        "applyOpacity"
+      ]
+    },
+    {
+      "id": "styling.lib.tailwind-preset.apply-opacity-value",
+      "source": "src/lib/tailwind-preset.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.lib.tailwind-preset.opacity-and-scales",
+          "file": "tests/theme/tailwind-preset.test.ts"
+        },
+        {
+          "id": "styling.lib.tailwind-preset.opacity-boundaries",
+          "file": "tests/theme/tailwind-preset.test.ts"
+        }
+      ],
+      "functions": [
+        "applyOpacityVal"
+      ]
+    },
+    {
+      "id": "styling.lib.tailwind-preset.child-selector",
+      "source": "src/lib/tailwind-preset.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.lib.tailwind-preset.child-selector",
+          "file": "tests/theme/tailwind-preset.test.ts"
+        }
+      ],
+      "functions": [
+        "childSelector"
+      ]
+    },
+    {
+      "id": "styling.lib.tailwind-preset.make-opacity-colors",
+      "source": "src/lib/tailwind-preset.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.lib.tailwind-preset.opacity-and-scales",
+          "file": "tests/theme/tailwind-preset.test.ts"
+        }
+      ],
+      "functions": [
+        "makeOpacityColors"
+      ]
+    },
+    {
+      "id": "styling.lib.tailwind-preset.min-width-from-theme",
+      "source": "src/lib/tailwind-preset.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.lib.tailwind-preset.min-width",
+          "file": "tests/theme/tailwind-preset.test.ts"
+        }
+      ],
+      "functions": [
+        "minWidthFromTheme"
+      ]
+    },
+    {
+      "id": "styling.lib.tailwind-preset.register-variants",
+      "source": "src/lib/tailwind-preset.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.lib.tailwind-preset.variant-registration",
+          "file": "tests/theme/tailwind-preset.test.ts"
+        }
+      ],
+      "functions": [
+        "registerTailwindVariants"
+      ]
+    },
+    {
+      "id": "styling.lib.tailwind-preset.typography-from-theme",
+      "source": "src/lib/tailwind-preset.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.lib.tailwind-preset.typography",
+          "file": "tests/theme/tailwind-preset.test.ts"
+        }
+      ],
+      "functions": [
+        "typographyFromTheme"
+      ]
+    },
+    {
+      "id": "styling.scripts.clean-build.command",
+      "source": "scripts/clean-build.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.clean-build.command.cleanup",
+          "file": "tests/tooling/clean-build.test.ts"
+        },
+        {
+          "id": "styling.scripts.clean-build.command.create-directory",
+          "file": "tests/tooling/clean-build.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.compile-effects.handle-failure",
+      "source": "scripts/compile-effects.cjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.compile-effects.handle-failure.missing-source",
+          "file": "tests/theme/compile-effects.test.ts"
+        }
+      ],
+      "functions": [
+        "handleFailure"
+      ]
+    },
+    {
+      "id": "styling.scripts.compile-effects.main",
+      "source": "scripts/compile-effects.cjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.compile-effects.main.output",
+          "file": "tests/theme/compile-effects.test.ts"
+        }
+      ],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "id": "styling.scripts.docs-site-process.child-exit",
+      "source": "scripts/docs-site-process.mjs",
+      "kind": "behavior",
+      "functions": [
+        "handleChildExit"
+      ],
+      "tests": [
+        {
+          "id": "styling.scripts.docs-site-process.child-exit",
+          "file": "tests/tooling/docs-site-process.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.docs-site-process.forward-signal",
+      "source": "scripts/docs-site-process.mjs",
+      "kind": "behavior",
+      "functions": [
+        "forwardSignal"
+      ],
+      "tests": [
+        {
+          "id": "styling.scripts.docs-site-process.signal-forwarding",
+          "file": "tests/tooling/docs-site-process.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.docs-site-process.run",
+      "source": "scripts/docs-site-process.mjs",
+      "kind": "behavior",
+      "functions": [
+        "run"
+      ],
+      "tests": [
+        {
+          "id": "styling.scripts.docs-site-process.run",
+          "file": "tests/tooling/docs-site-process.test.mjs"
+        },
+        {
+          "id": "styling.scripts.docs-site-process.run-errors",
+          "file": "tests/tooling/docs-site-process.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.docs-site-process.signal-forwarder",
+      "source": "scripts/docs-site-process.mjs",
+      "kind": "behavior",
+      "functions": [
+        "registerSignalForwarder"
+      ],
+      "tests": [
+        {
+          "id": "styling.scripts.docs-site-process.signal-forwarding",
+          "file": "tests/tooling/docs-site-process.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.docs-site-process.spawn-error",
+      "source": "scripts/docs-site-process.mjs",
+      "kind": "behavior",
+      "functions": [
+        "handleSpawnErr"
+      ],
+      "tests": [
+        {
+          "id": "styling.scripts.docs-site-process.spawn-error",
+          "file": "tests/tooling/docs-site-process.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.powerpoint-template.convert",
+      "source": "scripts/powerpoint-template.mjs",
+      "kind": "behavior",
+      "functions": [
+        "createPowerPointTemplate"
+      ],
+      "tests": [
+        {
+          "id": "styling.scripts.powerpoint-template.convert.presentation-type",
+          "file": "tests/documents/templates.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.serve-docs-preview.handle-request",
+      "source": "scripts/serve-docs-preview.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.serve-docs-preview.handle-request.http",
+          "file": "tests/tooling/preview-server.test.ts"
+        }
+      ],
+      "functions": [
+        "handleRequest"
+      ]
+    },
+    {
+      "id": "styling.scripts.serve-docs-preview.log-started",
+      "source": "scripts/serve-docs-preview.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.serve-docs-preview.log-started.http",
+          "file": "tests/tooling/preview-server.test.ts"
+        }
+      ],
+      "functions": [
+        "logServerStarted"
+      ]
+    },
+    {
+      "id": "styling.scripts.serve-docs-preview.output-override",
+      "source": "scripts/serve-docs-preview.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.serve-docs-preview.output-override.http",
+          "file": "tests/tooling/preview-server.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.serve-docs-preview.resolve-file",
+      "source": "scripts/serve-docs-preview.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.serve-docs-preview.resolve-file.http",
+          "file": "tests/tooling/preview-server.test.ts"
+        }
+      ],
+      "functions": [
+        "resFile"
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.attribute",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private XML attribute extraction is asserted through normalized JUnit record fields.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.junit-records",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.column-width",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.office-output",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.decode",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private XML entity decoding is asserted through normalized JUnit record fields.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.junit-records",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.domain-filter",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.browser-owner",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.domain-path",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.browser-owner",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.domain-pattern",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.browser-owner",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.files-for-domain",
+      "source": "scripts/test-report.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.browser-owner",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.infer-owned-file",
+      "source": "scripts/test-report.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.browser-owner",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.matches-owner",
+      "source": "scripts/test-report.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.browser-owner",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.merge",
+      "source": "scripts/test-report.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.partial-merge",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.next-identity",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.partial-merge",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.owner-finder",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.browser-owner",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.owner-pattern",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.browser-owner",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.parse-junit",
+      "source": "scripts/test-report.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.junit-records",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.prior-filter",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.partial-merge",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.report-domain",
+      "source": "scripts/test-report.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.browser-owner",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.result-sort",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.partial-merge",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.runner-path",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.browser-owner",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.suite-finder",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.browser-owner",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.workbook-domain",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.office-output",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.workbook-domain-rows",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.office-output",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.workbook-failed",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.office-output",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.workbook-passed",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.office-output",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.workbook-skipped",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "This private callback is exercised through its reporter owner and the linked output or selection assertions.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.office-output",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.write-reports",
+      "source": "scripts/test-report.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.office-output",
+          "file": "tests/tooling/reporting.test.ts"
+        },
+        {
+          "id": "styling.scripts.test-report.malformed-ledger",
+          "file": "tests/tooling/reporting.test.ts"
+        },
+        {
+          "id": "styling.scripts.test-report.screenshot-evidence",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.theme.hue.apply",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.apply-document",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "applyHue"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.colors",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "colors"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.colors.grayscale-triplet",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "toRgbTriplet"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.flatten",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.flatten",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "flattenColors"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.flatten.reduce",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.flatten",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "reduce"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.get-hue",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.normalization",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "getHue"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.invert",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.inversion",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "invert"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.is-dark-mode",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.server-theme",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "isDarkMode"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.oklab-distance",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "getOklab"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.oklab-distance.delta",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "deltaEOKFast"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.palette-generation",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "genRadixColors"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.palette-generation.progression",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "transposeProgressionStart"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.palette-generation.scale",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "getScaleFromColor"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.radix-scales",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "getScales"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.radix-triplet",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "toRgbTriplet"
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.add-group",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.discovery",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ],
+      "functions": [
+        "addGroup"
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.capitalize-word",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.discovery",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ],
+      "functions": [
+        "capitalizeWord"
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.choice-filter",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.props",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.choice-is-string",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.props",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.choice-value",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.props",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.compare-entries",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.discovery",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ],
+      "functions": [
+        "compEntries"
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.default-filter",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.props",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.default-value",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.props",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.describe-export",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.members",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        },
+        {
+          "id": "styling.tooling.component-tsdocs.props",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ],
+      "functions": [
+        "describeExport"
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.display-parts",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.members",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        },
+        {
+          "id": "styling.tooling.component-tsdocs.summaries",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ],
+      "functions": [
+        "displayParts"
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.format-signature",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.members",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ],
+      "functions": [
+        "fmtSignature"
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.is-component-export",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.members",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ],
+      "functions": [
+        "isCompExport"
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.is-summary-line",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.summaries",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ],
+      "functions": [
+        "isSummaryLine"
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.literal-defaults",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.props",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ],
+      "functions": [
+        "literalDefaults"
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.renderer-finder",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.members",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.serialize-tag",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.members",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ],
+      "functions": [
+        "serializeTag"
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.slug-type",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.discovery",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.summary-lines",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.summaries",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.title-from-slug",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.discovery",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ],
+      "functions": [
+        "titleFromSlug"
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.trim-summary-line",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.summaries",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ],
+      "functions": [
+        "trimLine"
+      ]
+    },
+    {
+      "id": "styling.tooling.component-tsdocs.visit-defaults",
+      "source": "scripts/generate-component-tsdocs.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.tooling.component-tsdocs.props",
+          "file": "tests/tooling/component-tsdocs.test.mjs"
+        }
+      ],
+      "functions": [
+        "visit"
+      ]
+    },
+    {
+      "id": "styling.config.docs.browser-test-route",
+      "source": "config/styling-docs-astro.mjs",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.config.docs.browser-test-route.enabled",
+          "file": "tests/package/docs-config.test.ts"
+        }
+      ],
+      "functions": [
+        "astro:config:setup"
+      ]
+    },
+    {
+      "id": "styling.components.data-list.mapped-list.map-item",
+      "source": "src/components/data-list.tsx",
+      "kind": "excluded",
+      "category": "callback",
+      "reason": "The map callback only converts each item into the public list markup; its output and list semantics are asserted through MappedList owner cases.",
+      "tests": [
+        {
+          "id": "styling.components.data-list.mapped-list.ordered-custom",
+          "file": "tests/ui/data-list.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.data-list.metric-grid.map-item",
+      "source": "src/components/data-list.tsx",
+      "kind": "excluded",
+      "category": "callback",
+      "reason": "The map callback turns each metric item into description-list markup; rendered labels, values, classes, and semantic structure are asserted by its owner test.",
+      "tests": [
+        {
+          "id": "styling.components.data-list.metric-grid.render",
+          "file": "tests/ui/data-list.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.calendar.carbon-chevron",
+      "source": "src/components/ui/calendar.tsx",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "The identity cast adapts the icon passed through DayPicker component overrides; the public Calendar test verifies the customized rendered chevron.",
+      "tests": [
+        {
+          "id": "styling.components.ui.calendar.chevron",
+          "file": "tests/ui/calendar.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "styling.components.ui.form-select.option-item",
+      "source": "src/components/ui/form-select.tsx",
+      "kind": "behavior",
+      "functions": [
+        "FormSelectOpt"
+      ],
+      "tests": [
+        {
+          "id": "styling.components.ui.form-select.option-item",
+          "file": "tests/ui/form-select.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.get-coords",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper getCoords contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "getCoords"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.get-alpha-srgb-colors",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper getAlphaSrgbColors contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "getAlphaSrgbColors"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.get-alpha-p3-colors",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper getAlphaP3Colors contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "getAlphaP3Colors"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.as-alpha",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper asAlpha contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "asAlpha"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.as-wide-gamut",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper asWideGamut contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "asWideGamut"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.as-alpha-wide-gamut",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper asAlphaWideGamut contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "asAlphaWideGamut"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.accent-contrast",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper accentContrast contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "accentContrast"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.accent-surface",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper accentSurface contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "accentSurface"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.accent-surface-wide-gamut",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper accentSurfaceWideGamut contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "accentSurfaceWideGamut"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.gs-alpha",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper gsAlpha contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "gsAlpha"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.gs-wide-gamut",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper gsWideGamut contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "gsWideGamut"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.gs-alpha-wide-gamut",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper gsAlphaWideGamut contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "gsAlphaWideGamut"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.gray-surface",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper graySurface contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "graySurface"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.gray-surface-wide-gamut",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper graySurfaceWideGamut contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "graySurfaceWideGamut"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.get-text-color",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper getTextColor contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "getTextColor"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.get-alpha-color",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper getAlphaColor contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "getAlphaColor"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.clamp-rgb",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper clampRgb contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "clampRgb"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.blend-alpha",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper blendAlpha contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "blendAlpha"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.get-alpha-color-srgb",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper getAlphaColorSrgb contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "getAlphaColorSrgb"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.get-alpha-color-p3",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper getAlphaColorP3 contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "getAlphaColorP3"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.internal.to-oklch-string",
+      "source": "src/lib/hue.ts",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "Private hue helper toOklchString contributes to generated palette output; its behavior is exercised through the public palette generation case.",
+      "tests": [
+        {
+          "id": "styling.theme.hue.palette",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "toOklchString"
+      ]
+    },
+    {
+      "id": "styling.theme.hue.style",
+      "source": "src/lib/hue.ts",
+      "kind": "behavior",
+      "tests": [
+        {
+          "id": "styling.theme.hue.style",
+          "file": "tests/theme/hue-contract.test.ts"
+        }
+      ],
+      "functions": [
+        "hueStyle"
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.domain-suite-lookup",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "The manifest domain tests call filesForDomain for UI and theme, exercising selection of each suite before its ownership patterns are expanded.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.manifest-domains",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.visit-owned-tree",
+      "source": "scripts/test-report.mjs",
+      "kind": "excluded",
+      "category": "owner-covered",
+      "reason": "The manifest domain tests assert owned paths returned by filesForDomain, exercising its recursive directory walk and file collection.",
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.manifest-domains",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "styling.scripts.test-report.has-domain",
+      "source": "scripts/test-report.mjs",
+      "kind": "behavior",
+      "functions": [
+        "hasTestDomain"
+      ],
+      "tests": [
+        {
+          "id": "styling.scripts.test-report.manifest-domains",
+          "file": "tests/tooling/reporting.test.ts"
+        }
+      ]
+    }
+  ]
+}

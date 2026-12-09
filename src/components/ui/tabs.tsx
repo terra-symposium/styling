@@ -55,6 +55,7 @@ CONFIG
 
 const Tabs = TabsPrimitive.Root;
 
+
 // hygiene-ignore single-use -- Keep renderTabsList as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the shared tab list and its selected navigation layout.
 /**
  * Renders the shared tab list and its selected navigation layout.
@@ -64,6 +65,7 @@ const Tabs = TabsPrimitive.Root;
  *
  * @return A tab list with the requested layout variant.
  */
+// @terra-test-source styling.components.ui.tabs.list
 function renderTabsList(
   listProps: TabsListProps,
   ref: React.ForwardedRef<React.ElementRef<typeof TabsPrimitive.List>>,
@@ -93,6 +95,7 @@ const TabsList = React.forwardRef<
   TabsListProps
 >(renderTabsList);
 
+
 // hygiene-ignore single-use -- Keep renderTabsTrigger as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a tab button with action and selection treatments.
 /**
  * Renders a tab button with action and selection treatments.
@@ -102,6 +105,7 @@ const TabsList = React.forwardRef<
  *
  * @return A styled tab trigger button.
  */
+// @terra-test-source styling.components.ui.tabs.trigger
 function renderTabsTrigger(
   triggerProps: TabsTriggerProps,
   ref: React.ForwardedRef<React.ElementRef<typeof TabsPrimitive.Trigger>>,
@@ -144,6 +148,7 @@ const TabsTrigger = React.forwardRef<
   TabsTriggerProps
 >(renderTabsTrigger);
 
+
 // hygiene-ignore single-use -- Keep renderTabsContent as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a tab panel with visible focus treatment and print visibility.
 /**
  * Renders a tab panel with visible focus treatment and print visibility.
@@ -153,6 +158,7 @@ const TabsTrigger = React.forwardRef<
  *
  * @return A styled tab panel.
  */
+// @terra-test-source styling.components.ui.tabs.content
 function renderTabsContent(
   contentProps: React.ComponentPropsWithoutRef<typeof TabsPrimitive.Content>,
   ref: React.ForwardedRef<React.ElementRef<typeof TabsPrimitive.Content>>,

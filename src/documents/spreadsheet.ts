@@ -38,6 +38,7 @@ export type SpreadsheetCellEdits = Record<
   Record<string, string | number | boolean | Date | null>
 >;
 
+
 /*//////////////////////////////////////////////////
 SPREADSHEET TEMPLATE
 //////////////////////////////////////////////////*/
@@ -49,9 +50,11 @@ SPREADSHEET TEMPLATE
  *
  * @return The uppercase ARGB color prefixed with full opacity.
  */
+// @terra-test-source styling.documents.spreadsheet.argb
 function argb(val: string): string {
   return `FF${val.replace(/^#/, "").toUpperCase()}`;
 }
+
 
 /**
  * Creates a two-sheet workbook template with editable planning inputs and linked summary formulas.
@@ -60,6 +63,7 @@ function argb(val: string): string {
  *
  * @return A workbook containing an overview and editable input sheet.
  */
+// @terra-test-source styling.documents.spreadsheet.create-template
 export function createSpreadsheetTemplate(
   opts: SpreadsheetTemplateOptions = {},
 ): ExcelJS.Workbook {
@@ -297,6 +301,7 @@ export function createSpreadsheetTemplate(
   return workbook;
 }
 
+
 /**
  * Reopens a generated XLSX, applies cell edits, and writes a new XLSX.
  *
@@ -308,6 +313,7 @@ export function createSpreadsheetTemplate(
  *
  * @throws If a named worksheet does not exist or no cell edits were provided.
  */
+// @terra-test-source styling.documents.spreadsheet.edit-template
 export async function editSpreadsheetTemplate(
   srcPath: string,
   destPath: string,
@@ -332,6 +338,7 @@ export async function editSpreadsheetTemplate(
   await workbook.xlsx.writeFile(destPath);
 }
 
+
 /*//////////////////////////////////////////////////
 STYLE HELPERS
 //////////////////////////////////////////////////*/
@@ -346,6 +353,7 @@ STYLE HELPERS
  *
  * @return Nothing; the row styles are updated in place.
  */
+// @terra-test-source styling.documents.spreadsheet.style-header
 function styleHeader(
   row: ExcelJS.Row,
   fill: string,
@@ -365,6 +373,7 @@ function styleHeader(
   }
 }
 
+
 /**
  * Applies a solid fill to every cell in a rectangular worksheet region.
  *
@@ -377,6 +386,7 @@ function styleHeader(
  *
  * @return Nothing; worksheet cell fills are updated in place.
  */
+// @terra-test-source styling.documents.spreadsheet.fill-region
 function fillRegion(
   sheet: ExcelJS.Worksheet,
   firstRow: number,
@@ -396,6 +406,7 @@ function fillRegion(
   }
 }
 
+
 // hygiene-ignore single-use -- Keep styleTableBorders as a named declaration so its authored TSDoc stays attached. TSDoc: Applies a bottom border to every cell in a rectangular worksheet region.
 /**
  * Applies a bottom border to every cell in a rectangular worksheet region.
@@ -409,6 +420,7 @@ function fillRegion(
  *
  * @return Nothing; worksheet cell borders are updated in place.
  */
+// @terra-test-source styling.documents.spreadsheet.style-table-borders
 function styleTableBorders(
   sheet: ExcelJS.Worksheet,
   startRow: number,

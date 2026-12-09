@@ -18,6 +18,7 @@ import {
   TooltipTrigger,
 } from "./tooltip.js";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -32,6 +33,7 @@ COMPONENTS
  *
  * @return The trigger element wrapped in the shared tooltip primitives.
  */
+// @terra-test-source styling.components.ui.hint
 function Hint({
   children,
   content,

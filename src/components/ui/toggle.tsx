@@ -20,6 +20,7 @@ import { TOGGLE_VARIANTS } from "./variants.js";
 // TYPES
 import type { VariantProps } from "class-variance-authority";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -33,6 +34,7 @@ COMPONENTS
  *
  * @return A styled Radix toggle control.
  */
+// @terra-test-source styling.components.ui.toggle.render
 function renderToggle(
   toggleProps: React.ComponentPropsWithoutRef<typeof TogglePrimitive.Root> &
     VariantProps<typeof TOGGLE_VARIANTS>,

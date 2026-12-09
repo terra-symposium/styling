@@ -15,6 +15,9 @@ export { DocsToolbarFrame } from "../components/docs/toolbar-frame.js";
 
 // UI COMPONENTS
 export * from "../components/ui/index.js";
+export * from "../components/data-list.js";
+export * from "../components/data-table.js";
+export type { MappedFormField } from "../components/forms.js";
 
 // THEME UTILITIES
 export {

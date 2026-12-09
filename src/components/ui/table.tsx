@@ -13,6 +13,7 @@ import { cn } from "../../lib/cn.js";
 // COMPONENTS
 import * as React from "react";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -26,6 +27,7 @@ COMPONENTS
  *
  * @return A horizontally scrollable wrapper around the styled table.
  */
+// @terra-test-source styling.components.ui.table.root
 function renderTable(
   tableProps: React.HTMLAttributes<HTMLTableElement>,
   ref: React.ForwardedRef<HTMLTableElement>,
@@ -45,6 +47,7 @@ function renderTable(
   );
 }
 
+
 // hygiene-ignore single-use -- Keep renderTableHeader as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the table header section and its row separators.
 /**
  * Renders the table header section and its row separators.
@@ -54,6 +57,7 @@ function renderTable(
  *
  * @return A styled table header section.
  */
+// @terra-test-source styling.components.ui.table.header
 function renderTableHeader(
   headerProps: React.HTMLAttributes<HTMLTableSectionElement>,
   ref: React.ForwardedRef<HTMLTableSectionElement>,
@@ -64,6 +68,7 @@ function renderTableHeader(
   );
 }
 
+
 // hygiene-ignore single-use -- Keep renderTableBody as a named declaration so its authored TSDoc stays attached. TSDoc: Renders table body rows and removes the final row border.
 /**
  * Renders table body rows and removes the final row border.
@@ -73,6 +78,7 @@ function renderTableHeader(
  *
  * @return A styled table body section.
  */
+// @terra-test-source styling.components.ui.table.body
 function renderTableBody(
   bodyProps: React.HTMLAttributes<HTMLTableSectionElement>,
   ref: React.ForwardedRef<HTMLTableSectionElement>,
@@ -87,6 +93,7 @@ function renderTableBody(
   );
 }
 
+
 // hygiene-ignore single-use -- Keep renderTableFooter as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the table footer with shared border and background styles.
 /**
  * Renders the table footer with shared border and background styles.
@@ -96,6 +103,7 @@ function renderTableBody(
  *
  * @return A styled table footer section.
  */
+// @terra-test-source styling.components.ui.table.footer
 function renderTableFooter(
   footerProps: React.HTMLAttributes<HTMLTableSectionElement>,
   ref: React.ForwardedRef<HTMLTableSectionElement>,
@@ -113,6 +121,7 @@ function renderTableFooter(
   );
 }
 
+
 // hygiene-ignore single-use -- Keep renderTableRow as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a table row with shared border and hover treatment.
 /**
  * Renders a table row with shared border and hover treatment.
@@ -122,6 +131,7 @@ function renderTableFooter(
  *
  * @return A styled table row.
  */
+// @terra-test-source styling.components.ui.table.row
 function renderTableRow(
   rowProps: React.HTMLAttributes<HTMLTableRowElement>,
   ref: React.ForwardedRef<HTMLTableRowElement>,
@@ -139,6 +149,7 @@ function renderTableRow(
   );
 }
 
+
 // hygiene-ignore single-use -- Keep renderTableHead as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a table header cell with shared alignment and spacing.
 /**
  * Renders a table header cell with shared alignment and spacing.
@@ -148,6 +159,7 @@ function renderTableRow(
  *
  * @return A styled table header cell.
  */
+// @terra-test-source styling.components.ui.table.head-cell
 function renderTableHead(
   headProps: React.ThHTMLAttributes<HTMLTableCellElement>,
   ref: React.ForwardedRef<HTMLTableCellElement>,
@@ -165,6 +177,7 @@ function renderTableHead(
   );
 }
 
+
 // hygiene-ignore single-use -- Keep renderTableCell as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a table data cell with shared spacing and print styles.
 /**
  * Renders a table data cell with shared spacing and print styles.
@@ -174,6 +187,7 @@ function renderTableHead(
  *
  * @return A styled table data cell.
  */
+// @terra-test-source styling.components.ui.table.cell
 function renderTableCell(
   cellProps: React.TdHTMLAttributes<HTMLTableCellElement>,
   ref: React.ForwardedRef<HTMLTableCellElement>,
@@ -191,6 +205,7 @@ function renderTableCell(
   );
 }
 
+
 // hygiene-ignore single-use -- Keep renderTableCaption as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a table caption with shared muted typography.
 /**
  * Renders a table caption with shared muted typography.
@@ -200,6 +215,7 @@ function renderTableCell(
  *
  * @return A styled table caption.
  */
+// @terra-test-source styling.components.ui.table.caption
 function renderTableCaption(
   captionProps: React.HTMLAttributes<HTMLTableCaptionElement>,
   ref: React.ForwardedRef<HTMLTableCaptionElement>,

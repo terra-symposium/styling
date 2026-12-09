@@ -31,6 +31,7 @@ const AVATAR_SIZE_CLASSES: Record<UiSize, string> = {
   xl: "size-16",
 };
 
+
 // hygiene-ignore single-use -- Keep renderAvatarRoot as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the sized avatar root while preserving forwarded HTML attributes.
 /**
  * Renders the sized avatar root while preserving forwarded HTML attributes.
@@ -40,6 +41,7 @@ const AVATAR_SIZE_CLASSES: Record<UiSize, string> = {
  *
  * @return The clipped avatar root.
  */
+// @terra-test-source styling.components.ui.avatar.root
 function renderAvatarRoot(
   avatarProps: React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root> & {
     size?: UiSize;
@@ -61,6 +63,7 @@ function renderAvatarRoot(
   );
 }
 
+
 // hygiene-ignore single-use -- Keep renderAvatarImage as a named declaration so its authored TSDoc stays attached. TSDoc: Renders an avatar image that preserves its square aspect ratio.
 /**
  * Renders an avatar image that preserves its square aspect ratio.
@@ -70,6 +73,7 @@ function renderAvatarRoot(
  *
  * @return The full-size avatar image element.
  */
+// @terra-test-source styling.components.ui.avatar.image
 function renderAvatarImg(
   imgProps: React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>,
   ref: React.ForwardedRef<React.ElementRef<typeof AvatarPrimitive.Image>>,
@@ -85,6 +89,7 @@ function renderAvatarImg(
   );
 }
 
+
 // hygiene-ignore single-use -- Keep renderAvatarFallback as a named declaration so its authored TSDoc stays attached. TSDoc: Renders centered fallback content for an unavailable avatar image.
 /**
  * Renders centered fallback content for an unavailable avatar image.
@@ -94,6 +99,7 @@ function renderAvatarImg(
  *
  * @return The centered avatar fallback element.
  */
+// @terra-test-source styling.components.ui.avatar.fallback
 function renderAvatarFallback(
   fallbackProps: React.ComponentPropsWithoutRef<
     typeof AvatarPrimitive.Fallback
@@ -148,6 +154,7 @@ const AvatarFallback = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>
 >(renderAvatarFallback);
 AvatarFallback.displayName = "AvatarFallback";
+
 /**
  * User identity avatar retained from the original Terra component set.
  *
@@ -160,6 +167,7 @@ AvatarFallback.displayName = "AvatarFallback";
  * @docsUseWhen Show a person or group image with a consistent initials fallback and shape.
  * @docsDont Avoid an image with hand-built initials fallback; use UserAvatar for its shared styling and behavior.
  */
+// @terra-test-source styling.components.ui.avatar.user
 export function UserAvatar({
   user,
   className,
@@ -212,6 +220,7 @@ export function UserAvatar({
   );
 }
 
+
 /**
  * Organisation identity avatar retained from the original Terra component set.
  *
@@ -221,6 +230,7 @@ export function UserAvatar({
  *
  * @return Organisation avatar with an image or initials fallback.
  */
+// @terra-test-source styling.components.ui.avatar.organisation
 export function OrganisationAvatar({
   organisation: org,
   className,

@@ -22,6 +22,7 @@ import { Toaster as Sonner } from "sonner";
 import type * as React from "react";
 import type { ToasterProps } from "sonner";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -33,6 +34,7 @@ COMPONENTS
  *
  * @return The configured Sonner notification renderer.
  */
+// @terra-test-source styling.components.ui.sonner.toaster
 function Toaster(settings: ToasterProps): React.JSX.Element {
   return (
     <Sonner

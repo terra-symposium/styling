@@ -19,6 +19,7 @@ import { Children } from "react";
 import type { ClassValue } from "clsx";
 import type { ReactNode } from "react";
 
+
 /**
  * Appends one React child contribution to the accumulated text.
  *
@@ -27,6 +28,7 @@ import type { ReactNode } from "react";
  *
  * @return Updated text after processing the child.
  */
+// @terra-test-source styling.lib.cn.append-child-text
 function appendChildText(a: string, c: ReactNode): string {
   return a.concat(
     isValidElement<{ children?: ReactNode | ReactNode[] }>(c) &&
@@ -37,6 +39,7 @@ function appendChildText(a: string, c: ReactNode): string {
         : childToString(c),
   );
 }
+
 
 /*//////////////////////////////////////////////////
 HELPERS
@@ -49,9 +52,11 @@ HELPERS
  *
  * @return A class string with conflicting Tailwind utilities resolved.
  */
+// @terra-test-source styling.lib.cn.merge
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
+
 
 /**
  * Converts primitive React children to text and descends into elements with truthy children.
@@ -60,6 +65,7 @@ export function cn(...inputs: ClassValue[]): string {
  *
  * @return Concatenated primitive text; non-text nodes and elements without truthy children contribute an empty string.
  */
+// @terra-test-source styling.lib.cn.transform-children
 export function transformChildrenToString(
   children: ReactNode | ReactNode[],
 ): string {
@@ -68,6 +74,7 @@ export function transformChildrenToString(
   return Children.toArray(children).reduce(appendChildText, "");
 }
 
+
 /**
  * Converts a primitive React child to text.
  *
@@ -75,6 +82,7 @@ export function transformChildrenToString(
  *
  * @return The text for a string, number, or bigint; an empty string otherwise.
  */
+// @terra-test-source styling.lib.cn.child-to-string
 function childToString(child?: ReactNode): string {
   if (typeof child === "string") return child;
   if (typeof child === "number" || typeof child === "bigint")

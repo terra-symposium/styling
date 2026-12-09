@@ -29,6 +29,7 @@ LOCAL TYPES
 const CarouselCtx = React.createContext<CarouselCtxProps | null>(null);
 CarouselCtx.displayName = "CarouselContext";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -42,6 +43,7 @@ COMPONENTS
  *
  * @return A carousel region with context for its child controls.
  */
+// @terra-test-source styling.components.ui.carousel.render
 function CarouselRender(
   carouselProps: React.HTMLAttributes<HTMLDivElement> & CarouselProps,
   ref: React.ForwardedRef<HTMLDivElement>,
@@ -61,6 +63,7 @@ function CarouselRender(
   );
   const [canScrollPrev, setCanScrollPrev] = React.useState(false);
   const [canScrollNext, setCanScrollNext] = React.useState(false);
+
   // hygiene-ignore single-use -- Keep updateCarouselSelection as a named declaration so its authored TSDoc stays attached. TSDoc: Updates previous and next availability after Embla selection changes.
   /**
    * Updates previous and next availability after Embla selection changes.
@@ -69,43 +72,52 @@ function CarouselRender(
    *
    * @return Nothing; both control availability states are refreshed.
    */
+  // @terra-test-source styling.components.ui.carousel.update-selection
   function updateCarouselSelection(api: CarouselApi): void {
     if (!api) return;
     setCanScrollPrev(api.canScrollPrev());
     setCanScrollNext(api.canScrollNext());
   }
   const onSelect = React.useCallback(updateCarouselSelection, []);
+
   // hygiene-ignore single-use -- Keep moveToPreviousSlide as a named declaration so its authored TSDoc stays attached. TSDoc: Moves to the previous slide when Embla is available.
   /**
    * Moves to the previous slide when Embla is available.
    */
+  // @terra-test-source styling.components.ui.carousel.move-previous
   function moveToPrevSlide(): void {
     api?.scrollPrev();
   }
   const scrollPrev = React.useCallback(moveToPrevSlide, [api]);
+
   // hygiene-ignore single-use -- Keep moveToNextSlide as a named declaration so its authored TSDoc stays attached. TSDoc: Moves to the next slide when Embla is available.
   /**
    * Moves to the next slide when Embla is available.
    */
+  // @terra-test-source styling.components.ui.carousel.move-next
   function moveToNextSlide(): void {
     api?.scrollNext();
   }
   const scrollNext = React.useCallback(moveToNextSlide, [api]);
+
   // hygiene-ignore single-use -- Keep publishCarouselApi as a named declaration so its authored TSDoc stays attached. TSDoc: Publishes the mounted API to the optional caller callback.
   /**
    * Publishes the mounted API to the optional caller callback.
    */
+  // @terra-test-source styling.components.ui.carousel.publish-api
   function publishCarouselApi(): void {
     if (!api || !setApi) return;
     setApi(api);
   }
   React.useEffect(publishCarouselApi, [api, setApi]);
+
   // hygiene-ignore single-use -- Keep subscribeToCarouselSelection as a named declaration so its authored TSDoc stays attached. TSDoc: Subscribes to Embla selection updates and returns listener cleanup.
   /**
    * Subscribes to Embla selection updates and returns listener cleanup.
    *
    * @return A cleanup callback when Embla is available.
    */
+  // @terra-test-source styling.components.ui.carousel.subscribe-selection
   function subscribeToCarouselSelection(): (() => void) | undefined {
     if (!api) return;
     onSelect(api);
@@ -113,14 +125,17 @@ function CarouselRender(
     api.on("select", onSelect);
     return removeCarouselSelectionListener;
   }
+
   // hygiene-ignore single-use -- Keep removeCarouselSelectionListener as a named declaration so its authored TSDoc stays attached. TSDoc: Removes the Embla selection listener when the carousel unmounts.
   /**
    * Removes the Embla selection listener when the carousel unmounts.
    */
+  // @terra-test-source styling.components.ui.carousel.remove-selection-listener
   function removeCarouselSelectionListener(): void {
     api?.off("select", onSelect);
   }
   React.useEffect(subscribeToCarouselSelection, [api, onSelect]);
+
   // hygiene-ignore single-use -- Keep handleCarouselKeyDown as a named declaration so its authored TSDoc stays attached. TSDoc: Handles arrow-key navigation within the carousel region.
   /**
    * Handles arrow-key navigation within the carousel region.
@@ -129,6 +144,7 @@ function CarouselRender(
    *
    * @return Nothing; horizontal arrows move the carousel and prevent default.
    */
+  // @terra-test-source styling.components.ui.carousel.keyboard-navigation
   function handleCarouselKeyDown(
     event: React.KeyboardEvent<HTMLDivElement>,
   ): void {
@@ -180,6 +196,7 @@ const Carousel = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & CarouselProps
 >(CarouselRender);
+
 // hygiene-ignore single-use -- Keep renderCarouselContent as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the scrollable carousel track controlled by Embla.
 /**
  * Renders the scrollable carousel track controlled by Embla.
@@ -189,6 +206,7 @@ const Carousel = React.forwardRef<
  *
  * @return A track inside the Embla viewport wrapper.
  */
+// @terra-test-source styling.components.ui.carousel.content
 function renderCarouselContent(
   contentProps: React.HTMLAttributes<HTMLDivElement>,
   ref: React.ForwardedRef<HTMLDivElement>,
@@ -226,6 +244,7 @@ const CarouselContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(renderCarouselContent);
+
 // hygiene-ignore single-use -- Keep renderCarouselItem as a named declaration so its authored TSDoc stays attached. TSDoc: Renders one slide with the current carousel orientation spacing.
 /**
  * Renders one slide with the current carousel orientation spacing.
@@ -235,6 +254,7 @@ const CarouselContent = React.forwardRef<
  *
  * @return A grouped carousel slide.
  */
+// @terra-test-source styling.components.ui.carousel.item
 function renderCarouselItem(
   itemProps: React.HTMLAttributes<HTMLDivElement>,
   ref: React.ForwardedRef<HTMLDivElement>,
@@ -265,6 +285,7 @@ const CarouselItem = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(renderCarouselItem);
+
 // hygiene-ignore single-use -- Keep renderCarouselPrevious as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the control that moves Embla to its previous slide.
 /**
  * Renders the control that moves Embla to its previous slide.
@@ -274,6 +295,7 @@ const CarouselItem = React.forwardRef<
  *
  * @return A previous-slide button disabled at the start of the carousel.
  */
+// @terra-test-source styling.components.ui.carousel.previous-control
 function renderCarouselPrev(
   buttonProps: React.ComponentProps<typeof Button>,
   ref: React.ForwardedRef<HTMLButtonElement>,
@@ -321,6 +343,7 @@ const CarouselPrev = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button>
 >(renderCarouselPrev);
+
 // hygiene-ignore single-use -- Keep renderCarouselNext as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the control that moves Embla to its next slide.
 /**
  * Renders the control that moves Embla to its next slide.
@@ -330,6 +353,7 @@ const CarouselPrev = React.forwardRef<
  *
  * @return A next-slide button disabled at the end of the carousel.
  */
+// @terra-test-source styling.components.ui.carousel.next-control
 function renderCarouselNext(
   buttonProps: React.ComponentProps<typeof Button>,
   ref: React.ForwardedRef<HTMLButtonElement>,
@@ -378,6 +402,7 @@ const CarouselNext = React.forwardRef<
   React.ComponentProps<typeof Button>
 >(renderCarouselNext);
 
+
 /**
  * Shared hook for accessing the current carousel context.
  *
@@ -385,6 +410,7 @@ const CarouselNext = React.forwardRef<
  *
  * @throws If used outside of a mounted `Carousel` provider.
  */
+// @terra-test-source styling.components.ui.carousel.context
 function useCarousel(): CarouselCtxProps {
   const ctx = React.useContext(CarouselCtx);
   if (!ctx) throw new Error("useCarousel must be used within a <Carousel />");

@@ -52,6 +52,7 @@ export type FieldOrientation = NonNullable<
   VariantProps<typeof fieldVariants>["orientation"]
 >;
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -69,6 +70,7 @@ COMPONENTS
  * @docsUseWhen Connect the label and description to the field they explain.
  * @docsDont Avoid repeated label, hint, and validation wiring; use Field for its shared styling and behavior.
  */
+// @terra-test-source styling.components.field.group
 export function Field({
   className,
   orientation = "vertical",
@@ -90,6 +92,7 @@ export function Field({
   );
 }
 
+
 // LABEL AND DESCRIPTION
 /**
  * Labels a field and exposes focus and checked state to the containing layout.
@@ -99,6 +102,7 @@ export function Field({
  *
  * @return A label styled for the shared field layout.
  */
+// @terra-test-source styling.components.field.label
 export function FieldLabel({
   className,
   ...labelProps
@@ -116,6 +120,7 @@ export function FieldLabel({
   );
 }
 
+
 /**
  * Displays optional supporting instructions under a field.
  *
@@ -124,6 +129,7 @@ export function FieldLabel({
  *
  * @return A muted field-description paragraph.
  */
+// @terra-test-source styling.components.field.description
 export function FieldDescription({
   className,
   ...descProps
@@ -142,6 +148,7 @@ export function FieldDescription({
   );
 }
 
+
 // VALIDATION FEEDBACK
 /**
  * Displays explicit content or unique validation messages in an alert.
@@ -153,6 +160,7 @@ export function FieldDescription({
  *
  * @return An alert containing explicit or error messages, or null when children and errors are absent.
  */
+// @terra-test-source styling.components.field.error
 export function FieldError({
   className,
   children,

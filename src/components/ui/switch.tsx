@@ -19,6 +19,7 @@ import { INTERACTIVE_CONTROL_VARIANTS } from "./variants.js";
 const SWITCH_THUMB_CLASSES =
   "pointer-events-none block size-4 rounded-full bg-primary-1 shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -32,6 +33,7 @@ COMPONENTS
  *
  * @return A styled Radix switch with an explicit mixed state when needed.
  */
+// @terra-test-source styling.components.ui.switch.state
 function renderSwitch(
   switchProps: Omit<
     React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root>,
@@ -73,6 +75,7 @@ const Switch = React.forwardRef<
   > & { checked?: boolean | null }
 >(renderSwitch);
 
+
 // hygiene-ignore single-use -- Keep renderSwitchThumb as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the switch thumb with the shared sliding transition.
 /**
  * Renders the switch thumb with the shared sliding transition.
@@ -82,6 +85,7 @@ const Switch = React.forwardRef<
  *
  * @return The styled sliding switch thumb.
  */
+// @terra-test-source styling.components.ui.switch.thumb
 function renderSwitchThumb(
   thumbProps: React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Thumb>,
   ref: React.ForwardedRef<React.ElementRef<typeof SwitchPrimitives.Thumb>>,

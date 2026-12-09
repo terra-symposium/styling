@@ -18,6 +18,7 @@ import {
   ChevronRight as NextIcon,
 } from "@carbon/icons-react";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -30,6 +31,7 @@ COMPONENTS
  *
  * @return A labeled navigation container for page controls.
  */
+// @terra-test-source styling.components.ui.pagination.root
 function Pagination({
   className,
   ...attrs
@@ -44,6 +46,7 @@ function Pagination({
   );
 }
 
+
 // hygiene-ignore single-use -- Keep PaginationContentRender as a named React component to preserve its identity. TSDoc: Renders a horizontally arranged list of pagination controls.
 /**
  * Renders a horizontally arranged list of pagination controls.
@@ -53,6 +56,7 @@ function Pagination({
  *
  * @return The pagination control list container.
  */
+// @terra-test-source styling.components.ui.pagination.content
 function PaginationContentRender(
   attrs: React.ComponentProps<"div">,
   ref: React.ForwardedRef<HTMLDivElement>,
@@ -72,6 +76,7 @@ const PaginationContent = React.forwardRef<
   React.ComponentProps<"div">
 >(PaginationContentRender);
 
+
 // hygiene-ignore single-use -- Keep PaginationItemRender as a named React component to preserve its identity. TSDoc: Renders one pagination action using the shared ghost button styles.
 /**
  * Renders one pagination action using the shared ghost button styles.
@@ -81,6 +86,7 @@ const PaginationContent = React.forwardRef<
  *
  * @return The styled pagination action button.
  */
+// @terra-test-source styling.components.ui.pagination.item
 function PaginationItemRender(
   attrs: React.ComponentProps<typeof Button>,
   ref: React.ForwardedRef<HTMLButtonElement>,
@@ -104,6 +110,7 @@ const PaginationItem = React.forwardRef<
   React.ComponentProps<typeof Button>
 >(PaginationItemRender);
 
+
 /**
  * Renders the pagination link component.
  *
@@ -116,6 +123,7 @@ const PaginationItem = React.forwardRef<
  *
  * @return A link styled and announced according to its page state.
  */
+// @terra-test-source styling.components.ui.pagination.link
 function PaginationLink({
   className,
   isActive,
@@ -128,12 +136,14 @@ function PaginationLink({
   disabled?: boolean;
   size?: NonNullable<React.ComponentProps<typeof Button>["size"]>;
 } & React.ComponentProps<"a">): React.JSX.Element {
+
   // hygiene-ignore single-use -- Keep preventDisabledPaginationNavigation as a named declaration so its authored TSDoc stays attached. TSDoc: Prevents navigation when a page link is disabled.
   /**
    * Prevents navigation when a page link is disabled.
    *
    * @param event - Click event from the pagination anchor.
    */
+  // @terra-test-source styling.components.ui.pagination.disabled-click
   function preventDisabledPaginationNavigation(
     event: React.MouseEvent<HTMLAnchorElement>,
   ): void {
@@ -157,6 +167,7 @@ function PaginationLink({
   );
 }
 
+
 /**
  * Pagination previous.
  *
@@ -165,6 +176,7 @@ function PaginationLink({
  *
  * @return A control that links to the previous page.
  */
+// @terra-test-source styling.components.ui.pagination.previous
 function PaginationPrev({
   className,
   ...attrs
@@ -182,6 +194,7 @@ function PaginationPrev({
   );
 }
 
+
 /**
  * Pagination next.
  *
@@ -190,6 +203,7 @@ function PaginationPrev({
  *
  * @return A control that links to the next page.
  */
+// @terra-test-source styling.components.ui.pagination.next
 function PaginationNext({
   className,
   ...attrs

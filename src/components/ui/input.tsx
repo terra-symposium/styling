@@ -22,6 +22,7 @@ import { FORM_CONTROL_VARIANTS, TEXT_VARIANTS } from "./variants.js";
 import type { FieldValues } from "react-hook-form";
 import type { InputProps } from "./types.js";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -35,6 +36,7 @@ COMPONENTS
  *
  * @return An input control with the requested adornments and handlers.
  */
+// @terra-test-source styling.components.ui.input.render
 function renderInput(
   inputProps: InputProps,
   ref: React.ForwardedRef<HTMLInputElement>,
@@ -56,6 +58,7 @@ function renderInput(
     ...props
   } = inputProps;
   const form = useOptionalFormCtx<FieldValues>();
+
   // hygiene-ignore single-use -- Keep normalizeRegisteredValue as a named declaration so its authored TSDoc stays attached. TSDoc: Applies the caller conversion and input-specific value normalization.
   /**
    * Applies the caller conversion and input-specific value normalization.
@@ -64,6 +67,7 @@ function renderInput(
    *
    * @return The value stored by the form field.
    */
+  // @terra-test-source styling.components.ui.input.normalize
   function normRegisteredVal(raw: unknown): unknown {
     const norm =
       type === "hidden" && typeof raw !== "string"
@@ -78,6 +82,7 @@ function renderInput(
       ? form.register(name, { setValueAs: normRegisteredVal })
       : null;
   const leading = prefix ?? icon;
+
   // hygiene-ignore single-use -- Keep attachInputRef as a named declaration so its authored TSDoc stays attached. TSDoc: Merges the form ref and forwarded component ref.
   /**
    * Merges the form ref and forwarded component ref.
@@ -86,11 +91,13 @@ function renderInput(
    *
    * @return Nothing; each registered ref receives the element.
    */
+  // @terra-test-source styling.components.ui.input.ref
   function attachInputRef(element: HTMLInputElement | null): void {
     registration?.ref(element);
     if (typeof ref === "function") ref(element);
     else if (ref) ref.current = element;
   }
+
   // hygiene-ignore single-use -- Keep handleInputChange as a named declaration so its authored TSDoc stays attached. TSDoc: Updates form state before invoking the caller's change handler.
   /**
    * Updates form state before invoking the caller's change handler.
@@ -99,10 +106,12 @@ function renderInput(
    *
    * @return Nothing; the form and caller observe the change in order.
    */
+  // @terra-test-source styling.components.ui.input.change
   function handleInputChange(event: React.ChangeEvent<HTMLInputElement>): void {
     registration?.onChange(event);
     onChange?.(event);
   }
+
   // hygiene-ignore single-use -- Keep handleInputBlur as a named declaration so its authored TSDoc stays attached. TSDoc: Updates form state before invoking the caller's blur handler.
   /**
    * Updates form state before invoking the caller's blur handler.
@@ -111,16 +120,19 @@ function renderInput(
    *
    * @return Nothing; the form and caller observe the blur in order.
    */
+  // @terra-test-source styling.components.ui.input.blur
   function handleInputBlur(event: React.FocusEvent<HTMLInputElement>): void {
     registration?.onBlur(event);
     onBlur?.(event);
   }
+
   // hygiene-ignore single-use -- Keep clearInput as a named declaration so its authored TSDoc stays attached. TSDoc: Clears the registered value before invoking the supplied clear callback.
   /**
    * Clears the registered value before invoking the supplied clear callback.
    *
    * @return Nothing; the field value is cleared and marked for validation.
    */
+  // @terra-test-source styling.components.ui.input.clear
   function clearInput(): void {
     if (form && name)
       form.setValue(name, "" as never, {

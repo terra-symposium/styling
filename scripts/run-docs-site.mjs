@@ -12,7 +12,13 @@ import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { mkdir, readFile } from "node:fs/promises";
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
+import {
+  handleChildExit,
+  handleSpawnErr,
+  registerSignalForwarder,
+  run as runDocsCommand,
+} from "./docs-site-process.mjs";
 
 /*//////////////////////////////////////////////////
 CONFIG
@@ -68,21 +74,18 @@ HELPERS
  * @param args Arguments passed to the executable.
  * @param opts Optional spawn settings that override the defaults.
  */
-function run(cmd, args, opts = {}) {
-  const result = spawnSync(cmd, args, {
-    cwd: root,
-    env,
-    stdio: "inherit",
-    ...opts,
-  });
-  if (result.error) throw result.error;
-  if (result.status !== 0) process.exit(result.status ?? 1);
-}
 // Let Docs refresh the search index and copy content assets before Astro starts.
-run(process.execPath, [resolve(docsRoot, "bin/docs.mjs"), "build"]);
+runDocsCommand(process.execPath, [resolve(docsRoot, "bin/docs.mjs"), "build"], {
+  cwd: root,
+  env,
+});
 // Preview must rebuild Astro after Docs prepares its content in the same output folder.
 if (mode === "preview")
-  run(process.execPath, [astroArgs[0], "build", ...astroArgs.slice(2)]);
+  runDocsCommand(
+    process.execPath,
+    [astroArgs[0], "build", ...astroArgs.slice(2)],
+    { cwd: root, env },
+  );
 if (mode === "dev" || mode === "preview") astroArgs.push("--port", port);
 if (mode === "dev") astroArgs.push("--host", "127.0.0.1", "--open");
 const cmd =
@@ -90,46 +93,10 @@ const cmd =
     ? [process.execPath, resolve(root, "scripts/serve-docs-preview.mjs"), port]
     : [process.execPath, ...astroArgs];
 const child = spawn(cmd[0], cmd.slice(1), { cwd: root, env, stdio: "inherit" });
-// hygiene-ignore single-use -- Keep handleSpawnErr as a named callback for useful error stacks. TSDoc: Reports a failure to start the selected docs server process.
-/**
- * Reports a failure to start the selected docs server process.
- *
- * @param err Process launch error.
- */
-function handleSpawnErr(err) {
-  console.error(
-    `Could not start the Styling Docs ${mode} server: ${err.message}`,
-  );
-  process.exitCode = 1;
-}
-// hygiene-ignore single-use -- Keep handleChildExit as a named callback for useful error stacks. TSDoc: Propagates the docs server process result to this runner.
-/**
- * Propagates the docs server process result to this runner.
- *
- * @param code Child process exit code, when it exited normally.
- * @param signal Signal that terminated the child process, when applicable.
- */
-function handleChildExit(code, signal) {
-  if (signal) process.kill(process.pid, signal);
-  else process.exitCode = code ?? 1;
-}
-/**
- * Registers a listener that forwards the selected signal to the docs server.
- *
- * @param signal Termination signal handled by this listener.
- */
-function registerSignalForwarder(signal) {
-  // hygiene-ignore single-use -- Keep forwardSignal as a named callback for useful error stacks. TSDoc: Stops the docs server when its parent receives the captured signal.
-  /**
-   * Stops the docs server when its parent receives the captured signal.
-   */
-  function forwardSignal() {
-    child.kill(signal);
-  }
-  process.on(signal, forwardSignal);
-}
-child.on("error", handleSpawnErr);
-child.on("exit", handleChildExit);
+child.on("error", (err) =>
+  handleSpawnErr(mode, { consoleApi: console, processApi: process }, err),
+);
+child.on("exit", (code, signal) => handleChildExit(process, code, signal));
 for (const signal of ["SIGINT", "SIGTERM"]) {
-  registerSignalForwarder(signal);
+  registerSignalForwarder(signal, child, process);
 }

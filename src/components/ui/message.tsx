@@ -13,6 +13,7 @@ import { cn } from "../../lib/cn.js";
 // COMPONENTS
 import * as React from "react";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -25,6 +26,7 @@ COMPONENTS
  *
  * @return A vertical container for related messages.
  */
+// @terra-test-source styling.components.ui.message.group
 function MessageGroup({
   className,
   ...attrs
@@ -38,6 +40,7 @@ function MessageGroup({
   );
 }
 
+
 /**
  * Message row; `align="end"` reverses its flex direction.
  *
@@ -47,6 +50,7 @@ function MessageGroup({
  *
  * @return A message row with the requested alignment metadata.
  */
+// @terra-test-source styling.components.ui.message.row
 function Message({
   className,
   align = "start",
@@ -67,6 +71,7 @@ function Message({
   );
 }
 
+
 /**
  * Flexible body container for message text and other content.
  *
@@ -75,6 +80,7 @@ function Message({
  *
  * @return A flexible body container for message content.
  */
+// @terra-test-source styling.components.ui.message.content
 function MessageContent({
   className,
   ...attrs
@@ -91,6 +97,7 @@ function MessageContent({
   );
 }
 
+
 /**
  * Compact, muted header line for message metadata.
  *
@@ -99,6 +106,7 @@ function MessageContent({
  *
  * @return A compact, muted metadata line.
  */
+// @terra-test-source styling.components.ui.message.header
 function MessageHeader({
   className,
   ...attrs

@@ -27,6 +27,7 @@ TYPES
  */
 type ThemeExtOpts = { theme: (path: string) => unknown };
 
+
 /*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
@@ -38,7 +39,9 @@ CONFIG
  *
  * @return A color callback that uses `opacityValue`, falling back to `100` when it is falsy.
  */
+// @terra-test-source styling.lib.tailwind-preset.apply-opacity-value
 function applyOpacityVal(variable: string) {
+
   // hygiene-ignore single-use -- Keep applyOpacity as a named declaration so its authored TSDoc stays attached. TSDoc: Builds an RGB declaration with Tailwind's optional opacity modifier.
   /**
    * Builds an RGB declaration with Tailwind's optional opacity modifier.
@@ -47,6 +50,7 @@ function applyOpacityVal(variable: string) {
    *
    * @return CSS RGB color using the selected channel variable and opacity.
    */
+  // @terra-test-source styling.lib.tailwind-preset.apply-opacity
   function applyOpacity(
     prop: Partial<{ opacityVariable: string; opacityValue: number }>,
   ): string {
@@ -54,6 +58,7 @@ function applyOpacityVal(variable: string) {
   }
   return applyOpacity;
 }
+
 
 /**
  * Creates numbered Tailwind color entries for legacy and current scale names.
@@ -64,6 +69,7 @@ function applyOpacityVal(variable: string) {
  *
  * @return Color callbacks keyed by the legacy and current step numbers.
  */
+// @terra-test-source styling.lib.tailwind-preset.make-opacity-colors
 function makeOpacityColors(
   prefix: string,
   legacy: readonly number[],
@@ -75,6 +81,7 @@ function makeOpacityColors(
   return colors;
 }
 
+
 // hygiene-ignore single-use -- Keep minWidthFromTheme as a named declaration so its authored TSDoc stays attached. TSDoc: Returns the shared maximum-width scale for Tailwind's min-width extension.
 /**
  * Returns the shared maximum-width scale for Tailwind's min-width extension.
@@ -83,9 +90,11 @@ function makeOpacityColors(
  *
  * @return A shallow copy of the configured max-width entries.
  */
+// @terra-test-source styling.lib.tailwind-preset.min-width-from-theme
 function minWidthFromTheme({ theme }: ThemeExtOpts): Record<string, string> {
   return { ...(theme("maxWidth") as Record<string, string>) };
 }
+
 
 // hygiene-ignore single-use -- Keep typographyFromTheme as a named declaration so its authored TSDoc stays attached. TSDoc: Builds the shared prose colors and typography rules from Tailwind's theme resolver.
 /**
@@ -95,6 +104,7 @@ function minWidthFromTheme({ theme }: ThemeExtOpts): Record<string, string> {
  *
  * @return Typography plugin defaults for prose content.
  */
+// @terra-test-source styling.lib.tailwind-preset.typography-from-theme
 function typographyFromTheme({ theme }: ThemeExtOpts) {
   return {
     DEFAULT: {
@@ -141,6 +151,7 @@ function typographyFromTheme({ theme }: ThemeExtOpts) {
   };
 }
 
+
 // hygiene-ignore single-use -- Keep registerTailwindVariants as a named declaration so its authored TSDoc stays attached. TSDoc: Registers the shared focus, enabled, and direct-child variants.
 /**
  * Registers the shared focus, enabled, and direct-child variants.
@@ -148,6 +159,7 @@ function typographyFromTheme({ theme }: ThemeExtOpts) {
  * @param addVariant - Registers a named static selector variant.
  * @param matchVariant - Registers the parameterized direct-child selector variant.
  */
+// @terra-test-source styling.lib.tailwind-preset.register-variants
 function registerTailwindVariants({
   addVariant,
   matchVariant,
@@ -165,6 +177,7 @@ function registerTailwindVariants({
   matchVariant("*", childSelector, { values: { DEFAULT: "*" } });
 }
 
+
 // hygiene-ignore single-use -- Keep childSelector as a named declaration so its authored TSDoc stays attached. TSDoc: Converts underscores in a matched child selector to spaces.
 /**
  * Converts underscores in a matched child selector to spaces.
@@ -173,6 +186,7 @@ function registerTailwindVariants({
  *
  * @return Selector with spaces restored for CSS syntax.
  */
+// @terra-test-source styling.lib.tailwind-preset.child-selector
 function childSelector(val: string): string {
   return `:where(& > ${val.replace(/_/g, " ")})`;
 }

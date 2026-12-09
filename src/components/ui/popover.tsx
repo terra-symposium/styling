@@ -41,6 +41,7 @@ const Popover = PopoverPrimitive.Root;
 const PopoverTrigger = PopoverPrimitive.Trigger;
 const PopoverPortal = createTerraPortal(PopoverPrimitive.Portal);
 
+
 /**
  * Prevents content scrolling from reaching a parent scroll container.
  *
@@ -48,11 +49,13 @@ const PopoverPortal = createTerraPortal(PopoverPrimitive.Portal);
  *
  * @return Nothing; the event remains local to the popover.
  */
+// @terra-test-source styling.components.ui.popover.stop-scroll
 function stopContentScrollPropagation(
   event: React.SyntheticEvent<HTMLDivElement>,
 ): void {
   event.stopPropagation();
 }
+
 
 // hygiene-ignore single-use -- Keep renderPopoverContent as a named declaration so its authored TSDoc stays attached. TSDoc: Renders popover content inside a portal with shared overlay styling.
 /**
@@ -63,6 +66,7 @@ function stopContentScrollPropagation(
  *
  * @return A portal containing the styled popover panel.
  */
+// @terra-test-source styling.components.ui.popover.content
 function renderPopoverContent(
   contentProps: PopoverContentProps,
   ref: React.ForwardedRef<React.ElementRef<typeof PopoverPrimitive.Content>>,

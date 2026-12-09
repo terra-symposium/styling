@@ -13,6 +13,7 @@ import { cn } from "../../lib/cn.js";
 // COMPONENTS
 import { Renew as LoadIcon } from "@carbon/icons-react";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -25,6 +26,7 @@ COMPONENTS
  *
  * @return An SVG status icon labelled `Loading`.
  */
+// @terra-test-source styling.components.ui.spinner
 function Spinner({
   className,
   ...svgAttrs

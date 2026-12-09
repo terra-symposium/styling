@@ -1,3 +1,4 @@
+// @terra-test-source styling.config.prettier.output-contract
 /**
  * config/prettier.config.cjs
  * Shared formatting style for this repository.
@@ -17,4 +18,4 @@ const cfg = {
   ],
 };
 cfg.plugins = [require.resolve("prettier-plugin-astro")];
-cfg.cfg = cfg;
+module.exports = cfg;

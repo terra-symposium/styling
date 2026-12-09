@@ -1,3 +1,4 @@
+// @terra-test-source styling.scripts.clean-build.command
 /**
  * scripts/clean-build.mjs
  * Removes generated build output before a clean package build.

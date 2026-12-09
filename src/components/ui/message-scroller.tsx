@@ -14,6 +14,7 @@ import { cn } from "../../lib/cn.js";
 import * as React from "react";
 import { MessageScroller as MessageScrollerPrimitive } from "@shadcn/react/message-scroller";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -25,11 +26,13 @@ COMPONENTS
  *
  * @return The message-scroller context provider.
  */
+// @terra-test-source styling.components.ui.message-scroller.provider
 function MessageScrollerProvider(
   providerProps: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>,
 ): React.JSX.Element {
   return <MessageScrollerPrimitive.Provider {...providerProps} />;
 }
+
 
 /**
  * Root container that fills its parent and clips overflow.
@@ -39,6 +42,7 @@ function MessageScrollerProvider(
  *
  * @return A clipped root for the message-scroller viewport and content.
  */
+// @terra-test-source styling.components.ui.message-scroller.root
 function MessageScroller({
   className,
   ...attrs
@@ -57,6 +61,7 @@ function MessageScroller({
   );
 }
 
+
 /**
  * Vertically scrollable viewport for message content.
  *
@@ -65,6 +70,7 @@ function MessageScroller({
  *
  * @return A vertically scrollable message viewport.
  */
+// @terra-test-source styling.components.ui.message-scroller.viewport
 function MessageScrollerViewport({
   className,
   ...attrs
@@ -83,6 +89,7 @@ function MessageScrollerViewport({
   );
 }
 
+
 /**
  * Column container that grows to the viewport height and expands with its items.
  *
@@ -91,6 +98,7 @@ function MessageScrollerViewport({
  *
  * @return A column that fills the viewport and grows with its items.
  */
+// @terra-test-source styling.components.ui.message-scroller.content
 function MessageScrollerContent({
   className,
   ...attrs
@@ -106,6 +114,7 @@ function MessageScrollerContent({
   );
 }
 
+
 /**
  * Message item wrapper; `scrollAnchor` is false unless explicitly enabled.
  *
@@ -115,6 +124,7 @@ function MessageScrollerContent({
  *
  * @return A message item wrapper with the requested scroll-anchor setting.
  */
+// @terra-test-source styling.components.ui.message-scroller.item
 function MessageScrollerItem({
   className,
   scrollAnchor = false,

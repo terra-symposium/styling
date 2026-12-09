@@ -79,6 +79,7 @@ export type TerraDocumentBrand = {
   fonts: { display: string; body: string };
 };
 
+
 /*//////////////////////////////////////////////////
 PALETTE HELPERS
 //////////////////////////////////////////////////*/
@@ -91,6 +92,7 @@ PALETTE HELPERS
  *
  * @returns The channels combined as a hash-prefixed hexadecimal color.
  */
+// @terra-test-source styling.documents.theme.hex
 function hex(rgb: string): string {
   const channels: string[] = [];
   for (const channel of rgb.split(" ")) {
@@ -98,6 +100,7 @@ function hex(rgb: string): string {
   }
   return `#${channels.join("")}`;
 }
+
 /**
  * Selects one palette entry and converts it to hexadecimal notation.
  *
@@ -107,6 +110,7 @@ function hex(rgb: string): string {
  *
  * @returns The selected color as a hash-prefixed hexadecimal string.
  */
+// @terra-test-source styling.documents.theme.token
 function token(
   scales: ColorScales,
   i: number,
@@ -114,6 +118,7 @@ function token(
 ): string {
   return hex(scales[appearance][i]!);
 }
+
 
 /*//////////////////////////////////////////////////
 BRAND PALETTE
@@ -126,6 +131,7 @@ BRAND PALETTE
  *
  * @returns A resolved brand with generated scales and merged public color roles.
  */
+// @terra-test-source styling.documents.theme.create-brand
 export function createDocumentBrand(
   opts: TerraDocumentBrandOptions = {},
 ): TerraDocumentBrand {
@@ -190,11 +196,13 @@ export function createDocumentBrand(
   };
 }
 
+
 /**
  * Returns a random hue in the same 0–300 range used by the Terra website.
  *
  * @returns A random hue value.
  */
+// @terra-test-source styling.documents.theme.random-hue
 export function randomDocumentHue(): number {
   return Math.random() * 300;
 }

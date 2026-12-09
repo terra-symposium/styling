@@ -22,6 +22,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./dialog.js";
 // TYPES
 import type { CommandDialogProps, CommandInputProps } from "./types.js";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -35,6 +36,7 @@ COMPONENTS
  *
  * @return The command primitive with shared classes applied.
  */
+// @terra-test-source styling.components.ui.command.root
 function renderCmdRoot(
   cmdProps: React.ComponentPropsWithoutRef<typeof CommandPrimitive>,
   ref: React.ForwardedRef<React.ElementRef<typeof CommandPrimitive>>,
@@ -53,6 +55,7 @@ function renderCmdRoot(
 }
 const Cmd = React.forwardRef(renderCmdRoot);
 
+
 /**
  * Cmd dialog.
  *
@@ -64,6 +67,7 @@ const Cmd = React.forwardRef(renderCmdRoot);
  *
  * @return A command palette displayed inside the shared dialog primitive.
  */
+// @terra-test-source styling.components.ui.command.dialog
 function CmdDialog({
   className,
   children,
@@ -108,6 +112,7 @@ function CmdDialog({
   );
 }
 
+
 // hygiene-ignore single-use -- Keep renderCommandInput as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a command search input and its optional clear control.
 /**
  * Renders a command search input and its optional clear control.
@@ -117,6 +122,7 @@ function CmdDialog({
  *
  * @return A search input with its leading icon and conditional clear button.
  */
+// @terra-test-source styling.components.ui.command.input
 function renderCmdInput(
   inputProps: CommandInputProps,
   ref: React.ForwardedRef<React.ElementRef<typeof CommandPrimitive.Input>>,
@@ -155,6 +161,7 @@ function renderCmdInput(
 }
 const CmdInput = React.forwardRef(renderCmdInput);
 
+
 // hygiene-ignore single-use -- Keep renderCommandList as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the scrollable list area inside a command palette.
 /**
  * Renders the scrollable list area inside a command palette.
@@ -164,6 +171,7 @@ const CmdInput = React.forwardRef(renderCmdInput);
  *
  * @return The command list primitive with constrained scrolling.
  */
+// @terra-test-source styling.components.ui.command.list
 function renderCmdList(
   listProps: React.ComponentPropsWithoutRef<typeof CommandPrimitive.List>,
   ref: React.ForwardedRef<React.ElementRef<typeof CommandPrimitive.List>>,
@@ -182,6 +190,7 @@ function renderCmdList(
 }
 const CmdList = React.forwardRef(renderCmdList);
 
+
 // hygiene-ignore single-use -- Keep renderCommandEmpty as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the empty-results indicator inside a command list.
 /**
  * Renders the empty-results indicator inside a command list.
@@ -191,6 +200,7 @@ const CmdList = React.forwardRef(renderCmdList);
  *
  * @return The empty-results primitive with shared spacing.
  */
+// @terra-test-source styling.components.ui.command.empty
 function renderCmdEmpty(
   emptyProps: React.ComponentPropsWithoutRef<typeof CommandPrimitive.Empty>,
   ref: React.ForwardedRef<React.ElementRef<typeof CommandPrimitive.Empty>>,
@@ -205,6 +215,7 @@ function renderCmdEmpty(
 }
 const CmdEmpty = React.forwardRef(renderCmdEmpty);
 
+
 // hygiene-ignore single-use -- Keep renderCommandGroup as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a grouped set of command options with shared heading styles.
 /**
  * Renders a grouped set of command options with shared heading styles.
@@ -214,6 +225,7 @@ const CmdEmpty = React.forwardRef(renderCmdEmpty);
  *
  * @return The command group primitive with shared heading styles.
  */
+// @terra-test-source styling.components.ui.command.group
 function renderCmdGroup(
   groupProps: React.ComponentPropsWithoutRef<typeof CommandPrimitive.Group>,
   ref: React.ForwardedRef<React.ElementRef<typeof CommandPrimitive.Group>>,
@@ -233,6 +245,7 @@ function renderCmdGroup(
 }
 const CmdGroup = React.forwardRef(renderCmdGroup);
 
+
 // hygiene-ignore single-use -- Keep renderCommandSeparator as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a styled separator between command groups or items.
 /**
  * Renders a styled separator between command groups or items.
@@ -242,6 +255,7 @@ const CmdGroup = React.forwardRef(renderCmdGroup);
  *
  * @return The separator primitive with shared divider styling.
  */
+// @terra-test-source styling.components.ui.command.separator
 function renderCmdSeparator(
   separatorProps: React.ComponentPropsWithoutRef<
     typeof CommandPrimitive.Separator
@@ -261,6 +275,7 @@ const CmdSeparator = Object.assign(React.forwardRef(renderCmdSeparator), {
   displayName: CommandPrimitive.Separator.displayName,
 });
 
+
 // hygiene-ignore single-use -- Keep renderCommandItem as a named declaration so its authored TSDoc stays attached. TSDoc: Renders one selectable command option with shared selection styling.
 /**
  * Renders one selectable command option with shared selection styling.
@@ -270,6 +285,7 @@ const CmdSeparator = Object.assign(React.forwardRef(renderCmdSeparator), {
  *
  * @return The command item primitive with shared selection styling.
  */
+// @terra-test-source styling.components.ui.command.item
 function renderCmdItem(
   itemProps: React.ComponentPropsWithoutRef<typeof CommandPrimitive.Item>,
   ref: React.ForwardedRef<React.ElementRef<typeof CommandPrimitive.Item>>,
@@ -291,6 +307,7 @@ function renderCmdItem(
 }
 const CmdItem = React.forwardRef(renderCmdItem);
 
+
 /**
  * Renders secondary shortcut indicator text at the end of a command item.
  *
@@ -299,6 +316,7 @@ const CmdItem = React.forwardRef(renderCmdItem);
  *
  * @return The styled shortcut text span.
  */
+// @terra-test-source styling.components.ui.command.shortcut
 function CmdShortcut({
   className,
   ...spanProps
@@ -315,6 +333,7 @@ function CmdShortcut({
 }
 CmdShortcut.displayName = "CmdShortcut";
 
+
 /*//////////////////////////////////////////////////
 HELPERS
 //////////////////////////////////////////////////*/
@@ -326,6 +345,7 @@ HELPERS
  *
  * @return Accessible empty-results message with guidance for the user.
  */
+// @terra-test-source styling.components.ui.command.search-empty
 export function SearchEmpty({ query }: { query: string }): React.JSX.Element {
   return (
     <div
@@ -357,6 +377,7 @@ export function SearchEmpty({ query }: { query: string }): React.JSX.Element {
   );
 }
 
+
 /**
  * Searchable command dialog with a shared empty-results fallback.
  *
@@ -372,6 +393,7 @@ export function SearchEmpty({ query }: { query: string }): React.JSX.Element {
  *
  * @return Cmd dialog with its header, input, toolbar, and result list.
  */
+// @terra-test-source styling.components.ui.command.search-dialog
 function SearchDialog({
   header,
   input,

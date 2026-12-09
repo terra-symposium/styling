@@ -14,6 +14,7 @@ import { cn } from "../../lib/cn.js";
 import * as React from "react";
 import { Draggable as GripVerticalIcon } from "@carbon/icons-react";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -27,6 +28,7 @@ COMPONENTS
  *
  * @return A vertical separator with an optional visible grip.
  */
+// @terra-test-source styling.components.ui.resizable.grip
 function ResizableGrip({
   withHandle,
   className,

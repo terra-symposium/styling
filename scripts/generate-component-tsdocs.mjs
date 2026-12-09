@@ -37,12 +37,14 @@ const preferredExports = {
   tooltip: "TooltipProvider",
 };
 const groupBySlug = new Map();
+
 /**
  * Adds every component slug to the group used by the generated reference site.
  *
  * @param group - Human-readable reference group label.
  * @param slugs - Component slugs assigned to that group.
  */
+// @terra-test-source styling.tooling.component-tsdocs.add-group
 function addGroup(group, slugs) {
   for (const slug of slugs) groupBySlug.set(slug, group);
 }
@@ -131,6 +133,7 @@ for (const [slug, sourcePath] of Object.entries(srcAliases)) {
   if (!discoveredSlugs.has(slug)) extraFiles.push({ slug, sourcePath });
 }
 const entries = [...srcFiles, ...extraFiles];
+
 /**
  * Orders generated reference entries alphabetically by their stable slug.
  *
@@ -139,10 +142,12 @@ const entries = [...srcFiles, ...extraFiles];
  *
  * @return Negative, zero, or positive according to alphabetical order.
  */
+// @terra-test-source styling.tooling.component-tsdocs.compare-entries
 function compEntries(f, s) {
   return f.slug.localeCompare(s.slug);
 }
 entries.sort(compEntries);
+
 
 /*//////////////////////////////////////////////////
 HELPERS
@@ -155,12 +160,14 @@ HELPERS
  *
  * @return The trimmed concatenated text, or an empty string when no parts exist.
  */
+// @terra-test-source styling.tooling.component-tsdocs.display-parts
 function displayParts(parts) {
   if (!parts) return "";
   let text = "";
   for (const part of parts) text += part.text;
   return text.trim();
 }
+
 
 /**
  * Converts a component slug into its display title.
@@ -169,7 +176,9 @@ function displayParts(parts) {
  *
  * @return A title-cased component name.
  */
+// @terra-test-source styling.tooling.component-tsdocs.title-from-slug
 function titleFromSlug(slug) {
+
   /**
    * Capitalizes the first character of one title word.
    *
@@ -177,11 +186,13 @@ function titleFromSlug(slug) {
    *
    * @return The segment with its first character uppercased.
    */
+  // @terra-test-source styling.tooling.component-tsdocs.capitalize-word
   function capitalizeWord(h) {
     return h[0].toUpperCase() + h.slice(1);
   }
   return slug.split("-").map(capitalizeWord).join(" ");
 }
+
 
 /**
  * Reads a public export's type signature and JSDoc metadata.
@@ -192,6 +203,7 @@ function titleFromSlug(slug) {
  *
  * @return A serializable TypeScript reference entry.
  */
+// @terra-test-source styling.tooling.component-tsdocs.describe-export
 function describeExport(exported, checker, src) {
   const symbol =
     exported.flags & ts.SymbolFlags.Alias
@@ -214,6 +226,8 @@ function describeExport(exported, checker, src) {
     const renderer = dec.initializer.arguments[0];
     if (renderer && ts.isIdentifier(renderer)) {
       const fnDec = src.statements.find(
+
+        // @terra-test-source styling.tooling.component-tsdocs.choice-filter
         (statement) =>
           ts.isFunctionDeclaration(statement) &&
           statement.name?.text === renderer.text,
@@ -253,6 +267,8 @@ function describeExport(exported, checker, src) {
       );
       const choiceTypes = propType.isUnion()
         ? propType.types.filter(
+
+            // @terra-test-source styling.tooling.component-tsdocs.choice-is-string
             (item) =>
               !(item.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null)),
           )
@@ -260,8 +276,12 @@ function describeExport(exported, checker, src) {
       // hygiene-ignore single-use -- Keep the choices serialization stage materialized once before assembling the generated component reference cache.
       const choices =
         choiceTypes.length <= 40 &&
-        choiceTypes.every((item) => item.isStringLiteral())
-          ? choiceTypes.map((item) => item.value)
+        choiceTypes.every(
+        // @terra-test-source styling.tooling.component-tsdocs.choice-value
+        (item) => item.isStringLiteral())
+          ? choiceTypes.map(
+          // @terra-test-source styling.tooling.component-tsdocs.default-filter
+          (item) => item.value)
           : [];
       const defaultVal = ownerDefaults.get(prop.getName());
       props.push({
@@ -274,6 +294,7 @@ function describeExport(exported, checker, src) {
       });
     }
   }
+
   /**
    * Formats a TypeScript call signature without truncating its public type.
    *
@@ -281,9 +302,11 @@ function describeExport(exported, checker, src) {
    *
    * @return The complete signature text using TypeScript's display format.
    */
+  // @terra-test-source styling.tooling.component-tsdocs.format-signature
   function fmtSignature(d) {
     return checker.signatureToString(d, dec, ts.TypeFormatFlags.NoTruncation);
   }
+
   /**
    * Converts a compiler documentation tag into plain text for the reference cache.
    *
@@ -291,6 +314,7 @@ function describeExport(exported, checker, src) {
    *
    * @return A cache record containing the tag name and flattened text.
    */
+  // @terra-test-source styling.tooling.component-tsdocs.serialize-tag
   function serializeTag(c) {
     return { name: c.name, text: displayParts(c.text) };
   }
@@ -307,6 +331,7 @@ function describeExport(exported, checker, src) {
   };
 }
 
+
 // hygiene-ignore single-use -- Keep this named recursive AST visitor so TypeScript can recurse through child nodes without changing traversal boundaries.
 /**
  * Conservatively records literal defaults shared by every destructure of a name in one source file.
@@ -315,8 +340,11 @@ function describeExport(exported, checker, src) {
  *
  * @returns A map of names to defaults shared by every destructure.
  */
+// @terra-test-source styling.tooling.component-tsdocs.literal-defaults
 function literalDefaults(src) {
   const vals = new Map();
+
+  // @terra-test-source styling.tooling.component-tsdocs.visit-defaults
   function visit(node) {
     if (
       ts.isBindingElement(node) &&
@@ -342,8 +370,12 @@ function literalDefaults(src) {
   visit(src);
   return new Map(
     [...vals]
-      .filter(([, found]) => found.size === 1)
-      .map(([name, found]) => [name, [...found][0]]),
+      .filter(
+      // @terra-test-source styling.tooling.component-tsdocs.default-value
+      ([, found]) => found.size === 1)
+      .map(
+      // @terra-test-source styling.tooling.component-tsdocs.renderer-finder
+      ([name, found]) => [name, [...found][0]]),
   );
 }
 
@@ -364,6 +396,7 @@ const program = ts.createProgram(entrySrcFiles, {
 });
 const checker = program.getTypeChecker();
 const cache = {};
+
 /**
  * Selects component entrypoints whose exported type can be rendered as React content.
  *
@@ -371,11 +404,13 @@ const cache = {};
  *
  * @return Whether the export signature describes a React component value.
  */
+// @terra-test-source styling.tooling.component-tsdocs.is-component-export
 function isCompExport(c) {
   return /(?:React\.)?(?:JSX\.Element|ReactElement)|React\.ReactNode/.test(
     c.signature,
   );
 }
+
 /**
  * Removes surrounding whitespace from one extracted source-summary line.
  *
@@ -383,9 +418,11 @@ function isCompExport(c) {
  *
  * @return The trimmed line.
  */
+// @terra-test-source styling.tooling.component-tsdocs.trim-summary-line
 function trimLine(c) {
   return c.trim();
 }
+
 /**
  * Keeps a nonempty source-summary line that is not a file path.
  *
@@ -393,6 +430,7 @@ function trimLine(c) {
  *
  * @return Whether the line can describe the component family.
  */
+// @terra-test-source styling.tooling.component-tsdocs.is-summary-line
 function isSummaryLine(c) {
   return (
     Boolean(c) &&
@@ -418,7 +456,9 @@ for (const { slug, sourcePath } of entries) {
     )?.[0];
   // hygiene-ignore single-use -- Keep the srcSummary serialization stage materialized once before assembling the generated component reference cache.
   const srcSummary = [...srcText.matchAll(/\/\*\*([\s\S]*?)\*\//g)]
-    .flatMap((comment) => comment[1].replace(/^\s*\* ?/gm, "").split("\n"))
+    .flatMap(
+    // @terra-test-source styling.tooling.component-tsdocs.slug-type
+    (comment) => comment[1].replace(/^\s*\* ?/gm, "").split("\n"))
     .map(trimLine)
     .find(isSummaryLine);
   cache[slug] = {
@@ -437,7 +477,9 @@ for (const { slug, sourcePath } of entries) {
 await mkdir(join(root, "dist/cache"), { recursive: true });
 // hygiene-ignore single-use -- Keep the slugType serialization stage materialized once before assembling the generated component reference cache.
 const slugType = Object.keys(cache)
-  .map((slug) => JSON.stringify(slug))
+  .map(
+  // @terra-test-source styling.tooling.component-tsdocs.summary-lines
+  (slug) => JSON.stringify(slug))
   .join(" | ");
 // hygiene-ignore single-use -- Keep the cacheType serialization stage materialized once before assembling the generated component reference cache.
 const cacheType = `// hygiene-ignore single-use -- Keep the generated Docs metadata shape named so every component entry shares one checked contract.\ntype ComponentDocs = Record<${slugType}, { title: string; description: string; group: string; source: string; demoExport: string; shadcnUrl?: string; members: { name: string; signature: string; summary: string; tags: { name: string; text: string }[]; props: { name: string; type: string; description: string; optional: boolean; defaultValue?: string; choices: string[] }[] }[] }>;`;

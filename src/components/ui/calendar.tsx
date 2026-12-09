@@ -1,3 +1,4 @@
+// @terra-test-source styling.components.ui.calendar.carbon-chevron
 /**
  * src/components/ui/calendar.tsx
  * https://ui.shadcn.com/docs/components/calendar
@@ -37,6 +38,7 @@ type DayPickerComponents = NonNullable<
   React.ComponentProps<typeof DayPicker>["components"]
 >;
 
+
 // hygiene-ignore single-use -- Keep formatMonthDropdown as a named declaration so its authored TSDoc stays attached. TSDoc: Formats the month caption used by DayPicker's month dropdown.
 /**
  * Formats the month caption used by DayPicker's month dropdown.
@@ -45,9 +47,11 @@ type DayPickerComponents = NonNullable<
  *
  * @return The abbreviated localized month name.
  */
+// @terra-test-source styling.components.ui.calendar.month-dropdown
 function fmtMonthDropdown(date: Date): string {
   return date.toLocaleString("default", { month: "short" });
 }
+
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -63,6 +67,7 @@ COMPONENTS
  *
  * @return The root div marked as a shared calendar surface.
  */
+// @terra-test-source styling.components.ui.calendar.root
 function CalendarRoot({
   className,
   rootRef,
@@ -80,6 +85,7 @@ function CalendarRoot({
   );
 }
 
+
 // hygiene-ignore single-use -- Keep CalendarChevron as a named React component to preserve its identity. TSDoc: Renders the orientation-specific chevron used by DayPicker.
 /**
  * Renders the orientation-specific chevron used by DayPicker.
@@ -90,6 +96,7 @@ function CalendarRoot({
  *
  * @return The left, right, or down chevron icon.
  */
+// @terra-test-source styling.components.ui.calendar.chevron
 function CalendarChevron({
   className,
   orientation,
@@ -122,6 +129,7 @@ function CalendarChevron({
   );
 }
 
+
 // hygiene-ignore single-use -- Keep CalendarWeekNumber as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a week number in the center of its table cell.
 /**
  * Renders a week number in the center of its table cell.
@@ -131,6 +139,7 @@ function CalendarChevron({
  *
  * @return A table cell containing the centered week number.
  */
+// @terra-test-source styling.components.ui.calendar.week-number
 function CalendarWeekNumber({
   children,
   ...weekNumberProps
@@ -146,6 +155,7 @@ function CalendarWeekNumber({
   );
 }
 
+
 /*//////////////////////////////////////////////////
 INTERNAL HELPERS
 //////////////////////////////////////////////////*/
@@ -160,6 +170,7 @@ INTERNAL HELPERS
  * @remarks
  * Centralising this keeps the nav controls visually consistent across size presets.
  */
+// @terra-test-source styling.components.ui.calendar.nav-classes
 function getNavButtonClassName(
   variant: ButtonVariantProps | undefined,
 ): string {
@@ -184,6 +195,7 @@ function getNavButtonClassName(
   );
 }
 
+
 /*//////////////////////////////////////////////////
 COMPONENT
 //////////////////////////////////////////////////*/
@@ -204,6 +216,7 @@ COMPONENT
  *
  * @return A styled calendar with a custom day button.
  */
+// @terra-test-source styling.components.ui.calendar.render
 function Calendar({
   className,
   classNames,
@@ -402,6 +415,7 @@ function Calendar({
   );
 }
 
+
 /**
  * Custom day button that preserves DayPicker focus and selection state styling.
  *
@@ -412,6 +426,7 @@ function Calendar({
  *
  * @return A day button with DayPicker's keyboard and selection state.
  */
+// @terra-test-source styling.components.ui.calendar.day-button
 function CalendarDayButton({
   className,
   day,
@@ -420,11 +435,13 @@ function CalendarDayButton({
 }: React.ComponentProps<typeof DayButton>): React.JSX.Element {
   // create a ref to manually manage focus
   const ref = React.useRef<HTMLButtonElement>(null);
+
   // ensures the focused day is programmatically focused
   // hygiene-ignore single-use -- Keep focusDayButton as a named declaration so its authored TSDoc stays attached. TSDoc: Moves browser focus to the button when DayPicker marks the day focused.
   /**
    * Moves browser focus to the button when DayPicker marks the day focused.
    */
+  // @terra-test-source styling.components.ui.calendar.focus-effect
   function focusDayButton(): void {
     if (modifiers.focused) ref.current?.focus();
   }

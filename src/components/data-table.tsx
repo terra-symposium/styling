@@ -12,9 +12,18 @@ IMPORTS
 import { cn } from "../lib/cn.js";
 
 // COMPONENTS
+import { Button } from "./ui/button.js";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "./ui/card.js";
 import { Empty } from "./ui/empty.js";
 import { Fragment } from "react";
-import { MappedFormControl, MappedFormFieldError } from "./forms.js";
+import { MappedFormFields } from "./forms.js";
 import {
   Table,
   TableBody,
@@ -83,6 +92,7 @@ const WIDTH_CLASS = {
   "wider-wrapped": "min-w-72 whitespace-normal",
 };
 
+
 /*//////////////////////////////////////////////////
 HELPERS
 //////////////////////////////////////////////////*/
@@ -97,6 +107,7 @@ HELPERS
  *
  * @return The combined class string, or an empty string when no setting adds a class.
  */
+// @terra-test-source styling.components.data-table.cell-classes
 function cellContentClass(
   cell: Pick<
     DataTableCell,
@@ -111,6 +122,7 @@ function cellContentClass(
     (cell.fontWeight === "semibold" || emphasize) && "font-semibold",
   );
 }
+
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -127,6 +139,7 @@ COMPONENTS
  *
  * @return A shared table row containing the defined cells.
  */
+// @terra-test-source styling.components.data-table.row
 export function DataTableRow({
   cells,
   rowClassName,
@@ -141,6 +154,7 @@ export function DataTableRow({
   >;
   emphasizeFirstColumn?: boolean;
 }): JSX.Element {
+
   /**
    * Renders one cell using its alignment, width, mapped field, and emphasis settings.
    *
@@ -149,6 +163,7 @@ export function DataTableRow({
    *
    * @return A row header or data cell containing the mapped control or content.
    */
+  // @terra-test-source styling.components.data-table.cell
   function renderCell(t: DataTableCell, i: number): JSX.Element {
     const className = cn(
       ALIGN_CLASS[t.align ?? "left"],
@@ -156,10 +171,12 @@ export function DataTableRow({
       cellContentClass(t, emphasizeFirstCol && i === 0),
     );
     const content = t.field ? (
-      <>
-        <MappedFormControl field={t.field} />
-        <MappedFormFieldError field={t.field} />
-      </>
+      <MappedFormFields
+        data={[t.field]}
+        layout="stacked"
+        labelClassName="sr-only"
+        fieldClassName="space-y-1"
+      />
     ) : (
       t.content
     );
@@ -179,6 +196,7 @@ export function DataTableRow({
     </TableRow>
   );
 }
+
 
 // TABLE CONTENT
 /**
@@ -200,6 +218,7 @@ export function DataTableRow({
  *
  * @return Table content or the configured editor empty state, with overflow framing in editor mode.
  */
+// @terra-test-source styling.components.data-table.content
 export function DataTableContent<Row extends object>({
   rows,
   columns: cols,
@@ -232,6 +251,7 @@ export function DataTableContent<Row extends object>({
   emphasizeFirstColumn?: boolean;
   pendingRowKey?: Key | null;
 }): JSX.Element {
+
   /**
    * Renders one heading cell using its label, alignment, and width configuration.
    *
@@ -240,6 +260,7 @@ export function DataTableContent<Row extends object>({
    *
    * @return A table heading cell for the column.
    */
+  // @terra-test-source styling.components.data-table.column-header
   function renderColHeader(d: DataTableColumn<Row>, i: number): JSX.Element {
     return (
       <TableHead
@@ -254,6 +275,7 @@ export function DataTableContent<Row extends object>({
     );
   }
 
+
   /**
    * Builds the cells, optional detail row, and row presentation for one record.
    *
@@ -262,6 +284,7 @@ export function DataTableContent<Row extends object>({
    *
    * @return A keyed fragment containing the record row and any detail row.
    */
+  // @terra-test-source styling.components.data-table.table-row
   function renderTableRow(t: Row, i: number): JSX.Element {
     const id =
       typeof rowKey === "function"
@@ -362,3 +385,133 @@ export function DataTableContent<Row extends object>({
  * @docsDont Avoid a table with bespoke sorting and selection state; use DataTable for its shared styling and behavior.
  */
 export { DataTableContent as DataTable };
+
+// @terra-test-source styling.components.data-table.card
+/** Renders a data table inside the shared directory card composition.
+ *
+ * @param props Card metadata and either table data or custom table content.
+ * @return A card containing its directory header, toolbar, table, and actions.
+ */
+export function DataTableCard<Row extends object = Record<string, unknown>>({
+  title,
+  description,
+  header,
+  action,
+  toolbar,
+  toolbarData,
+  pagination,
+  add,
+  save,
+  saving = false,
+  footer,
+  rows,
+  columns,
+  rowKey,
+  rowClassName,
+  rowProps,
+  renderRow,
+  detail,
+  variant,
+  tableLayout,
+  tableWidth,
+  emptyState,
+  emphasizeFirstColumn,
+  pendingRowKey,
+  children,
+}: {
+  title: ReactNode;
+  description: ReactNode;
+  header?: ReactNode;
+  action?: ReactNode;
+  toolbar?: ReactNode;
+  toolbarData?: readonly MappedFormField[];
+  pagination?: ReactNode;
+  add?: ReactNode;
+  save?: () => void | Promise<void>;
+  saving?: boolean;
+  footer?: ReactNode;
+  rows?: readonly Row[];
+  columns?: readonly DataTableColumn<Row>[];
+  rowKey?: string | ((row: Row, index: number) => Key);
+  rowClassName?: (row: Row, index: number) => string | undefined;
+  rowProps?: (
+    row: Row,
+    index: number,
+  ) => Omit<ComponentProps<typeof TableRow>, "children" | "className" | "key">;
+  renderRow?: (row: Row, index: number) => ReactNode;
+  detail?: (row: Row, index: number) => ReactNode;
+  variant?: "default" | "editor";
+  tableLayout?: "auto" | "fixed";
+  tableWidth?: "medium" | "wide" | "wider";
+  emptyState?: { title: string; description?: string };
+  emphasizeFirstColumn?: boolean;
+  pendingRowKey?: Key | null;
+  children?: ReactNode;
+}): JSX.Element {
+  const tableContent =
+    rows && columns ? (
+      <DataTableContent
+        rows={rows}
+        columns={columns}
+        rowKey={rowKey}
+        rowClassName={rowClassName}
+        rowProps={rowProps}
+        renderRow={renderRow}
+        detail={detail}
+        variant={variant}
+        tableLayout={tableLayout}
+        tableWidth={tableWidth}
+        emptyState={emptyState}
+        emphasizeFirstColumn={emphasizeFirstColumn}
+        pendingRowKey={pendingRowKey}
+      />
+    ) : (
+      children
+    );
+
+  return (
+    <Card variant="gray-outline" size="sm">
+      <CardHeader topRight={action}>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
+      </CardHeader>
+      {header && <div className="px-3 pb-3">{header}</div>}
+      {(toolbar || toolbarData?.length) && (
+        <div className="px-3 pb-3">
+          {toolbar}
+          {toolbarData && (
+            <MappedFormFields
+              data={toolbarData}
+              layout="inline"
+              className={toolbar ? "mt-3" : undefined}
+            />
+          )}
+        </div>
+      )}
+      <CardContent className="pt-0">
+        <div data-slot="data-table" className="border-gray-6 border-t">
+          {tableContent}
+        </div>
+      </CardContent>
+      {Boolean(pagination || add || save || footer) && (
+        <CardFooter className="flex-wrap justify-between gap-3">
+          <div className="flex items-center gap-2">{pagination}</div>
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            {add}
+            {footer}
+            {save && (
+              <Button
+                variant="primary"
+                size="sm"
+                loading={saving}
+                onClick={save}
+              >
+                Save
+              </Button>
+            )}
+          </div>
+        </CardFooter>
+      )}
+    </Card>
+  );
+}

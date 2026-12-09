@@ -34,6 +34,7 @@ type TextareaProps = React.ComponentProps<"textarea"> & {
   setValueAs?: (val: string) => unknown;
 };
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -47,6 +48,7 @@ COMPONENTS
  *
  * @return A styled multiline textarea.
  */
+// @terra-test-source styling.components.ui.textarea.render
 function renderTextarea(
   textareaProps: TextareaProps,
   ref: React.ForwardedRef<HTMLTextAreaElement>,
@@ -64,6 +66,7 @@ function renderTextarea(
   const form = useOptionalFormCtx<FieldValues>();
   const registration =
     form && name ? form.register(name, { setValueAs: setValAs }) : null;
+
   // hygiene-ignore single-use -- Keep attachTextareaRef as a named declaration so its authored TSDoc stays attached. TSDoc: Combines form registration and caller refs for the rendered textarea.
   /**
    * Combines form registration and caller refs for the rendered textarea.
@@ -72,11 +75,13 @@ function renderTextarea(
    *
    * @return Nothing; both refs receive the element value.
    */
+  // @terra-test-source styling.components.ui.textarea.ref
   function attachTextareaRef(element: HTMLTextAreaElement | null): void {
     registration?.ref(element);
     if (typeof ref === "function") ref(element);
     else if (ref) ref.current = element;
   }
+
   // hygiene-ignore single-use -- Keep handleTextareaChange as a named declaration so its authored TSDoc stays attached. TSDoc: Updates form state before notifying the caller's change handler.
   /**
    * Updates form state before notifying the caller's change handler.
@@ -85,12 +90,14 @@ function renderTextarea(
    *
    * @return Nothing; both change handlers are invoked in order.
    */
+  // @terra-test-source styling.components.ui.textarea.change
   function handleTextareaChange(
     event: React.ChangeEvent<HTMLTextAreaElement>,
   ): void {
     registration?.onChange(event);
     onChange?.(event);
   }
+
   // hygiene-ignore single-use -- Keep handleTextareaBlur as a named declaration so its authored TSDoc stays attached. TSDoc: Updates form state before notifying the caller's blur handler.
   /**
    * Updates form state before notifying the caller's blur handler.
@@ -99,6 +106,7 @@ function renderTextarea(
    *
    * @return Nothing; both blur handlers are invoked in order.
    */
+  // @terra-test-source styling.components.ui.textarea.blur
   function handleTextareaBlur(
     event: React.FocusEvent<HTMLTextAreaElement>,
   ): void {

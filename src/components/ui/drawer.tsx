@@ -25,6 +25,7 @@ const DrawerTrigger = DrawerPrimitive.Trigger;
 const DrawerPortal = DrawerPrimitive.Portal;
 const DrawerClose = DrawerPrimitive.Close;
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -39,6 +40,7 @@ COMPONENTS
  *
  * @return The styled drawer overlay.
  */
+// @terra-test-source styling.components.ui.drawer.overlay
 function DrawerOverlayRender(
   attrs: React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Overlay>,
   ref: React.ForwardedRef<React.ElementRef<typeof DrawerPrimitive.Overlay>>,
@@ -61,6 +63,7 @@ const DrawerOverlay = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Overlay>
 >(DrawerOverlayRender);
 
+
 // hygiene-ignore single-use -- Keep DrawerContentRender as a named React component to preserve its identity. TSDoc: Renders drawer content inside a portal with its overlay and handle.
 /**
  * Renders drawer content inside a portal with its overlay and handle.
@@ -72,6 +75,7 @@ const DrawerOverlay = React.forwardRef<
  *
  * @return A portal-hosted drawer panel with overlay and handle.
  */
+// @terra-test-source styling.components.ui.drawer.content
 function DrawerContentRender(
   attrs: React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Content>,
   ref: React.ForwardedRef<React.ElementRef<typeof DrawerPrimitive.Content>>,
@@ -109,6 +113,7 @@ const DrawerContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Content>
 >(DrawerContentRender);
 
+
 // hygiene-ignore single-use -- Keep DrawerTitleRender as a named React component to preserve its identity. TSDoc: Renders the accessible title using the shared drawer heading styles.
 /**
  * Renders the accessible title using the shared drawer heading styles.
@@ -119,6 +124,7 @@ const DrawerContent = React.forwardRef<
  *
  * @return The styled drawer title.
  */
+// @terra-test-source styling.components.ui.drawer.title
 function DrawerTitleRender(
   attrs: React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Title>,
   ref: React.ForwardedRef<React.ElementRef<typeof DrawerPrimitive.Title>>,
@@ -144,6 +150,7 @@ const DrawerTitle = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Title>
 >(DrawerTitleRender);
 
+
 // hygiene-ignore single-use -- Keep DrawerDescriptionRender as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the accessible description with drawer body text styling.
 /**
  * Renders the accessible description with drawer body text styling.
@@ -154,6 +161,7 @@ const DrawerTitle = React.forwardRef<
  *
  * @return The styled drawer description.
  */
+// @terra-test-source styling.components.ui.drawer.description
 function DrawerDescriptionRender(
   attrs: React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Description>,
   ref: React.ForwardedRef<React.ElementRef<typeof DrawerPrimitive.Description>>,
@@ -176,6 +184,7 @@ const DrawerDescription = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Description>
 >(DrawerDescriptionRender);
 
+
 /**
  * Renders the drawer component root primitive.
  *
@@ -184,6 +193,7 @@ const DrawerDescription = React.forwardRef<
  *
  * @return React element for the drawer root primitive.
  */
+// @terra-test-source styling.components.ui.drawer.root
 function Drawer({
   shouldScaleBackground = true,
   ...attrs
@@ -196,6 +206,7 @@ function Drawer({
   );
 }
 
+
 /**
  * Drawer header container.
  *
@@ -204,6 +215,7 @@ function Drawer({
  *
  * @return React element for the drawer header.
  */
+// @terra-test-source styling.components.ui.drawer.header
 function DrawerHeader({
   className,
   ...attrs
@@ -216,6 +228,7 @@ function DrawerHeader({
   );
 }
 
+
 /**
  * Drawer footer container.
  *
@@ -224,6 +237,7 @@ function DrawerHeader({
  *
  * @return React element for the drawer footer.
  */
+// @terra-test-source styling.components.ui.drawer.footer
 function DrawerFooter({
   className,
   ...attrs

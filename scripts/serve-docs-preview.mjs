@@ -1,3 +1,4 @@
+// @terra-test-source styling.scripts.serve-docs-preview.output-override
 /**
  * scripts/serve-docs-preview.mjs
  * Serves the built Styling Docs site beneath its configured base path.
@@ -48,6 +49,7 @@ const mimeTypes = {
   ".woff2": "font/woff2",
 };
 const notFound = resolve(output, "404.html");
+
 // hygiene-ignore single-use -- Keep handleRequest as a named callback for useful error stacks. TSDoc: Resolves a built-site route and streams its file or fallback page.
 /**
  * Resolves a built-site route and streams its file or fallback page.
@@ -55,6 +57,7 @@ const notFound = resolve(output, "404.html");
  * @param request Incoming HTTP request.
  * @param response HTTP response used to send the result.
  */
+// @terra-test-source styling.scripts.serve-docs-preview.handle-request
 async function handleRequest(request, response) {
   let pathname;
   try {
@@ -91,10 +94,12 @@ async function handleRequest(request, response) {
   if (request.method === "HEAD") response.end();
   else createReadStream(result.file).pipe(response);
 }
+
 // hygiene-ignore single-use -- Keep logServerStarted as a named callback for useful error stacks. TSDoc: Logs the local address after the preview server begins listening.
 /**
  * Logs the local address after the preview server begins listening.
  */
+// @terra-test-source styling.scripts.serve-docs-preview.log-started
 function logServerStarted() {
   const url = `http://localhost:${port}${base}`;
   console.log(`Styling Docs preview running at ${url}`);
@@ -111,6 +116,7 @@ function logServerStarted() {
 // hygiene-ignore single-use -- Construct the server before validating the output path so startup resource and error order stay unchanged.
 const server = createServer(handleRequest);
 
+
 /*//////////////////////////////////////////////////
 HELPERS
 //////////////////////////////////////////////////*/
@@ -123,6 +129,7 @@ HELPERS
  *
  * @return The requested file and its metadata, or null when no safe file exists.
  */
+// @terra-test-source styling.scripts.serve-docs-preview.resolve-file
 async function resFile(pathname) {
   const candidate = resolve(
     output,

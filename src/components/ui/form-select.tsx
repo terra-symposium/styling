@@ -1,3 +1,4 @@
+// @terra-test-source styling.components.ui.form-select.option
 /**
  * src/components/ui/form-select.tsx
  * https://ui.shadcn.com/docs/components/select
@@ -45,6 +46,7 @@ export type FormSelectOptProps = {
   disabled?: boolean;
 };
 
+
 /*//////////////////////////////////////////////////
 HELPERS
 //////////////////////////////////////////////////*/
@@ -56,9 +58,11 @@ HELPERS
  *
  * @return `undefined` for an empty string; otherwise the original value.
  */
+// @terra-test-source styling.components.ui.form-select.to-primitive-value
 function toPrimitiveVal(val: string | undefined): string | undefined {
   return val === "" ? undefined : val;
 }
+
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -94,6 +98,7 @@ COMPONENTS
  *
  * @return A select trigger and option panel, plus a hidden input for a named standalone field.
  */
+// @terra-test-source styling.components.ui.form-select.render
 function FormSelect({
   children,
   options: opts,
@@ -149,22 +154,26 @@ function FormSelect({
   const formVal = form && name ? form.watch(name as never) : undefined;
   const hasFormField = Boolean(form && name);
   const isControlled = val !== undefined;
+
   // hygiene-ignore single-use -- Keep getInitialValue as a named declaration so its authored TSDoc stays attached. TSDoc: Derives the local state initializer from the uncontrolled default value.
   /**
    * Derives the local state initializer from the uncontrolled default value.
    *
    * @return The primitive string default, or undefined when no default is configured.
    */
+  // @terra-test-source styling.components.ui.form-select.initial-value
   function getInitialVal(): string | undefined {
     return toPrimitiveVal(defaultVal);
   }
   const [internalVal, setInternalVal] = React.useState<string | undefined>(
     getInitialVal,
   );
+
   // hygiene-ignore single-use -- Keep initializeFormField as a named declaration so its authored TSDoc stays attached. TSDoc: Initializes a named React Hook Form field when it has no current value.
   /**
    * Initializes a named React Hook Form field when it has no current value.
    */
+  // @terra-test-source styling.components.ui.form-select.initialize-field
   function initFormField(): void {
     const initialVal = val ?? defaultVal;
     if (
@@ -184,12 +193,14 @@ function FormSelect({
     : isControlled
       ? (val ?? "")
       : (internalVal ?? "");
+
   // hygiene-ignore single-use -- Keep handleValueChange as a named declaration so its authored TSDoc stays attached. TSDoc: Converts the select's sentinel value and updates the active value owner.
   /**
    * Converts the select's sentinel value and updates the active value owner.
    *
    * @param nextVal - Value emitted by the select primitive.
    */
+  // @terra-test-source styling.components.ui.form-select.value-change
   function handleValChange(nextVal: string): void {
     const normVal = nextVal === EMPTY_VAL ? "" : nextVal;
     if (hasFormField && form && name)
@@ -201,6 +212,7 @@ function FormSelect({
     if (!hasFormField && !isControlled) setInternalVal(toPrimitiveVal(normVal));
     onValChange?.(normVal);
   }
+
   /**
    * Renders one data-driven option as a select item.
    *
@@ -208,6 +220,7 @@ function FormSelect({
    *
    * @return A select item containing the option label or children.
    */
+  // @terra-test-source styling.components.ui.form-select.options-render-option
   function renderOpt(opt: FormSelectOptProps): React.JSX.Element {
     return (
       <FormSelectOpt key={opt.value} value={opt.value} disabled={opt.disabled}>
@@ -255,6 +268,7 @@ function FormSelect({
   );
 }
 
+
 /**
  * Renders one option for `FormSelect`.
  *
@@ -265,6 +279,7 @@ function FormSelect({
  *
  * @return A select item with the supplied content and availability state.
  */
+// @terra-test-source styling.components.ui.form-select.option-item
 function FormSelectOpt({
   children,
   disabled,
@@ -278,6 +293,7 @@ function FormSelectOpt({
   );
 }
 
+
 /**
  * Renders a list of option data as `FormSelectOpt` children.
  *
@@ -285,11 +301,13 @@ function FormSelectOpt({
  *
  * @return A fragment containing one select item for each option.
  */
+// @terra-test-source styling.components.ui.form-select.options
 function FormSelectOpts({
   options: opts,
 }: {
   options: readonly FormSelectOptProps[];
 }): React.JSX.Element {
+
   /**
    * Renders one option definition inside the option-list fragment.
    *
@@ -297,6 +315,7 @@ function FormSelectOpts({
    *
    * @return A select item displaying the option label or children.
    */
+  // @terra-test-source styling.components.ui.form-select.render-option
   function renderOpt(opt: FormSelectOptProps): React.JSX.Element {
     return (
       <FormSelectOpt key={opt.value} value={opt.value} disabled={opt.disabled}>

@@ -21,6 +21,7 @@ const SLIDER_TRACK_CLASSES =
 const SLIDER_RANGE_CLASSES =
   "absolute bg-primary-11 data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -42,6 +43,7 @@ COMPONENTS
  *
  * @return A slider root with a track, range, and value-matched thumbs.
  */
+// @terra-test-source styling.components.ui.slider.root
 function Slider({
   className,
   defaultValue: defaultVal,
@@ -53,12 +55,14 @@ function Slider({
   children,
   ...rootProps
 }: React.ComponentProps<typeof SliderPrimitive.Root>): React.JSX.Element {
+
   // hygiene-ignore single-use -- Keep getSliderValues as a named declaration so its authored TSDoc stays attached. TSDoc: Resolves the thumb positions from the controlled or default slider values.
   /**
    * Resolves the thumb positions from the controlled or default slider values.
    *
    * @return Slider values or the minimum and maximum endpoints.
    */
+  // @terra-test-source styling.components.ui.slider.values
   function getSliderVals(): number[] {
     return Array.isArray(val)
       ? val
@@ -67,6 +71,7 @@ function Slider({
         : [min, max];
   }
   const vals = React.useMemo(getSliderVals, [val, defaultVal, min, max]);
+
   // hygiene-ignore single-use -- Keep renderThumb as a named declaration so its authored TSDoc stays attached. TSDoc: Renders one thumb and labels its position when multiple values are present.
   /**
    * Renders one thumb and labels its position when multiple values are present.
@@ -76,6 +81,7 @@ function Slider({
    *
    * @return A slider thumb with its corresponding accessible label.
    */
+  // @terra-test-source styling.components.ui.slider.thumb-labels
   function renderThumb(_value: undefined, i: number): React.JSX.Element {
     return (
       <SliderPrimitive.Thumb
@@ -131,6 +137,7 @@ function Slider({
   );
 }
 
+
 // hygiene-ignore single-use -- Keep renderSliderTrack as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the track primitive with shared slider track classes.
 /**
  * Renders the track primitive with shared slider track classes.
@@ -140,6 +147,7 @@ function Slider({
  *
  * @return The styled slider track.
  */
+// @terra-test-source styling.components.ui.slider.track
 function renderSliderTrack(
   trackProps: React.ComponentPropsWithoutRef<typeof SliderPrimitive.Track>,
   ref: React.ForwardedRef<React.ElementRef<typeof SliderPrimitive.Track>>,
@@ -157,6 +165,7 @@ const SliderTrack = Object.assign(React.forwardRef(renderSliderTrack), {
   displayName: SliderPrimitive.Track.displayName,
 });
 
+
 // hygiene-ignore single-use -- Keep renderSliderRange as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the selected-value fill with shared slider range classes.
 /**
  * Renders the selected-value fill with shared slider range classes.
@@ -166,6 +175,7 @@ const SliderTrack = Object.assign(React.forwardRef(renderSliderTrack), {
  *
  * @return The styled slider range.
  */
+// @terra-test-source styling.components.ui.slider.range
 function renderSliderRange(
   rangeProps: React.ComponentPropsWithoutRef<typeof SliderPrimitive.Range>,
   ref: React.ForwardedRef<React.ElementRef<typeof SliderPrimitive.Range>>,
@@ -183,6 +193,7 @@ const SliderRange = Object.assign(React.forwardRef(renderSliderRange), {
   displayName: SliderPrimitive.Range.displayName,
 });
 
+
 // hygiene-ignore single-use -- Keep renderSliderThumb as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a slider thumb with focus and selection styling.
 /**
  * Renders a slider thumb with focus and selection styling.
@@ -192,6 +203,7 @@ const SliderRange = Object.assign(React.forwardRef(renderSliderRange), {
  *
  * @return The styled slider thumb.
  */
+// @terra-test-source styling.components.ui.slider.thumb
 function renderSliderThumb(
   thumbProps: React.ComponentPropsWithoutRef<typeof SliderPrimitive.Thumb>,
   ref: React.ForwardedRef<React.ElementRef<typeof SliderPrimitive.Thumb>>,

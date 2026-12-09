@@ -64,6 +64,7 @@ for (const color of BADGE_COLORS) {
 }
 export const BADGE_VARIANT_VALUES = badgeVariantVals;
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -83,6 +84,7 @@ COMPONENTS
  * @docsUseWhen Use a short status label; color alone should not carry the meaning.
  * @docsDont Do not replace it with a styled span when shared styling or behavior is needed; use Badge.
  */
+// @terra-test-source styling.components.ui.badge
 function Badge({
   className,
   variant = "primary-default",

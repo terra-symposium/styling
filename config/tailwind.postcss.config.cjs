@@ -1,3 +1,4 @@
+// @terra-test-source styling.config.tailwind-postcss.pipeline
 /**
  * config/tailwind.postcss.config.cjs
  * Configures PostCSS and legacy Tailwind processing for Styling.

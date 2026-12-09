@@ -235,6 +235,7 @@ const FORM_LAYOUT_CLASSES: Record<FormLayout, string> = {
   contents: "contents",
 };
 
+
 /*//////////////////////////////////////////////////
 HELPERS
 //////////////////////////////////////////////////*/
@@ -247,9 +248,11 @@ HELPERS
  *
  * @return CSS classes for the requested layout.
  */
+// @terra-test-source styling.components.forms.layout-class-name
 export function formLayoutClassName(layout: FormLayout): string {
   return FORM_LAYOUT_CLASSES[layout];
 }
+
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -274,6 +277,7 @@ COMPONENTS
  *
  * @return A labelled field layout with its description and error feedback.
  */
+// @terra-test-source styling.components.forms.field-layout
 export function FormFieldLayout({
   label,
   children,
@@ -399,6 +403,7 @@ export function FormFieldLayout({
   );
 }
 
+
 /**
  * Renders error content in the shared accessible alert style.
  *
@@ -408,6 +413,7 @@ export function FormFieldLayout({
  *
  * @return An alert paragraph containing the error content.
  */
+// @terra-test-source styling.components.forms.error-text
 function FormErrText({
   id,
   className,
@@ -436,6 +442,7 @@ function FormErrText({
   );
 }
 
+
 // MAPPED FIELD CONTROLS
 /**
  * Renders shared field error feedback alongside a control outside a form layout.
@@ -444,6 +451,7 @@ function FormErrText({
  *
  * @return Error feedback, or null when `field.error` is falsy.
  */
+// @terra-test-source styling.components.forms.field-error
 export function MappedFormFieldError({
   field,
 }: {
@@ -456,6 +464,7 @@ export function MappedFormFieldError({
   );
 }
 
+
 /**
  * Renders a field definition's control without its labelled layout wrapper.
  *
@@ -464,6 +473,7 @@ export function MappedFormFieldError({
  *
  * @return The mapped control or supplied custom control.
  */
+// @terra-test-source styling.components.forms.control
 export function MappedFormControl({
   field,
   id: suppliedId,
@@ -489,12 +499,14 @@ export function MappedFormControl({
   if (f.type === "input") {
     // hygiene-ignore single-use -- Capture this input's callback at render time so a later field-object mutation cannot change its event handler.
     const onValueChange = f.onValueChange;
+
     // hygiene-ignore single-use -- Keep handleInputChange as a named declaration so its authored TSDoc stays attached. TSDoc: Forwards the current input value to the field's value-change handler.
     /**
      * Forwards the current input value to the field's value-change handler.
      *
      * @param t - Change event from the rendered text input.
      */
+    // @terra-test-source styling.components.forms.input-change
     function handleInputChange(t: ChangeEvent<HTMLInputElement>): void {
       onValueChange?.(t.currentTarget.value);
     }
@@ -575,12 +587,14 @@ export function MappedFormControl({
   if (f.type === "textarea") {
     // hygiene-ignore single-use -- Capture this textarea callback at render time so a later field-object mutation cannot change its event handler.
     const onValueChange = f.onValueChange;
+
     // hygiene-ignore single-use -- Keep handleTextareaChange as a named declaration so its authored TSDoc stays attached. TSDoc: Forwards the current textarea value to the field's value-change handler.
     /**
      * Forwards the current textarea value to the field's value-change handler.
      *
      * @param t - Change event from the rendered textarea.
      */
+    // @terra-test-source styling.components.forms.textarea-change
     function handleTextareaChange(t: ChangeEvent<HTMLTextAreaElement>): void {
       onValueChange?.(t.currentTarget.value);
     }
@@ -604,12 +618,14 @@ export function MappedFormControl({
   if (f.type === "slider") {
     // hygiene-ignore single-use -- Capture this slider callback at render time so a later field-object mutation cannot change its event handler.
     const onValueChange = f.onValueChange;
+
     // hygiene-ignore single-use -- Keep handleSliderChange as a named declaration so its authored TSDoc stays attached. TSDoc: Forwards the single slider value to the field's value-change handler.
     /**
      * Forwards the first slider thumb value to the field's value-change handler.
      *
      * @param vals - Current slider thumb values.
      */
+    // @terra-test-source styling.components.forms.slider-change
     function handleSliderChange(vals: number[]): void {
       const val = vals[0];
       if (val !== undefined) onValueChange?.(val);
@@ -634,12 +650,14 @@ export function MappedFormControl({
   if (f.type === "checkbox") {
     // hygiene-ignore single-use -- Capture this checkbox callback at render time so a later field-object mutation cannot change its event handler.
     const onCheckedChange = f.onCheckedChange;
+
     // hygiene-ignore single-use -- Keep handleCheckedChange as a named declaration so its authored TSDoc stays attached. TSDoc: Converts the checkbox primitive's indeterminate state to a boolean field value.
     /**
      * Converts the checkbox primitive's indeterminate state to a boolean field value.
      *
      * @param c - Checked, unchecked, or indeterminate checkbox state.
      */
+    // @terra-test-source styling.components.forms.checkbox-change
     function handleCheckedChange(c: boolean | "indeterminate"): void {
       onCheckedChange?.(c === true);
     }
@@ -658,6 +676,7 @@ export function MappedFormControl({
   }
   if (f.type === "radio") {
     const opts = f.options;
+
     /**
      * Renders one radio option with an id linked to its label.
      *
@@ -665,6 +684,7 @@ export function MappedFormControl({
      *
      * @return A label containing the matching radio control and option text.
      */
+    // @terra-test-source styling.components.forms.radio-option
     function renderRadioOpt(r: (typeof opts)[number]): React.JSX.Element {
       const optId = `${id ?? "radio"}-${r.value}`;
       return (
@@ -703,6 +723,7 @@ export function MappedFormControl({
   );
 }
 
+
 // FIELD GRID
 /**
  * Renders field definitions as a consistent grid of labelled controls.
@@ -723,6 +744,7 @@ export function MappedFormControl({
  * @docsUseWhen Use stable field names and labels; form layout comes from the field definitions.
  * @docsDont Avoid repeated label/control JSX for related fields; use MappedFormFields for its shared styling and behavior.
  */
+// @terra-test-source styling.components.forms.fields
 export function MappedFormFields({
   data,
   fields,
@@ -747,6 +769,7 @@ export function MappedFormFields({
   groupClassName?: string;
 }): React.JSX.Element {
   const genId = React.useId();
+
   /**
    * Renders one field and derives its id and key when the caller omits them.
    *
@@ -755,6 +778,7 @@ export function MappedFormFields({
    *
    * @return A labelled field layout containing the mapped control.
    */
+  // @terra-test-source styling.components.forms.render-field
   function renderField(
     f: MappedFormField,
     i: number,
@@ -789,6 +813,7 @@ export function MappedFormFields({
       </FormFieldLayout>
     );
   }
+  // @terra-test-source styling.components.forms.render-group
   const renderGroup = (
     groupFields: readonly MappedFormField[],
     groupIndex: number,
@@ -820,7 +845,9 @@ export function MappedFormFields({
           groupFieldsClassName ?? className,
         )}
       >
-        {groupFields.map((field, i) =>
+        {groupFields.map(
+          // @terra-test-source styling.components.forms.render-mapped-field
+          (field, i) =>
           renderField(
             field,
             i,
@@ -849,7 +876,9 @@ export function MappedFormFields({
   if ("groups" in mappedData) {
     return (
       <>
-        {mappedData.groups.map((group, i) =>
+        {mappedData.groups.map(
+          // @terra-test-source styling.components.forms.render-mapped-group
+          (group, i) =>
           renderGroup(group.fields, i, group, true),
         )}
       </>
@@ -862,6 +891,7 @@ export function MappedFormFields({
     false,
   );
 }
+
 
 // CONFIRMATION ACTIONS
 /**
@@ -880,6 +910,7 @@ export function MappedFormFields({
  *
  * @return An inline group of cancel and confirm buttons.
  */
+// @terra-test-source styling.components.forms.confirmation-actions
 export function ConfirmationActions({
   onCancel,
   onConfirm,

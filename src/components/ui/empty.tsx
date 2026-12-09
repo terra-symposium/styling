@@ -26,6 +26,7 @@ import type {
   ReactNode,
 } from "react";
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -52,6 +53,7 @@ COMPONENTS
  * @docsUseWhen Explain what is absent and provide a next step when one exists.
  * @docsDont Avoid a one-off empty-state illustration and text layout; use Empty for its shared styling and behavior.
  */
+// @terra-test-source styling.components.ui.empty.render
 export function Empty({
   children,
   variant,
@@ -116,44 +118,52 @@ export function Empty({
     isDragging && !uploadDisabled && "border-primary-9 bg-primary-3",
     className,
   );
+
   // hygiene-ignore single-use -- Keep handleDragOver as a named declaration so its authored TSDoc stays attached. TSDoc: Keeps the drop target active while a file is dragged over the label.
   /**
    * Keeps the drop target active while a file is dragged over the label.
    *
    * @param event - Drag-over event from the upload label.
    */
+  // @terra-test-source styling.components.ui.empty.drag-over
   function handleDragOver(event: DragEvent<HTMLLabelElement>): void {
     event.preventDefault();
     if (!uploadDisabled) setIsDragging(true);
   }
+
   // hygiene-ignore single-use -- Keep handleDragLeave as a named declaration so its authored TSDoc stays attached. TSDoc: Clears drag state when the pointer leaves the target and its descendants.
   /**
    * Clears drag state when the pointer leaves the target and its descendants.
    *
    * @param event - Drag-leave event used to check whether the pointer entered a child.
    */
+  // @terra-test-source styling.components.ui.empty.drag-leave
   function handleDragLeave(event: DragEvent<HTMLLabelElement>): void {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null))
       setIsDragging(false);
   }
+
   // hygiene-ignore single-use -- Keep handleDrop as a named declaration so its authored TSDoc stays attached. TSDoc: Sends the first dropped file to the upload handler when uploads are enabled.
   /**
    * Sends the first dropped file to the upload handler when uploads are enabled.
    *
    * @param event - Drop event containing the dropped files.
    */
+  // @terra-test-source styling.components.ui.empty.drop
   function handleDrop(event: DragEvent<HTMLLabelElement>): void {
     event.preventDefault();
     setIsDragging(false);
     const file = event.dataTransfer.files[0];
     if (file && !uploadDisabled) onUpload?.(file);
   }
+
   // hygiene-ignore single-use -- Keep handleFileChange as a named declaration so its authored TSDoc stays attached. TSDoc: Sends the first picked file to the upload handler and clears the input.
   /**
    * Sends the first picked file to the upload handler and clears the input.
    *
    * @param event - Change event from the file input.
    */
+  // @terra-test-source styling.components.ui.empty.file-change
   function handleFileChange(event: ChangeEvent<HTMLInputElement>): void {
     const file = event.currentTarget.files?.[0];
     if (file) onUpload?.(file);
@@ -204,6 +214,7 @@ export function Empty({
   );
 }
 
+
 /**
  * Panel-style empty state for tables, directories, and other data surfaces.
  *
@@ -214,6 +225,7 @@ export function Empty({
  *
  * @return A bordered empty-state panel with the supplied content.
  */
+// @terra-test-source styling.components.ui.empty-state.render
 export function EmptyState({
   title,
   description,

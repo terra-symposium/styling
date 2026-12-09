@@ -32,6 +32,7 @@ export type MetricGridItem = {
   valueClassName?: string;
 };
 
+
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
@@ -49,6 +50,7 @@ COMPONENTS
  *
  * @return An ordered or unordered list containing one rendered item per value.
  */
+// @terra-test-source styling.components.data-list.mapped-list
 export function MappedList<T>({
   data,
   getKey,
@@ -67,7 +69,9 @@ export function MappedList<T>({
   const List = ordered ? "ol" : "ul";
   return (
     <List className={cn("list-disc", className)}>
-      {data.map((val, i) => (
+      {data.map(
+      // @terra-test-source styling.components.data-list.mapped-list.map-item
+      (val, i) => (
         <li key={getKey?.(val, i) ?? i} className={itemClassName}>
           {renderItem ? renderItem(val, i) : (val as ReactNode)}
         </li>
@@ -75,6 +79,7 @@ export function MappedList<T>({
     </List>
   );
 }
+
 
 /**
  * Renders metric data as a description list with shared item, label, and value styling.
@@ -87,6 +92,7 @@ export function MappedList<T>({
  *
  * @return A description list containing one labelled metric per data item.
  */
+// @terra-test-source styling.components.data-list.metric-grid
 export function MetricGrid({
   data,
   className = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-3",
@@ -102,7 +108,9 @@ export function MetricGrid({
 }): JSX.Element {
   return (
     <dl className={className}>
-      {data.map((item) => (
+      {data.map(
+      // @terra-test-source styling.components.data-list.metric-grid.map-item
+      (item) => (
         <div key={item.label} className={cn(itemClassName, item.itemClassName)}>
           <dt className={cn(labelClassName, item.labelClassName)}>
             {item.label}

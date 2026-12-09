@@ -1,122 +1,97 @@
-# Complete repository test plan: styling
+# Styling test coverage audit
 
-This checklist inventories repository-owned functions, documents, and configuration as of the current working tree. It is a plan, not a claim that every item is already tested. Update it when an owned source or document changes.
+This open checklist inventories repository-owned functions, documents, and configuration. It is not a coverage claim: unchecked items remain unverified. Tests are grouped by package domain in [`README.md`](README.md). A candidate test link names a likely owner, not proof that all listed cases are covered. Clear an item only after its relevant cases are asserted and the owning suite passes. Keep entries current when source or documentation changes.
 
 ## Scope and method
 
 - Function entries identify the source path and line. Exercise the stated normal, edge, and failure scenarios; link or add assertions as each entry is completed.
+- The scoped source map now has **415 entries across 76 source files** and passes the current Standards `readCoveragePlan` validator from the sibling checkout. It includes the audited component contracts, Checkbox form initialization and persistence, PasswordInput visibility lifecycle, Carousel navigation and selection behavior, all eleven Command declarations, context-menu and dropdown-menu wrapper composition, Empty upload selection/drop lifecycle, Drawer portal/panel/copy/layout contracts, RadioGroup selection/form lifecycle, FormSelect standalone submission and React Hook Form initialization/selection, Select composition and option styling, both scroll-control labels and forwarded panel options, spreadsheet workbook formulas and editable cell persistence, spreadsheet header/fill/border formatting, Word template generation and XML escaping, effects CSS compiler behavior, preview server routing/output behavior, clean-build's cache-preserving cleanup, the configured ESLint/Prettier/PostCSS/Tailwind package contracts, ToggleGroup context/override rendering, data-driven form layout/group/control/feedback contracts, UI form context and label/control/description/message relationships, Textarea render/ref/change/blur adapters, Pagination list/link/disabled-navigation behavior, Popover overlay/scroll-containment behavior, Tooltip trigger/content/arrow behavior, the authored variants demo input-to-table contract, Combobox controlled selection/search, empty-state, and stale-option behavior, message-scroller provider/root/viewport/content/item rendering, Sheet overlay/content/title/description layout, and the Hygiene runner's directly tested command classifier. The CI workflow pins a Standards testing action revision that validates the optional source map before running suites. Local source validation can use the sibling Standards checkout; the released package remains behind that pinned action source. Unrelated source and document tasks remain open. Checked items describe evidence but do not imply repository-wide completeness.
 - Document entries require rendering, link checking, and content review. Execute documented commands against the current repository.
 - Generated output, dependencies, vendored trees, bundled course viewers, and Portfolio pinned `projects/` snapshots are covered through build, package, and integration checks rather than individual upstream functions. Keep those boundaries under review when their inputs change.
 - Put produced reports, screenshots, traces, and coverage under `tests/results/`.
 
 ## Function and executable source inventory
 
+### `src/lib/variants-background-demo.tsx`
+
+- [x] Authored Markdown parsing and rendering: [`tests/theme/variant-background.spec.ts`](theme/variant-background.spec.ts) visits the actual variants docs route and asserts the intro text with its inline `matrix` code, both matrix headers, all six color row labels in each table, and representative button/card variants. The coverage map links every declaration in this source file: public helpers/rendering behavior has direct output assertions, while private callbacks are owner-covered through the matrix assertions. The same browser case verifies hydration, pointer/keyboard background changes, computed table background, and screenshot capture. It does not prove responsive layout, cross-browser behavior, or visual regression thresholds.
+
+### `src/lib/avatar.ts`
+
+- [x] `getInitials`: [`tests/theme/utilities.test.ts`](theme/utilities.test.ts) checks first-name, surname, display-name, and email priority, whitespace trimming, uppercase initials, blank-value fallback, and empty output.
+
 ### `config/eslint.config.mjs`
 
-- [ ] File behavior: execute or compile this source, including expected output and failure handling. No direct test file is linked yet.
+- [x] Effective TypeScript and CommonJS behavior: [`tests/package/eslint-config.test.ts`](package/eslint-config.test.ts) runs the ESLint API against fixture source; it verifies unused-variable errors, the underscore-prefixed parameter exception, and the `.cjs` `require` override. Config tests should exercise the consuming API against representative file paths rather than assert config text.
 
 ### `config/prettier.config.cjs`
 
-- [ ] File behavior: execute or compile this source, including expected output and failure handling. No direct test file is linked yet.
+- [x] Formatting contract: [`tests/package/prettier-config.test.ts`](package/prettier-config.test.ts) resolves the repository configuration for TypeScript and MDX paths, then asserts actual formatting output, tab/quote/width options, MDX parser inference, and no prose reflow. It exercises Prettier's API rather than checking config source text.
 
 ### `config/styling-docs-astro.mjs`
 
-- [ ] `isDocsPackageFolder` (line 14): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `toStylingAliasEntry` (line 24): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] Configured docs-site behavior: [`tests/package/docs-config.test.ts`](package/docs-config.test.ts) checks the local catalog, catchall, regex and named stylesheet aliases, source directory, React deduplication, and SSR inclusion.
+- [x] `toStylingAliasEntry`: [`tests/package/docs-config.test.ts`](package/docs-config.test.ts) exercises object-shaped configuration with both string and regular-expression `find` keys and verifies the returned `[find, replacement]` entry. Keep this case because the config supports both array and object alias shapes even though the installed Docs config currently uses an array.
+- `isDocsPackageFolder` is absent from the current source; this was a stale inventory entry, not an uncovered function.
 
 ### `config/tailwind.global.config.mjs`
 
-- [ ] File behavior: execute or compile this source, including expected output and failure handling. No direct test file is linked yet.
+- [x] Package configuration: [`tests/package/tailwind-global.test.ts`](package/tailwind-global.test.ts) imports the built package config and asserts its exact preset identity, component scan glob, shared `prose` safelist, and enabled preflight. This proves the declared config contract; generated stylesheet behavior remains owned by the stylesheet build checks.
 
 ### `config/tailwind.postcss.config.cjs`
 
-- [ ] File behavior: execute or compile this source, including expected output and failure handling. No direct test file is linked yet.
+- [x] Pipeline behavior: [`tests/package/postcss-config.test.ts`](package/postcss-config.test.ts) verifies import/nesting/Tailwind plugin order and runs the configured pipeline against isolated CSS, asserting import expansion and nested-selector flattening.
 
-### `docs/styling/1-colouring/components.tsx`
+### Component documentation catalog
 
-- [ ] `AccordionDemo` (line 95): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `TabsDemo` (line 114): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `ButtonDemo` (line 134): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `EmailInputDemo` (line 150): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `PasswordInputDemo` (line 157): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `LabelInputDemo` (line 164): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `BadgeDemo` (line 171): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `CheckboxDemo` (line 183): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `SwitchDemo` (line 190): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `SpinnerDemo` (line 197): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `createCatalogCols` (line 213): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `renderComponentCell` (line 225): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderExampleCell` (line 241): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `ComponentCatalog` (line 265): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `isInGroup` (line 296): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `matchesGroup` (line 303): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `ComponentDemo` (line 316): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `InputDemo` (line 336): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `CardDemo` (line 363): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `CheckControlDemo` (line 384): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `SkeletonDemo` (line 398): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `SeparatorDemo` (line 412): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `ProgressDemo` (line 427): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `HintDemo` (line 441): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `OtpDemo` (line 456): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `MessageScrollerDemo` (line 465): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `FormDemo` (line 486): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `SelectDemo` (line 501): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `DataTableDemo` (line 519): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `createApiCols` (line 538): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `renderMemberName` (line 547): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderMemberSignature` (line 564): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `ComponentReference` (line 590): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+Current owners are [`docs/styling/1-colouring/2-components/_components.tsx`](../docs/styling/1-colouring/2-components/_components.tsx) and `2-components/_demos/*.tsx`; the former `components.tsx` inventory path and several named helpers no longer exist.
+
+- **Demo compositions:** classify as authored examples, not independent product functions. The build checks demo/code synchronization; public component contracts belong to their component owners. Do not create one shallow test per demo.
+- **Component catalog search and links:** [`ComponentCatalog`](../docs/styling/1-colouring/2-components/_components.tsx) remains uncovered because the installed Docs package (`@terra-symposium/docs@0.4.37`) sends `index.mdx` through the generic Markdown-to-block renderer. That renderer only compiles registered Docs tags; it does not evaluate arbitrary MDX imports or `client:load` components, so the browser shows the import and component tag as code and no search control exists. The shared owner fix is in Docs' generic `SiteMarkdownPage.astro`: load source `.mdx` modules through Astro's MDX integration and render their `Content` alongside the shared site layout. Add the Styling browser assertion after consuming a published Docs version with that generic loader; do not add a Styling-only route workaround.
+- **API reference rendering:** [`ComponentReference`](../docs/styling/1-colouring/2-components/_components.tsx) is generated documentation output. Keep its generated API content covered by the build and demo/reference synchronization checks; add a route assertion if the docs site gains a browser suite.
+- `createCatalogCols`, `createApiCols`, `isInGroup`, `matchesGroup`, `renderComponentCell`, and the named `*Demo` list came from the retired file and are absent from the current owner source; they are stale inventory rows, not open behaviors.
 
 ### `scripts/clean-build.mjs`
 
-- [ ] File behavior: execute or compile this source, including expected output and failure handling. No direct test file is linked yet.
+- [x] Cleanup contract: [`tests/tooling/clean-build.test.ts`](tooling/clean-build.test.ts) copies the unchanged script into temporary repo-shaped trees, verifies recursive sibling removal, preserves nested `dist/cache`, and checks missing-output directory creation.
 
 ### `scripts/compile-effects.cjs`
 
-- [ ] `main` (line 9): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleFailure` (line 19): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `main`: [`tests/theme/compile-effects.test.ts`](theme/compile-effects.test.ts) runs the command with isolated nested CSS and asserts both emitted rules in `dist/effects.css`.
+- [x] `handleFailure`: the same suite runs without the input stylesheet and asserts the reported `ENOENT` path and nonzero exit status.
 
 ### `scripts/create-document-templates.mjs`
 
-- [ ] `createPowerPointTemplate` (line 98): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
+- [x] `createPowerPointTemplate`: [`tests/documents/templates.test.ts`](documents/templates.test.ts) verifies presentation content-type conversion while preserving other package entries, rejects missing content types and missing presentation overrides, and reports destination write failures. The conversion helper is isolated in `scripts/powerpoint-template.mjs` so these package contracts can run without executing the template-generation script.
 
 ### `scripts/generate-component-tsdocs.mjs`
 
-- [ ] `addGroup` (line 45): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `compEntries` (line 95): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `displayParts` (line 111): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `titleFromSlug` (line 125): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `capitalizeWord` (line 132): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `describeExport` (line 147): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `fmtSignature` (line 158): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `serializeTag` (line 167): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `isComponentExport` (line 203): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `trimLine` (line 212): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `isSummaryLine` (line 221): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `addGroup` and `compEntries`: [`tests/tooling/component-tsdocs.test.mjs`](tooling/component-tsdocs.test.mjs) checks representative domain groups and stable alphabetical output.
+- [x] `titleFromSlug` and `capitalizeWord`: the same test checks every generated title, including the multiword Docs toolbar slug.
+- [x] `describeExport`, `fmtSignature`, `serializeTag`, and `isCompExport`: the member assertions check inferred and overridden demo exports, inherited/ref signatures, and flattened JSDoc tags.
+- [x] `literalDefaults` and `visit`: prop assertions check boolean defaults and string-literal choices for Accordion and ToggleGroup.
+- [x] `displayParts`, `trimLine`, and `isSummaryLine`: summary assertions check readable multiline JSDoc, nonempty descriptions, and rejection of path/link descriptions.
+- [x] Eight private mapping callbacks are linked individually in `config/test-coverage.json`; the generated key-union assertion and owning output checks exercise renderer lookup, choice filtering, default selection, summary extraction, and slug serialization.
 
 ### `scripts/hygiene-runner.mjs`
 
-- [ ] `callback@18` (line 18): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `callback@45` (line 45): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `isBuildOrTest` (line 50): Run on clean input; verify deterministic output and a useful failure on invalid input. No direct test file is linked yet.
-- [ ] `callback@53` (line 53): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `callback@55` (line 55): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `isBuildOrTest`: [`tests/tooling/hygiene-runner-commands.test.mjs`](tooling/hygiene-runner-commands.test.mjs) directly checks case-insensitive command names, build/test argument forms, `docs:build`, false-positive `--test`, and `prebuild`. The helper is extracted from the side-effecting CLI entrypoint, and its argument matcher has its own source marker and linked assertion.
+- [x] `process.argv` delimiter filter: [`tests/tooling/hygiene-runner.test.mjs`](tooling/hygiene-runner.test.mjs) runs the real entrypoint in scope-only mode and proves repeated standalone `--` tokens are removed while `--name=--`, command names, and flags are preserved. The only runtime callback in `hygiene-runner.mjs` is mapped to this assertion.
+- [ ] Generated-directory symlink scan: the extension predicate is covered in [`tests/tooling/hygiene-runner.test.mjs`](tooling/hygiene-runner.test.mjs); filesystem discovery still needs configured-extension, nonmatch, broken-link, stat-failure, and no-outside-traversal cases.
+- [x] Hygiene command filtering: `filterHygieneCommands` preserves ordinary commands and removes build/test gates in [`tests/tooling/hygiene-runner.test.mjs`](tooling/hygiene-runner.test.mjs); `hygiene-runner.mjs` delegates to that helper before invoking the engine. Package-scope command isolation remains a separate open repository-scope case.
 
-### `scripts/run-docs-site.mjs`
+### `scripts/run-docs-site.mjs` and `scripts/docs-site-process.mjs`
 
-- [ ] `isDocsFolder` (line 31): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `run` (line 63): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleSpawnErr` (line 84): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleChildExit` (line 93): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `registerSignalForwarder` (line 101): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `forwardSignal` (line 103): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `run`: [`tests/tooling/docs-site-process.test.mjs`](tooling/docs-site-process.test.mjs) checks inherited spawn defaults, option overrides, successful return, thrown launch errors, nonzero child status, and the fallback failure code.
+- [x] `handleSpawnErr` and `handleChildExit`: the same suite asserts the logged launch error, process exit code, normal child status, and signal propagation.
+- [x] `registerSignalForwarder` and `forwardSignal`: an EventEmitter process double verifies listener registration and forwarding to the child.
+- [x] The old `isDocsFolder` inventory entry is obsolete: no such declaration exists in the current runner. The current docs root is resolved from the installed Docs package, and build/preview startup is owned by the runner command path.
 
 ### `scripts/serve-docs-preview.mjs`
 
-- [ ] `handleRequest` (line 49): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `logServerStarted` (line 83): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `resolveFile` (line 98): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `handleRequest`: [`tests/tooling/preview-server.test.ts`](tooling/preview-server.test.ts) checks successful fixture-file responses, HEAD behavior, malformed request rejection, and traversal fallback.
+- [x] `logServerStarted`: the same HTTP case verifies the startup URL is logged after the preview server listens.
+- [x] `resolveFile`: the same case resolves the fixture index and rejects a decoded traversal path through the live HTTP handler.
 
 ### `scripts/hygiene.mjs`
 
@@ -135,257 +110,208 @@ This checklist inventories repository-owned functions, documents, and configurat
 - [ ] `getStaticPaths` (line 10): Test found, missing, unauthorized, and upstream-failure results. No direct test file is linked yet.
 - [ ] `callback@11` (line 11): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
 
+### `src/components/data-list.tsx`
+
+- [x] `MappedList`: [`tests/ui/data-list.test.ts`](ui/data-list.test.ts) checks ordered output, custom key and item rendering, and direct React-node rendering with the unordered default.
+- [x] `MetricGrid`: the same suite checks description-list semantics and class merging for the grid item and value.
+- [x] Per-item callback: the source coverage map links its item projection to the ordered/custom and node-default assertions; this callback is owner-covered through those public list cases.
+- These are server-rendered output contracts; no browser-specific behavior exists in these compositions.
+
 ### `src/components/data-table.tsx`
 
-- [ ] `cellContentClass` (line 88): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `DataTableRow` (line 107): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `renderCell` (line 125): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DataTableContent` (line 172): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `renderColHeader` (line 208): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderTableRow` (line 223): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DataTable` (line 310): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `DataTableRow`, `renderCell`, and `cellContentClass`: [`tests/ui/data-table.test.ts`](ui/data-table.test.ts) verifies row header semantics, native row props, alignment/width/emphasis classes, and rendered cell content.
+- [x] `DataTableContent`, `renderColHeader`, and `renderTableRow`: the same suite exercises column labels, row headers, null markers, custom rendering with row indices, detail rows, pending styling, and both default/editor empty states.
+- [x] `DataTable`: the suite imports and renders the public alias and asserts it remains the same tested renderer as `DataTableContent`.
+- [x] Mapped `field` column integration: [`tests/ui/data-table.test.ts`](ui/data-table.test.ts) imports `DataTable`, `DataTableColumn`, and `MappedFormField` through the public `@terra-symposium/styling/ui` API and renders a typed descriptor. It verifies the screen-reader label, value, description and error nodes, and both `aria-describedby` targets. This caught and fixed the missing field layout in table cells.
 
 ### `src/components/docs/toolbar-frame.tsx`
 
-- [ ] `DocsToolbarFrame` (line 26): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `DocsToolbarFrame`: [`tests/ui/toolbar-frame.test.ts`](ui/toolbar-frame.test.ts) renders the public UI export and checks toolbar content, frame/scroll markers, sticky and print-hidden classes, and the decorative backdrop's hidden semantics. This is the assertion-bearing owner test linked in `config/test-coverage.json`.
 
 ### `src/components/field.tsx`
 
-- [ ] `Field` (line 64): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `FieldLabel` (line 85): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `FieldDescription` (line 107): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `FieldError` (line 133): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `Field`: [`tests/ui/field.test.ts`](ui/field.test.ts) checks default and horizontal orientation, group semantics, and forwarded props. These are server-rendered contracts; responsive layout and browser behavior are not asserted.
+- [x] `FieldLabel`: [`tests/ui/field.test.ts`](ui/field.test.ts) checks label association, slot, custom class, and forwarded id.
+- [x] `FieldDescription`: [`tests/ui/field.test.ts`](ui/field.test.ts) checks paragraph slot, custom class, id, and aria prop forwarding.
+- [x] `FieldError`: [`tests/ui/field.test.ts`](ui/field.test.ts) checks empty output, explicit child precedence, duplicate removal, one-message output, and multiple-message alert/list output.
 
 ### `src/components/forms.tsx`
 
-- [ ] `formLayoutClassName` (line 186): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `FormFieldLayout` (line 212): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `FormErrText` (line 317): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `MappedFormFieldError` (line 345): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `MappedFormControl` (line 359): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `handleInputChange` (line 377): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `handleTextareaChange` (line 440): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `handleCheckedChange` (line 467): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `renderRadioOption` (line 491): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `MappedFormFields` (line 522): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `renderField` (line 546): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `ConfirmationActions` (line 588): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
+- The 16 runtime declarations in this file are now individually marked and linked in `config/test-coverage.json`; the named test IDs resolve to assertion-bearing cases in `tests/ui/forms.test.ts`. These server-rendered and direct adapter checks do not cover hydrated form submission or keyboard interaction.
+
+- [x] `formLayoutClassName`: [`tests/ui/forms.test.ts`](ui/forms.test.ts) checks all eleven named presets against their resolved utility classes.
+- [x] `FormFieldLayout`: [`tests/ui/forms.test.ts`](ui/forms.test.ts) renders vertical and horizontal layouts and checks required-label semantics plus linked description and alert IDs.
+- [x] `FormErrText`: covered through the public `MappedFormFieldError` renderer; the test checks the absent-error state, name-derived and explicit-ID links, and the alert semantics.
+- [x] `MappedFormFieldError`: [`tests/ui/forms.test.ts`](ui/forms.test.ts) checks null output without an error and linked alert output with an error.
+- [x] `MappedFormControl`: [`tests/ui/forms.test.ts`](ui/forms.test.ts) checks input value and accessibility props and invokes the input, textarea, slider, and checkbox change adapters, including empty slider values and indeterminate checkbox state.
+- [x] `handleInputChange`: invoked through `MappedFormControl` in [`tests/ui/forms.test.ts`](ui/forms.test.ts); the current input value reaches the callback.
+- [x] `handleTextareaChange`: invoked through `MappedFormControl` in [`tests/ui/forms.test.ts`](ui/forms.test.ts); the current textarea value reaches the callback.
+- [x] `handleCheckedChange`: invoked through `MappedFormControl` in [`tests/ui/forms.test.ts`](ui/forms.test.ts); indeterminate maps to `false`, checked maps to `true`.
+- [x] `renderRadioOption` radio branch: [`tests/ui/forms.test.ts`](ui/forms.test.ts) verifies each option's label/control ID link, selected value, and per-option disabled state. `FormFieldLayout` gives the visible label an ID and the radiogroup references it with `aria-labelledby`; this is an SSR contract and does not prove keyboard selection or browser accessibility-tree behavior.
+- [x] `MappedFormFields`: [`tests/ui/forms.test.ts`](ui/forms.test.ts) checks titled groups, a groups data object, checkbox associations, and radio label/value/disabled behavior. These checks use server-rendered markup.
+- [x] `renderField`: covered through `MappedFormFields` grouping, generated IDs, custom-control labels, and radio option rendering in [`tests/ui/forms.test.ts`](ui/forms.test.ts).
+- [x] `ConfirmationActions`: [`tests/ui/forms.test.ts`](ui/forms.test.ts) checks custom labels, busy and disabled rendering, and invokes both button callbacks. This does not test browser loading animation behavior.
 
 ### `src/components/ui/accordion.tsx`
 
-- [ ] `useAccordionVariant` (line 53): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `AccordionItemRender` (line 63): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `AccordionTriggerRender` (line 91): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `AccordionContentRender` (line 134): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `Accordion` (line 180): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `useAccordionVariant` (line 53): [`tests/ui/accordion.test.ts`](ui/accordion.test.ts) exercises all three parent variants and per-part overrides through the public API.
+- [x] `AccordionItemRender` (line 63): [`tests/ui/accordion.test.ts`](ui/accordion.test.ts) checks variant spacing and custom class forwarding.
+- [x] `AccordionTriggerRender` (line 91): [`tests/ui/accordion.test.ts`](ui/accordion.test.ts) checks all variant classes; [`tests/ui/interactive-controls.test.ts`](ui/interactive-controls.test.ts) checks the expanded button and trigger-panel association.
+- [x] `AccordionContentRender` (line 134): [`tests/ui/accordion.test.ts`](ui/accordion.test.ts) checks all variant spacing and per-part override; [`tests/ui/interactive-controls.test.ts`](ui/interactive-controls.test.ts) checks the expanded region.
+- [x] `Accordion` (line 180): [`tests/ui/accordion.test.ts`](ui/accordion.test.ts) checks root and part variant classes; [`tests/ui/interactive-controls.test.ts`](ui/interactive-controls.test.ts) checks expanded state and semantic links. Both assertion-bearing cases are linked in `config/test-coverage.json`. Radix owns keyboard behavior; this repo has no rendered Accordion docs demo route to exercise it in a browser.
 
 ### `src/components/ui/alert-dialog.tsx`
 
-- [ ] `AlertDialog` (line 36): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `AlertDialogPortal` (line 47): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `AlertDialogOverlay` (line 59): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `AlertDialogContent` (line 81): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `AlertDialogHeader` (line 123): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `AlertDialogFooter` (line 144): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `AlertDialogTitle` (line 165): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `AlertDialogDescription` (line 183): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `AlertDialogAction` (line 206): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `AlertDialogCancel` (line 238): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] All ten exports: [`tests/ui/alert-dialog.test.tsx`](ui/alert-dialog.test.tsx) covers root props, composed portal/overlay/content slots, size and class overrides, title/description associations, and confirm/cancel actions including busy copy. These SSR assertions do not verify focus trapping, keyboard dismissal, or browser portal placement.
 
 ### `src/components/ui/alert.tsx`
 
-- [ ] `renderAlert` (line 34): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderAlertTitle` (line 70): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderAlertDescription` (line 88): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `statusAlert` (line 121): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `AlertError` (line 141): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `AlertSuccess` (line 152): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `AlertWarning` (line 163): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `AlertInfo` (line 174): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `renderAlert`: [`tests/ui/alert.test.tsx`](ui/alert.test.tsx) checks alert semantics, default surface, forwarded attributes, and caller classes.
+- [x] `renderAlertTitle` and `renderAlertDescription`: [`tests/ui/alert.test.tsx`](ui/alert.test.tsx) checks rendered content and class merging.
+- [x] `statusAlert`: [`tests/ui/alert.test.tsx`](ui/alert.test.tsx) checks custom title, description precedence, children fallback, empty description, id, and class forwarding.
+- [x] `AlertError`, `AlertSuccess`, `AlertWarning`, and `AlertInfo`: [`tests/ui/alert.test.tsx`](ui/alert.test.tsx) checks each default title and rendered status palette.
 
 ### `src/components/ui/avatar.tsx`
 
-- [ ] `renderAvatarRoot` (line 37): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderAvatarImage` (line 52): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderAvatarFallback` (line 62): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderAvatarRoot`, `renderAvatarImage`, and `renderAvatarFallback`: [`tests/ui/avatar.test.tsx`](ui/avatar.test.tsx) calls the exported forward-ref renderers and asserts slots, classes, image props, fallback content, and forwarded attributes.
+- [x] `UserAvatar`: [`tests/ui/avatar.test.tsx`](ui/avatar.test.tsx) checks encoded profile-picture routes, cache-version query handling, alt text, and fallback composition.
+- [x] `OrganisationAvatar`: [`tests/ui/avatar.test.tsx`](ui/avatar.test.tsx) checks encoded organisation routes, cache-version handling, alt text, and a missing-organisation render.
+- The SSR contracts do not load remote images or verify the authenticated picture endpoints.
 
 ### `src/components/ui/badge.tsx`
 
-- [ ] `Badge` (line 56): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `Badge`: [`tests/ui/badge.test.ts`](ui/badge.test.ts) checks default palette/size/shape, requested variants and native props, and `asChild` rendering through the child anchor.
 
 ### `src/components/ui/bubble.tsx`
 
-- [ ] `Bubble` (line 55): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `BubbleContent` (line 75): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `Bubble`: [`tests/ui/bubble.test.tsx`](ui/bubble.test.tsx) checks default and custom variant/alignment metadata, forwarded attributes, and a matrix covering all ten surface variants and their utility classes.
+- [x] `BubbleContent`: the same suite checks readable child wrapping, caller classes, and forwarded live-region/data attributes.
+- Variant-matrix lesson: test every public CVA variant against its intended class tokens; testing only the default and one special variant leaves regressions in unvisited map entries undetected.
 
 ### `src/components/ui/button-group.tsx`
 
-- [ ] `ButtonGroup` (line 56): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `ButtonGroup`: [`tests/ui/button-group.test.tsx`](ui/button-group.test.tsx) checks the accessible group role, default horizontal layout, vertical layout, caller classes, and forwarded attributes.
 
 ### `src/components/ui/button.tsx`
 
-- [ ] `ButtonRender` (line 38): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `ButtonLinkRender` (line 95): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `ButtonRender`: [`tests/ui/button.test.ts`](ui/button.test.ts) asserts native defaults, disabled and busy loading state, loading text, and slotted anchor semantics. The SSR contract does not exercise form submission state in a browser.
+- [x] `ButtonLinkRender`: the same suite asserts anchor semantics, default underline treatment, available/selected control environments, and accessible text for an icon link.
 
 ### `src/components/ui/calendar.tsx`
 
-- [ ] `formatMonthDropdown` (line 34): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CalendarRoot` (line 46): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `CalendarChevron` (line 58): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `CalendarWeekNumber` (line 71): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `getNavButtonClassName` (line 98): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `Calendar` (line 135): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `CalendarDayButton` (line 312): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `focusDayButton` (line 317): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `formatMonthDropdown`: [`tests/ui/calendar.test.tsx`](ui/calendar.test.tsx) asserts the abbreviated month in the rendered month dropdown.
+- [x] `CalendarRoot`: the same test asserts the public calendar root slot and week-number state.
+- [x] `CalendarChevron`: the same test asserts the orientation-specific icon output and decorative accessibility state.
+- [x] `CalendarWeekNumber`: the same test asserts the row-header role and rendered week number.
+- [x] `getNavButtonClassName`: the same test selects the outline class contract on both month controls.
+- [x] `Calendar`: the same test asserts dropdown caption, month bounds, fixed-month output, and calendar metadata through the public component.
+- [x] `CalendarDayButton`: the same test asserts the fixed current-day data attributes.
+- [x] `focusDayButton`: [`tests/ui/calendar-focus.spec.ts`](ui/calendar-focus.spec.ts) mounts the public Calendar in a test-only Astro route emitted only when Playwright sets `STYLING_BROWSER_TESTS=true`. DayPicker's `autoFocus` marks its focus target; after the Astro island hydrates, the browser assertion verifies a Calendar day button receives DOM focus. The ordinary Docs component catalog still does not render its client MDX demos, so this isolated route tests the real package component without claiming the catalog route works. General calendar keyboard navigation, responsive behavior, and additional browsers remain unverified.
 
 ### `src/components/ui/card.tsx`
 
-- [ ] `CardRender` (line 91): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CardSummary` (line 250): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `CardHeaderRender` (line 260): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CardTitleRender` (line 302): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CardHeadingRender` (line 335): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CardDescriptionRender` (line 376): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CardActionRender` (line 421): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CardTextRender` (line 432): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CardQuoteRender` (line 461): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CardMetaRender` (line 491): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CardContentRender` (line 527): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CardFooterRender` (line 541): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `CardRender`: [`ui/card.test.ts`](ui/card.test.ts) covers anchor polymorphism, disabled-link behavior, forwarded destination, and classes. Mapped as `styling.components.ui.card.root`; SSR does not prove browser layout or collapsible keyboard behavior.
+- [x] `CardSummary`: [`ui/card.test.ts`](ui/card.test.ts) verifies the public collapsible summary trigger and expanded content. Mapped as `styling.components.ui.card.summary`; SSR does not prove keyboard disclosure behavior.
+- [x] `CardHeaderRender`: [`ui/card.test.ts`](ui/card.test.ts) covers section header layout, top-right action placement, and forwarded attributes. Mapped as `styling.components.ui.card.header`; SSR does not prove browser layout or collapsible keyboard behavior.
+- [x] `CardTitleRender`: [`ui/card.test.ts`](ui/card.test.ts) covers heading semantics and forwarded level/id attributes. Mapped as `styling.components.ui.card.title`; SSR does not prove browser layout or collapsible keyboard behavior.
+- [x] `CardHeadingRender`: [`ui/card.test.ts`](ui/card.test.ts) covers selected heading tag and native props. Mapped as `styling.components.ui.card.heading`; SSR does not prove browser layout or collapsible keyboard behavior.
+- [x] `CardDescriptionRender`: [`ui/card.test.ts`](ui/card.test.ts) covers paragraph semantics, custom class, and forwarded attributes. Mapped as `styling.components.ui.card.description`; SSR does not prove browser layout or collapsible keyboard behavior.
+- [x] `CardActionRender`: [`ui/card.test.ts`](ui/card.test.ts) covers action slot and accessibility attributes. Mapped as `styling.components.ui.card.action`; SSR does not prove browser layout or collapsible keyboard behavior.
+- [x] `CardTextRender`: [`ui/card.test.ts`](ui/card.test.ts) covers dynamic div output and inherited compact size typography. Mapped as `styling.components.ui.card.text`; SSR does not prove browser layout or collapsible keyboard behavior.
+- [x] `CardQuoteRender`: [`ui/card.test.ts`](ui/card.test.ts) covers blockquote semantics, inherited type, and cite. Mapped as `styling.components.ui.card.quote`; SSR does not prove browser layout or collapsible keyboard behavior.
+- [x] `CardMetaRender`: [`ui/card.test.ts`](ui/card.test.ts) covers selected citation tag and forwarded title. Mapped as `styling.components.ui.card.meta`; SSR does not prove browser layout or collapsible keyboard behavior.
+- [x] `CardContentRender`: [`ui/card.test.ts`](ui/card.test.ts) covers inherited padding and content slot. Mapped as `styling.components.ui.card.content`; SSR does not prove browser layout or collapsible keyboard behavior.
+- [x] `CardFooterRender`: [`ui/card.test.ts`](ui/card.test.ts) covers inherited padding and footer content. Mapped as `styling.components.ui.card.footer`; SSR does not prove browser layout or collapsible keyboard behavior.
 
 ### `src/components/ui/carousel.tsx`
 
-- [ ] `CarouselRender` (line 33): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `updateCarouselSelection` (line 42): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `moveToPreviousSlide` (line 49): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `moveToNextSlide` (line 54): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `publishCarouselApi` (line 59): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `subscribeToCarouselSelection` (line 67): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `removeCarouselSelectionListener` (line 75): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `handleCarouselKeyDown` (line 83): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `renderCarouselContent` (line 119): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderCarouselItem` (line 140): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderCarouselPrevious` (line 157): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderCarouselNext` (line 191): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `useCarousel` (line 232): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] Carousel region and API state: [`tests/ui/carousel.spec.ts`](ui/carousel.spec.ts) mounts the real component with three slides, confirms API publication and slide semantics, and checks pointer and captured arrow-key movement plus disabled states at both boundaries. This single browser journey exercises `CarouselRender`, selection updates, next/previous navigation, API publication and selection subscription, keyboard handling, content/item/control renderers, and `useCarousel`. The route imports the compiled `dist/global.css`; without the compiled utilities, the flex track collapses and Embla reports only one snap. Listener removal is exercised on page teardown but is not separately asserted with a spy. Browser-engine breadth and touch gestures remain unverified.
 
 ### `src/components/ui/checkbox.tsx`
 
-- [ ] `updateCheckboxValue` (line 46): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `renderCheckbox` (line 66): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `initializeFormValue` (line 71): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `handleCheckedChange` (line 81): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `renderCheckboxIndicator` (line 118): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `updateCheckboxValue`: [`tests/ui/checkbox-form.spec.ts`](ui/checkbox-form.spec.ts) confirms registered values and dirty/touched state are updated before the caller callback observes the new value.
+- [x] `renderCheckbox`: [`tests/ui/checkbox.test.tsx`](ui/checkbox.test.tsx) asserts the public root's checked state, accessible name, disabled state, and forwarded attributes; the browser case verifies the registered form behavior.
+- [x] `initializeFormValue`: [`tests/ui/checkbox-form.spec.ts`](ui/checkbox-form.spec.ts) waits for hydration and asserts `defaultChecked` seeds the empty form value without marking it dirty.
+- [x] `handleCheckedChange`: the same browser case toggles the registered control and checks the persisted value and callback order.
+- [x] `renderCheckboxIndicator`: [`tests/ui/checkbox.test.tsx`](ui/checkbox.test.tsx) renders the public indicator inside its Radix root and asserts caller class, test attribute, and content.
 
 ### `src/components/ui/collapsible.tsx`
 
-- [ ] `Collapsible` (line 28): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `CollapsibleTrigger` (line 39): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `CollapsibleContent` (line 50): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `Collapsible`: [`tests/ui/collapsible.test.tsx`](ui/collapsible.test.tsx) checks the shared slot and forwarded root `id`, `data-*`, and child content.
+- [x] `CollapsibleTrigger`: the same suite checks the slot, closed state, `aria-expanded`, button attributes, and trigger text.
+- [x] `CollapsibleContent`: the same suite checks open-state rendering, region attributes, class, accessible label, and content.
+- JSX runtime lesson: a `React` type-only import is erased, so JSX in this file raised `ReferenceError: React is not defined` under the test/build transform. Use a runtime React import when transformed JSX needs the identifier; the focused SSR tests caught this before the source scope was marked covered.
 
 ### `src/components/ui/combobox.tsx`
 
-- [ ] `ignoreValueChange` (line 24): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `findOption` (line 33): Test found, missing, unauthorized, and upstream-failure results. No direct test file is linked yet.
-- [ ] `Combobox` (line 62): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `reportClearedSelection` (line 99): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleSearchClear` (line 105): Test found, missing, unauthorized, and upstream-failure results. No direct test file is linked yet.
-- [ ] `handleOptionSelect` (line 113): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `renderOptionItem` (line 125): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `ignoreValueChange`: [`tests/ui/combobox.spec.ts`](./ui/combobox.spec.ts) selects through a combobox with no callback; the default no-op keeps the public control usable.
+- [x] `findOption`: the same browser suite verifies the default selected option, selected label, stale controlled option removal, and empty fallback. Each result is linked to source coverage.
+- [x] `Combobox`: the browser journeys cover accessible trigger state, controlled value/search, caller-rendered options, empty selection, stale values, and the no-callback default.
+- [x] `reportClearedSelection`: removing the currently selected option from the controlled list reports `null` and displays the empty trigger state.
+- [x] `handleSearchClear`: clearing the query resets both the visible search input and the owning controlled search value.
+- [x] `handleOptionSelect`: selecting another option updates the value; selecting it again clears it and closes the list.
+- [x] `renderOptionItem`: a custom option renderer is visible as an accessible option and remains selectable through the public picker.
 
 ### `src/components/ui/command.tsx`
 
-- [ ] `renderCommandRoot` (line 36): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CmdDialog` (line 52): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderCommandInput` (line 85): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderCommandList` (line 125): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderCommandEmpty` (line 141): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderCommandGroup` (line 156): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderCommandSeparator` (line 182): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderCommandItem` (line 201): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `CmdShortcut` (line 230): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `SearchEmpty` (line 246): Test found, missing, unauthorized, and upstream-failure results. No direct test file is linked yet.
-- [ ] `SearchDialog` (line 281): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderCommandRoot`: [`tests/ui/command.test.tsx`](ui/command.test.tsx) renders the public `Command` root and checks its base surface classes, caller class, forwarded `data-testid`, and child content. This verifies the SSR contract, not interactive command selection.
+- [x] `CommandDialog` (line 53): [`tests/ui/command.test.tsx`](ui/command.test.tsx) checks shared Dialog composition, controlled open state, size, close placement, palette surface, and retained children. Browser keyboard selection remains unverified.
+- [x] `renderCommandInput`: [`tests/ui/command.test.tsx`](ui/command.test.tsx) checks controlled value, placeholder, conditional clear affordance, and input padding when clear is actionable.
+- [x] `renderCommandList`, `renderCommandEmpty`, `renderCommandGroup`, `renderCommandSeparator`, and `renderCommandItem`: the same test renders the public primitives inside `Command` and asserts list sizing, group heading, separator role, option text, and empty-state content.
+- [x] `CommandShortcut`: the same suite checks shortcut content, default/caller classes, and forwarded attributes.
+- [x] `SearchEmpty` (line 237): [`tests/ui/command.test.tsx`](ui/command.test.tsx) checks the polite status role, empty-query guidance, unmatched query text, and escaped markup.
+- [x] `SearchDialog` (line 274): [`tests/ui/command.test.tsx`](ui/command.test.tsx) checks header/input/toolbar/list order, forwarded query and clear handler, custom/default empty state, loading suppression, and result retention. Keyboard navigation and actual dialog interaction remain unverified.
 
 ### `src/components/ui/context-menu.tsx`
 
-- [ ] `ContextMenuSubTriggerRender` (line 58): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `ContextMenuSubContentRender` (line 90): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `ContextMenuContentRender` (line 115): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `ContextMenuItemRender` (line 146): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `ContextMenuCheckboxItemRender` (line 173): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `ContextMenuRadioItemRender` (line 205): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `ContextMenuLabelRender` (line 234): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `ContextMenuSeparatorRender` (line 260): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `ContextMenuShortcutRender` (line 277): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] Nine wrapper declarations: [`tests/ui/context-menu.test.tsx`](../tests/ui/context-menu.test.tsx) calls the public forward-ref render functions and checks portal/panel composition, collision defaults, item variants and states, inset layout, indicators, forwarded attributes, and shortcut content. This verifies wrapper output; browser context-menu invocation and keyboard behavior remain unverified.
 
 ### `src/components/ui/dialog.tsx`
 
-- [ ] `renderDialogTrigger` (line 44): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderDialogOverlay` (line 73): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderDialogContent` (line 101): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DialogHeader` (line 199): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DialogFooter` (line 222): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderDialogTitle` (line 260): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderDialogDescription` (line 276): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderDialogTrigger` (line 45): [`tests/ui/dialog.test.tsx`](ui/dialog.test.tsx) checks Radix root state and trigger class, data attribute, children, and forwarding through the public wrapper. Pointer/keyboard opening is not covered by this unit case.
+- [x] `renderDialogOverlay` (line 74): [`tests/ui/dialog.test.tsx`](ui/dialog.test.tsx) checks the full-screen backdrop classes and caller overlay class through the public `DialogContent` composition.
+- [x] `renderDialogContent` (line 103): [`tests/ui/dialog.test.tsx`](ui/dialog.test.tsx) checks forwarded ARIA, size and surface classes, error-context value, default close action, explicit close suppression, body classes, and both scroll policies. Portal behavior in a browser remains unverified.
+- [x] `DialogHeader` (line 218): [`tests/ui/dialog.test.tsx`](ui/dialog.test.tsx) checks hidden heading markup, caller attributes/classes, and the context-provided polite status message.
+- [x] `DialogFooter` (line 246): [`tests/ui/dialog.test.tsx`](ui/dialog.test.tsx) checks default and grid layouts, caller class/id, and the optional Radix close action.
+- [x] `renderDialogTitle` (line 285): [`tests/ui/dialog.test.tsx`](ui/dialog.test.tsx) checks heading typography, id forwarding, and caller class.
+- [x] `renderDialogDescription` (line 302): [`tests/ui/dialog.test.tsx`](ui/dialog.test.tsx) checks description slot/id/text and optional Hint wrapping. Full browser interaction with the hint remains unverified.
 
 ### `src/components/ui/drawer.tsx`
 
-- [ ] `DrawerOverlayRender` (line 34): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DrawerContentRender` (line 49): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DrawerTitleRender` (line 79): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DrawerDescriptionRender` (line 93): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `Drawer` (line 116): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `DrawerHeader` (line 128): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `DrawerFooter` (line 140): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `DrawerOverlayRender` and `DrawerContentRender`: [`tests/ui/drawer.test.tsx`](ui/drawer.test.tsx) asserts overlay defaults and caller props, portal composition, panel styles, handle accessibility, and child/attribute forwarding. This checks wrapper composition, not an opened Vaul gesture journey.
+- [x] `DrawerTitleRender` and `DrawerDescriptionRender`: the same test verifies forwarded refs, ids, caller classes, heading/body styles, and accessible copy.
+- [x] `Drawer`, `DrawerHeader`, and `DrawerFooter`: the same test checks default and disabled background scaling plus layout classes, child content, ids, and forwarded attributes.
 
 ### `src/components/ui/dropdown-menu.tsx`
 
-- [ ] `DropdownMenuSubTriggerRender` (line 56): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DropdownMenuSubContentRender` (line 84): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DropdownMenuContentRender` (line 110): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DropdownMenuItemRender` (line 143): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DropdownMenuCheckboxItemRender` (line 186): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DropdownMenuRadioItemRender` (line 215): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DropdownMenuLabelRender` (line 244): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DropdownMenuSeparatorRender` (line 267): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `DropdownMenuShortcutRender` (line 284): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `DropdownMenuSubTriggerRender`, `DropdownMenuSubContentRender`, and `DropdownMenuContentRender`: [`tests/ui/dropdown-menu.test.tsx`](ui/dropdown-menu.test.tsx) checks inset chevron composition, submenu panel props, the main panel portal, default collision/side offsets, and caller overrides. It inspects wrapper output; opening, focus, and keyboard behavior remain Radix browser-level contracts.
+- [x] `DropdownMenuItemRender`, `DropdownMenuCheckboxItemRender`, and `DropdownMenuRadioItemRender`: the same test covers disabled/destructive/inset item output, the destructive variant override, checked/value forwarding, and check/radio indicator composition.
+- [x] `DropdownMenuLabelRender`, `DropdownMenuSeparatorRender`, and `DropdownMenuShortcutRender`: the same test checks inset label styles, separator slot/orientation/attributes, and shortcut semantics/classes.
 
 ### `src/components/ui/empty.tsx`
 
-- [ ] `Empty` (line 45): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleDragOver` (line 100): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleDragLeave` (line 109): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleDrop` (line 117): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleFileChange` (line 128): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `EmptyState` (line 169): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `Empty` and `EmptyState`: [`tests/ui/empty.test.tsx`](ui/empty.test.tsx) checks preview/panel layout, title, description, action, upload label and accept type, disabled/loading output, and caller content.
+- [x] `handleDragOver` and `handleDragLeave`: [`tests/ui/empty.spec.ts`](ui/empty.spec.ts) checks highlight on entry, retained state when moving into a child, clearing when leaving the label, and no highlight while disabled.
+- [x] `handleDrop`: the same browser case drops two files and verifies only the first is delivered; disabled uploads do nothing.
+- [x] `handleFileChange`: the browser case selects a file, verifies delivery, checks the input reset, and selects the same file again to prove repeat selection works.
 
 ### `src/components/ui/form-select.tsx`
 
-- [ ] `toPrimitiveValue` (line 54): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `FormSelect` (line 92): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `getInitialValue` (line 140): Test found, missing, unauthorized, and upstream-failure results. No direct test file is linked yet.
-- [ ] `initializeFormField` (line 145): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `handleValueChange` (line 157): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `renderOption` (line 174): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `FormSelectOpt` (line 215): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `FormSelectOpts` (line 230): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderOption` (line 237): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `FormSelect`, `toPrimitiveValue`, and `getInitialValue`: [`tests/ui/form-select.test.tsx`](ui/form-select.test.tsx) checks default and empty values, accessible naming/invalid/required state, and standalone hidden-input submission including disabled empty values.
+- [x] `initializeFormField` and `handleValueChange`: [`tests/ui/form-select.spec.ts`](ui/form-select.spec.ts) verifies a default value initializes an empty React Hook Form field, then checks selected and empty values, dirty/touched state, and that the caller observes the already-updated value.
+- [x] Both option renderers, `FormSelectOption`, and `FormSelectOpts`: the same browser spec checks data-driven children, disabled options, label/children precedence, and selection through composed option helpers.
+- [ ] Remaining interaction gaps: controlled-value updates from a parent rerender, required native submission behavior, keyboard-only selection/dismissal, and responsive select panel geometry are not covered by this slice.
 
 ### `src/components/ui/form.tsx`
 
-- [ ] `useOptionalFormCtx` (line 54): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `useFormField` (line 69): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `FormField` (line 90): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `FormItemRender` (line 105): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `FormLabelRender` (line 120): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `FormControlRender` (line 132): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `FormDescriptionRender` (line 143): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
-- [ ] `FormMessageRender` (line 155): Render each state; check interactions, accessibility, loading, and error behavior. Candidate coverage: [`tests/components/ui/forms.test.ts`](../tests/components/ui/forms.test.ts).
+- [x] `useOptionalFormContext`: [`tests/ui/form.test.tsx`](ui/form.test.tsx) verifies the no-provider `null` state and the active `FormProvider` state.
+- [x] `useFormField` and `FormField`: the same public composition asserts the generated field IDs and React Hook Form controller value.
+- [x] `FormItemRender`, `FormLabelRender`, and `FormControlRender`: the test verifies one native form, a label-to-input `for`/`id` link, the description relationship, and the non-invalid state.
+- [x] `FormDescriptionRender` and `FormMessageRender`: the test verifies the generated description ID and fallback alert message. Validation-error message replacement, calls outside a field, refs, and hydration remain uncovered.
 
 ### `src/components/ui/hint.tsx`
 
-- [ ] `Hint` (line 30): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `Hint`: [`tests/ui/hint.test.tsx`](ui/hint.test.tsx) checks the default decorative icon, the no-icon path, trigger content/attribute preservation, and the focusable wrapper for disabled controls. SSR does not prove that tooltip content opens or that the trigger responds to keyboard interaction.
 
 ### `src/components/ui/index.ts`
 
@@ -393,123 +319,107 @@ This checklist inventories repository-owned functions, documents, and configurat
 
 ### `src/components/ui/input-otp.tsx`
 
-- [ ] `renderInputOTP` (line 32): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderInputOTPGroup` (line 54): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderInputOTPSlot` (line 69): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderInputOTPSeparator` (line 102): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderInputOTP`: [`ui/input-otp.test.ts`](ui/input-otp.test.ts) verifies max length/value/accessible name, input styling, and container class routing. Mapped as `styling.components.ui.input-otp.root`; SSR does not verify keyboard entry or hydration.
+- [x] `renderInputOTPGroup`: the same suite verifies slot layout classes and forwarded data attributes. Mapped as `styling.components.ui.input-otp.group`.
+- [x] `renderInputOTPSlot`: the same suite supplies active slot context and verifies the character, focus ring, fake caret, and forwarded attributes. Mapped as `styling.components.ui.input-otp.slot`.
+- [x] `renderInputOTPSeparator`: the same suite verifies separator semantics, decorative icon, and forwarded label/class. Mapped as `styling.components.ui.input-otp.separator`.
 
 ### `src/components/ui/input.tsx`
 
-- [ ] `renderInput` (line 34): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `normalizeRegisteredValue` (line 41): Test valid, malformed, empty, and boundary input; assert exact output or error. No direct test file is linked yet.
-- [ ] `attachInputRef` (line 53): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleInputChange` (line 62): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleInputBlur` (line 70): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `clearInput` (line 77): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `renderInput`: [`tests/ui/input.test.tsx`](ui/input.test.tsx) checks native props, icon-only and prefix/suffix layouts, clear-button visibility for trimmed values, and controlled/file registration exclusions. SSR assertions do not prove browser focus styling or native file selection.
+- [x] `normalizeRegisteredValue`: same suite checks number conversion for valid, empty, and malformed text plus hidden-object JSON conversion through a caller `setValueAs` adapter. It does not define validation for non-finite numeric values.
+- [x] `attachInputRef`: same suite calls both registered and forwarded object/function refs for mount and unmount.
+- [x] `handleInputChange` and `handleInputBlur`: same suite asserts registered handlers run and caller blur follows the form blur; caller-controlled `onChange` intentionally bypasses registration.
+- [x] `clearInput`: same suite checks clear writes an empty value with dirty/touched/validation flags before the caller callback. A browser interaction is not covered; the handler is invoked directly.
 
 ### `src/components/ui/label.tsx`
 
-- [ ] `renderLabel` (line 34): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderLabel`: [`tests/ui/label.test.tsx`](ui/label.test.tsx) checks `htmlFor`, shared label styling, disabled-aware peer classes, caller classes, ARIA, and data attributes.
 
 ### `src/components/ui/marquee.tsx`
 
-- [ ] `invertPauseState` (line 40): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `Marquee` (line 67): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `setupLayoutEffect` (line 99): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `updateLayout` (line 103): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `updateOnNextFrame` (line 135): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `cleanupLayoutEffect` (line 139): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `createRowTerms` (line 160): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `togglePaused` (line 177): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleKeyDown` (line 186): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `renderRow` (line 199): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [ ] Partial public rendering assertions: [`tests/ui/marquee.test.tsx`](ui/marquee.test.tsx) checks fixed row count, deterministic term order, repeated copies, decorative versus keyboard-focusable semantics, row labels, hover pause styling, reverse direction, duration, and easing. The source is not yet included in the validated map because nested layout and input lifecycle behavior is still open.
+- [ ] Measurement lifecycle: `setupLayoutEffect`, `updateLayout`, `updateOnNextFrame`, and `cleanupLayoutEffect` still need browser assertions for measured rows/copies, resize/font updates, hidden-before-measure behavior, random delay stability, and observer/listener cleanup.
+- [ ] Pointer and keyboard pause lifecycle: `holdRow`, `releaseRow`, `holdRowWithKeyboard`, `releaseRowWithKeyboard`, and `releaseRow` still need browser assertions for primary/non-primary pointer handling, cancellation/lost capture, Enter/Space press and release, disabled pause mode, and blur cleanup.
 
 ### `src/components/ui/message-scroller.tsx`
 
-- [ ] `MessageScrollerProvider` (line 28): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `MessageScroller` (line 40): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `MessageScrollerViewport` (line 52): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `MessageScrollerContent` (line 64): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `MessageScrollerItem` (line 77): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `MessageScrollerProvider`: [`tests/ui/message-scroller.test.tsx`](ui/message-scroller.test.tsx) verifies the provider enables the public composition and item output.
+- [x] `MessageScroller`: the same suite checks slot, base layout, caller class, and forwarded attributes.
+- [x] `MessageScrollerViewport`: checks the accessible region name, focusability, class merge, and scroll container output.
+- [x] `MessageScrollerContent`: checks log semantics, additions relevance, child content, layout, and spacer.
+- [x] `MessageScrollerItem`: checks default and explicit scroll anchoring, message IDs, classes, and forwarded props.
+- Scope limit: server rendering verifies wrapper contracts; it does not exercise hydration, automatic scrolling, or browser focus behavior.
 
 ### `src/components/ui/message.tsx`
 
-- [ ] `MessageGroup` (line 28): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `Message` (line 41): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `MessageContent` (line 59): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `MessageHeader` (line 71): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `MessageGroup`: [`tests/ui/message.test.tsx`](ui/message.test.tsx) checks its slot, default/caller classes, child content, and forwarded accessible attributes.
+- [x] `Message`: the same suite checks default and end alignment, row metadata, caller classes, and forwarded IDs.
+- [x] `MessageContent`: the same suite checks nested readable content, caller classes, and data attributes.
+- [x] `MessageHeader`: the same suite checks the compact metadata slot, caller classes, and `aria-live` forwarding.
+- Scope limit: these checks use server-rendered markup. They do not test scrolling, hydration, or responsive layout.
 
 ### `src/components/ui/pagination.tsx`
 
-- [ ] `Pagination` (line 30): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `PaginationContentRender` (line 39): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `PaginationItemRender` (line 51): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `PaginationLink` (line 70): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `preventDisabledPaginationNavigation` (line 87): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `PaginationPrev` (line 112): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `PaginationNext` (line 129): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `Pagination`, `PaginationContentRender`, and `PaginationItemRender`: [`tests/ui/pagination.test.tsx`](ui/pagination.test.tsx) checks navigation semantics, forwarded attributes, list layout, and action wrapper output.
+- [x] `PaginationLink` and `preventDisabledPaginationNavigation`: the same suite verifies current-page naming, active state, link destination, disabled semantics, and that a disabled click prevents navigation without calling the supplied handler.
+- [x] `PaginationPrevious` and `PaginationNext`: the same public composition asserts accessible labels, destination links, and visible action labels.
 
 ### `src/components/ui/password-input.tsx`
 
-- [ ] `renderPasswordInput` (line 35): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `invertVisibility` (line 45): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `toggleVisibility` (line 51): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `renderPasswordInput`: [`tests/ui/password-input.spec.ts`](ui/password-input.spec.ts) verifies the initial concealed input, forwarded autocomplete/value, accessible show/hide button, and both visibility states after hydration.
+- [x] `invertVisibility` and `toggleVisibility`: the same browser journey proves the state inversion and click handler through the public control. The source-coverage plan records them as owner-covered by this test.
 
 ### `src/components/ui/popover.tsx`
 
-- [ ] `stopContentScrollPropagation` (line 36): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `renderPopoverContent` (line 45): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderPopoverContent`: [`tests/ui/popover.test.tsx`](ui/popover.test.tsx) invokes the public content renderer and checks centered/default placement, collision padding, overlay classes, forwarded ref, and caller attributes.
+- [x] `stopContentScrollPropagation`: the same test invokes both wheel and touch handlers and asserts propagation is stopped. It verifies the handler contract without mounting a browser DOM.
 
 ### `src/components/ui/portal-container.tsx`
 
-- [ ] `usePortalContainer` (line 29): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `PortalContainerProvider` (line 45): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `usePortalContainer` and `PortalContainerProvider`: [`tests/ui/portal-container.test.ts`](ui/portal-container.test.ts) verifies no provider, a mounted target, and a `null` target. Their assertion-bearing case is linked in `config/test-coverage.json`.
 
 ### `src/components/ui/progress.tsx`
 
-- [ ] `Progress` (line 34): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `Progress`: [`tests/ui/interactive-controls.test.ts`](ui/interactive-controls.test.ts) verifies percentage/indicator mapping, default label and progressbar range, custom root class, non-finite value normalization to zero, and `aria-labelledby` precedence. Its assertion-bearing test is linked in `config/test-coverage.json`; this checks server markup, not animated browser appearance.
 
 ### `src/components/ui/radio-group.tsx`
 
-- [ ] `renderRadioGroup` (line 63): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `initializeRadioValue` (line 73): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleRadioValueChange` (line 83): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `renderRadioGroupItem` (line 123): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderRadioGroupCard` (line 170): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderRadioGroupIndicator` (line 216): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderRadioGroup`: [`tests/ui/radio-group.test.tsx`](ui/radio-group.test.tsx) checks accessible group naming, controlled selected value, caller attributes, and item semantics through server rendering.
+- [x] `initializeRadioValue` and `handleRadioValueChange`: [`tests/ui/radio-group.spec.ts`](ui/radio-group.spec.ts) waits for hydration, verifies default selection populates form state without dirtying/touching it, then selects another option and confirms state is saved before the caller callback.
+- [x] `renderRadioGroupItem` and `renderRadioGroupIndicator`: the SSR test checks the selected and disabled item states, secondary treatment, indicator slot/classes, and forwarded attributes.
+- [x] `renderRadioGroupCard`: the SSR test verifies selected state, two treatment/size combinations, forwarded props, and child copy. These wrapper tests do not retest Radix keyboard navigation or browser focus behavior.
 
 ### `src/components/ui/resizable.tsx`
 
-- [ ] `ResizableGrip` (line 30): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `ResizableGrip`: [`tests/ui/resizable.test.ts`](ui/resizable.test.ts) checks vertical separator semantics, forwarded attributes/classes, and optional decorative grip markup. Its assertion-bearing case is linked in `config/test-coverage.json`.
 
 ### `src/components/ui/scroll-area.tsx`
 
-- [ ] `renderScrollArea` (line 35): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderScrollBar` (line 83): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderScrollArea`: [`tests/ui/scroll-area.test.ts`](ui/scroll-area.test.ts) verifies root/viewport class routing and content/attribute output through the public API. Its assertion-bearing case is linked in `config/test-coverage.json`.
+- [x] `renderScrollBar`: the same suite verifies horizontal orientation, track geometry, and forwarded attributes inside the Radix root context; its assertion-bearing case is mapped in `config/test-coverage.json`.
 
 ### `src/components/ui/select.tsx`
 
-- [ ] `Select` (line 43): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `SelectTriggerRender` (line 82): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `SelectScrollUpButtonRender` (line 142): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `SelectScrollDownButtonRender` (line 170): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `SelectContentRender` (line 199): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `SelectLabelRender` (line 250): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `SelectItemRender` (line 270): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `SelectSeparatorRender` (line 325): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `Select`: [`tests/ui/select.test.tsx`](ui/select.test.tsx) checks root composition, trigger attributes, selected option semantics, labels, separators, and rendered options.
+- [x] `SelectTriggerRender`: checks size, variant, caller class, and chevron suppression.
+- [x] `SelectScrollUpButtonRender` and `SelectScrollDownButtonRender`: checks both accessible labels through the public content wrapper.
+- [x] `SelectContentRender`: checks non-portalled content composition, position, classes, and scroll-control placement.
+- [x] `SelectLabelRender`, `SelectItemRender`, and `SelectSeparatorRender`: checks group/option roles, checked state, labels, and separator output.
+- Scope limit: static rendering does not prove keyboard selection or portal behavior; Radix owns those interactions.
 
 ### `src/components/ui/separator.tsx`
 
-- [ ] `renderSeparator` (line 28): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderSeparator`: [`tests/ui/separator.test.tsx`](ui/separator.test.tsx) checks default decorative output, accessible horizontal semantics, and vertical geometry and orientation.
 
 ### `src/components/ui/sheet.tsx`
 
-- [ ] `SheetOverlayRender` (line 37): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `SheetContentRender` (line 54): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `SheetHeader` (line 108): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `SheetFooter` (line 119): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `SheetTitleRender` (line 134): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `SheetDescriptionRender` (line 152): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `SheetOverlayRender`: [`tests/ui/sheet.test.tsx`](ui/sheet.test.tsx) checks the overlay's Radix primitive, merged classes, and forwarded props.
+- [x] `SheetContentRender`: the same suite checks portal composition, edge placement, variant, caller classes, and close affordance.
+- [x] `SheetHeader`: checks semantic wrapper element and merged class/children.
+- [x] `SheetFooter`: checks semantic wrapper element and merged class/children.
+- [x] `SheetTitleRender`: checks title primitive, ID, class, and children.
+- [x] `SheetDescriptionRender`: checks description primitive, ID, class, and tooltip hint composition.
 
 ### `src/components/ui/sidebar.tsx`
 
@@ -556,276 +466,100 @@ This checklist inventories repository-owned functions, documents, and configurat
 
 ### `src/components/ui/skeleton.tsx`
 
-- [ ] `Skeleton` (line 28): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `Skeleton`: [`tests/ui/skeleton.test.ts`](ui/skeleton.test.ts) checks the default hidden loading status, named status and forwarded attributes, caller classes, and explicit visibility override.
 
 ### `src/components/ui/slider.tsx`
 
-- [ ] `Slider` (line 44): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `getSliderValues` (line 59): Test found, missing, unauthorized, and upstream-failure results. No direct test file is linked yet.
-- [ ] `renderThumb` (line 70): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderSliderTrack` (line 123): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderSliderRange` (line 142): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderSliderThumb` (line 161): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `Slider` and `getSliderValues`: [`tests/ui/slider.test.tsx`](ui/slider.test.tsx) checks default endpoints, controlled and default values, single and multi-thumb counts, accessible names, caller classes, and labelled-by forwarding. All three cases are linked in `config/test-coverage.json`.
+- [x] `renderThumb`: the same cases assert single-value labels, two-thumb minimum/maximum names, and indexed labels for three values.
+- [x] `renderSliderTrack`, `renderSliderRange`, and `renderSliderThumb`: the parts case composes the public wrappers under `Slider` and checks primitive styling, caller classes, data attributes, and accessible name forwarding. Radix owns pointer and keyboard value changes; those interactions are not covered here.
 
 ### `src/components/ui/sonner.tsx`
 
-- [ ] `Toaster` (line 30): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `Toaster`: [`tests/ui/sonner.test.tsx`](ui/sonner.test.tsx) imports the public package export and asserts the notification region's accessible name, polite announcement mode, relevant update types, and non-atomic updates. This verifies the server-rendered accessibility surface; toast interactions and icon/color rendering remain unverified.
 
 ### `src/components/ui/spinner.tsx`
 
-- [ ] `Spinner` (line 28): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `Spinner`: [`tests/ui/interactive-controls.test.ts`](ui/interactive-controls.test.ts) checks the outer Loading status, decorative SVG, default size/spin classes, caller class, and forwarded `data-testid`/title. Its assertion-bearing test is linked in `config/test-coverage.json`. Carbon assigns `role="img"` to labelled SVGs, so the status label belongs on the wrapper; animation timing remains unverified.
 
 ### `src/components/ui/switch.tsx`
 
-- [ ] `renderSwitch` (line 30): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderSwitchThumb` (line 71): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderSwitch`: [`tests/ui/switch.test.ts`](ui/switch.test.ts) checks accessible mixed, unchecked, and checked SSR states, plus indeterminate styling and forwarded attributes. Its assertion-bearing case is linked in `config/test-coverage.json`; pointer and keyboard changes remain unverified.
+- [x] `renderSwitchThumb`: the same suite renders the public thumb wrapper inside a Radix root and verifies its transition class and forwarded class/data attribute. Its assertion-bearing case is linked in `config/test-coverage.json`.
 
 ### `src/components/ui/table.tsx`
 
-- [ ] `renderTable` (line 25): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderTableHeader` (line 39): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderTableBody` (line 49): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderTableFooter` (line 59): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderTableRow` (line 69): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderTableHead` (line 79): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderTableCell` (line 89): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderTableCaption` (line 99): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderTable`: [`ui/table.test.ts`](ui/table.test.ts) verifies the public scroll wrapper, native table class, and forwarded attributes. Mapped as `styling.components.ui.table.root`.
+- [x] `renderTableHeader`: the same suite verifies the `thead` separator style and forwarded attributes. Mapped as `styling.components.ui.table.header`.
+- [x] `renderTableBody`: the same suite verifies final-row border removal and nested row/cell output. Mapped as `styling.components.ui.table.body`.
+- [x] `renderTableFooter`: the same suite verifies footer palette, caller class, forwarded attributes, and child content. Mapped as `styling.components.ui.table.footer`.
+- [x] `renderTableRow`: the same suite verifies hover/selected classes and state/data attributes. Mapped as `styling.components.ui.table.row`.
+- [x] `renderTableHead`: the same suite verifies header geometry, native scope, and content. Mapped as `styling.components.ui.table.head-cell`.
+- [x] `renderTableCell`: the same suite verifies cell spacing, custom class, attributes, and content. Mapped as `styling.components.ui.table.cell`.
+- [x] `renderTableCaption`: the same suite verifies muted caption style, accessible label, and text. Mapped as `styling.components.ui.table.caption`.
 
 ### `src/components/ui/tabs.tsx`
 
-- [ ] `renderTabsList` (line 42): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderTabsTrigger` (line 78): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderTabsContent` (line 108): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderTabsList`: [`tests/ui/interactive-controls.test.ts`](ui/interactive-controls.test.ts) verifies list accessible naming, line variant marker, and line layout class. This assertion-bearing case is linked in `config/test-coverage.json`.
+- [x] `renderTabsTrigger`: the same test verifies selected state and caller class forwarding.
+- [x] `renderTabsContent`: the same test verifies selected panel content and caller class forwarding.
 
 ### `src/components/ui/textarea.tsx`
 
-- [ ] `renderTextarea` (line 40): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `attachTextareaRef` (line 48): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleTextareaChange` (line 57): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `handleTextareaBlur` (line 65): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `renderTextarea`: [`tests/ui/textarea.test.tsx`](ui/textarea.test.tsx) invokes the public `Textarea` render path and checks its native textarea semantics, generated control classes, caller class, and forwarded attributes.
+- [x] `attachTextareaRef`: the same test invokes the element ref with an element and `null`, verifying the external object ref receives both mount and unmount values.
+- [x] `handleTextareaChange` and `handleTextareaBlur`: the same test invokes the rendered native handlers and verifies the caller handlers run in the expected order. This checks the no-form adapter path; React Hook Form registration behavior is covered separately by form integration tests.
 
 ### `src/components/ui/toggle-group.tsx`
 
-- [ ] `renderToggleGroup` (line 38): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `renderToggleGroupItem` (line 75): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderToggleGroup`: [`tests/ui/toggle-group.test.ts`](ui/toggle-group.test.ts) verifies the public radiogroup semantics, forwarded root attributes, and variant/size inheritance.
+- [x] `renderToggleGroupItem`: the same suite checks inherited styles and explicit item overrides, controlled pressed state, disabled output, and forwarded accessibility/data attributes. SSR does not verify arrow-key navigation; that behavior is owned by Radix.
 
 ### `src/components/ui/toggle.tsx`
 
-- [ ] `renderToggle` (line 32): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
+- [x] `renderToggle`: [`tests/ui/toggle.test.ts`](ui/toggle.test.ts) checks default off state, explicit pressed state, variant/size classes, disabled output, accessible name, and forwarded data attributes. Its assertion-bearing case is linked in `config/test-coverage.json`; keyboard interaction remains unverified.
 
 ### `src/components/ui/tooltip.tsx`
 
-- [ ] `renderTooltipContent` (line 64): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `TextTooltip` (line 101): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `Arrow` (line 147): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `renderTooltipContent` and `Arrow`: [`tests/ui/tooltip.test.tsx`](ui/tooltip.test.tsx) checks the public content renderer's default offset/collision padding, large size and caller classes, forwarded ref/attributes, arrow wrapper, and decorative SVG geometry/semantics.
+- [x] `TextTooltip`: the same suite checks empty content returns its child, populated content configures delay/placement/size, valid element children receive forwarded accessibility props and merged classes, and text children render with a named trigger.
 
 ### `src/components/ui/types.ts`
 
-- [ ] File behavior: execute or compile this source, including expected output and failure handling. No direct test file is linked yet.
+- [x] Compile-time prop contracts: [`tests/ui/types.contract.ts`](ui/types.contract.ts) checks supported button variants, linked and div card shapes, input adornments/converters, and combobox metadata. `tests/package/type-contracts.test.ts` compiles the fixture with strict TypeScript and uses `@ts-expect-error` cases to prove missing anchor `href`, a native-only input size, and invalid metadata are rejected. Type declarations have no runtime behavior; run this contract test when their shape changes.
 
 ### `src/components/ui/variants.ts`
 
-- [ ] `flattenColorTypeGrid` (line 31): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/components/ui/variants.test.ts`](../tests/components/ui/variants.test.ts).
+- [x] `flattenColorTypeGrid`: [`tests/ui/variants.test.ts`](ui/variants.test.ts) verifies the default and combined color-treatment keys through generated public form/action classes, including primary default, primary ghost, and secondary outline output. Its assertion-bearing case is mapped in `config/test-coverage.json`.
 
-### `src/documents/document.ts`
+### Office document APIs
 
-- [ ] `createWordTemplate` (line 48): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `colorFill` (line 79): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `runText` (line 87): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `paragraph` (line 96): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `heading` (line 104): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `cell` (line 123): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `makeTable` (line 148): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `tableText` (line 163): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `tableTotal` (line 175): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `writeWordTemplate` (line 672): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `editWordTemplate` (line 688): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `replaceWordText` (line 703): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `escapeXml` (line 729): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+The file owns observable contract cases; private formatting and XML helpers are exercised through generated package readback instead of receiving shallow one-function tests.
 
-### `src/documents/index.ts`
+| Source API | Evidence | Status |
+| --- | --- | --- |
+| `createWordTemplate`, `writeWordTemplate`, `editWordTemplate` | [`tests/documents/templates.test.ts`](documents/templates.test.ts): inspect DOCX headings, shaded tables, totals, XML-escaped replacement, package retention, and unmatched-text failure. The coverage map links the three APIs and nine private formatting/XML helpers to these readback assertions. | [x] |
+| `createSpreadsheetTemplate`, `editSpreadsheetTemplate` | [`tests/documents/templates.test.ts`](documents/templates.test.ts): check worksheet names, title, formula, input cells, persisted edits, missing-sheet and empty-edit failures. | [x] |
+| `createPresentationTemplate`, `applyPresentationBrand`, `editPresentationTemplate`, `replaceOfficeText` | [`tests/documents/templates.test.ts`](documents/templates.test.ts): open PPTX package, verify title and slide content, inspect applied theme color, restrict edits by package entry, and reject unmatched text. | [x] |
+| `createDocumentBrand`, `randomDocumentHue` | [`tests/documents/templates.test.ts`](documents/templates.test.ts): deterministic hue, logos/fonts, modern and legacy color overrides, grayscale scales, and random-range boundaries. Both exported APIs and the private palette helpers are linked through assertion-bearing IDs in `config/test-coverage.json`. | [x] |
+| `resolveDocumentTemplate` and package template assets | [`tests/package/exports.test.ts`](package/exports.test.ts): resolve every declared starter and verify every JavaScript package export loads. The resolver behavior is linked in `config/test-coverage.json`; this proves packaged starter paths exist, not their Office content. | [x] |
 
-- [ ] `resolveDocumentTemplate` (line 45): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-
-### `src/documents/presentation.ts`
-
-- [ ] `officeColor` (line 63): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `scaleToken` (line 74): Test valid, malformed, empty, and boundary input; assert exact output or error. No direct test file is linked yet.
-- [ ] `colorChannelToHex` (line 87): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `textOptions` (line 100): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `addText` (line 119): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `logoMasterObjects` (line 131): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `createPresentationTemplate` (line 179): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `writeBrandedPresentation` (line 204): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `registerMaster` (line 220): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `registerEditableMaster` (line 260): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `cell` (line 439): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `applyPresentationBrand` (line 533): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `editPresentationTemplate` (line 549): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `isSlidePart` (line 556): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `replaceOfficeText` (line 574): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `finalizePresentation` (line 607): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `removeMissingOverride` (line 619): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `escapeXml` (line 667): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-
-### `src/documents/spreadsheet.ts`
-
-- [ ] `argb` (line 38): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `createSpreadsheetTemplate` (line 49): Test found, missing, unauthorized, and upstream-failure results. No direct test file is linked yet.
-- [ ] `editSpreadsheetTemplate` (line 236): Test found, missing, unauthorized, and upstream-failure results. No direct test file is linked yet.
-- [ ] `styleHeader` (line 267): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `fillRegion` (line 293): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `styleTableBorders` (line 317): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-
-### `src/documents/theme.ts`
-
-- [ ] `hex` (line 73): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `token` (line 88): Test valid, malformed, empty, and boundary input; assert exact output or error. No direct test file is linked yet.
-- [ ] `createDocumentBrand` (line 101): Test successful mutation, duplicate/conflict, validation, and failed-write behavior. No direct test file is linked yet.
-- [ ] `randomDocumentHue` (line 162): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+The Office suite currently does not assert every cell border, fill, font, placeholder, or error path for malformed OOXML. Add those cases when their user-visible contract changes; do not treat helper names or implementation line numbers as independent product behavior.
 
 ### `src/lib/cn.ts`
 
-- [ ] `appendChildText` (line 26): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `cn` (line 40): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `transformChildrenToString` (line 50): Render each state; check interactions, accessibility, loading, and error behavior. No direct test file is linked yet.
-- [ ] `childToString` (line 61): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
+- [x] `cn`: [`tests/theme/utilities.test.ts`](theme/utilities.test.ts) covers conflicting utilities, conditional/object/array inputs, and empty/falsy values.
+- [x] `transformChildrenToString`: the same suite covers strings, numbers, nested elements, empty elements, null/false nodes, zero, and bigint.
+- [x] `appendChildText` and `childToString`: exercised through the exported conversion contract above; these private helpers are not tested directly.
 
 ### `src/lib/hue.ts`
 
-- [ ] `getHue` (line 26): Test found, missing, unauthorized, and upstream-failure results. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `colors` (line 77): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `toRgbTriplet` (line 101): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `invert` (line 155): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `isDarkMode` (line 168): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `applyHue` (line 186): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `flattenColors` (line 224): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `reduce` (line 235): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `getScales` (line 251): Test found, missing, unauthorized, and upstream-failure results. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `getOklab` (line 301): Test found, missing, unauthorized, and upstream-failure results. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `deltaEOKFast` (line 320): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `getAlphaSrgbColors` (line 337): Test found, missing, unauthorized, and upstream-failure results. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `getAlphaP3Colors` (line 350): Test found, missing, unauthorized, and upstream-failure results. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `genRadixColors` (line 367): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `toRgbTriplet` (line 432): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `asAlpha` (line 452): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `asWideGamut` (line 460): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `asAlphaWideGamut` (line 468): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `accentContrast` (line 476): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `accentSurface` (line 484): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `accentSurfaceWideGamut` (line 492): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `gsAlpha` (line 501): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `gsWideGamut` (line 509): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `gsAlphaWideGamut` (line 517): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `graySurface` (line 525): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `graySurfaceWideGamut` (line 533): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `getScaleFromColor` (line 548): Test found, missing, unauthorized, and upstream-failure results. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `getTextColor` (line 678): Test found, missing, unauthorized, and upstream-failure results. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `getAlphaColor` (line 701): Test found, missing, unauthorized, and upstream-failure results. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `clampRgb` (line 736): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `blendAlpha` (line 780): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `getAlphaColorSrgb` (line 794): Test found, missing, unauthorized, and upstream-failure results. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `getAlphaColorP3` (line 823): Test found, missing, unauthorized, and upstream-failure results. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `transposeProgressionStart` (line 847): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
-- [ ] `toOklchString` (line 869): Test expected input/output, empty and boundary cases, and a relevant failure path. Candidate coverage: [`tests/lib/hue.test.ts`](../tests/lib/hue.test.ts).
+- [x] All 15 retained runtime functions are marked in `config/test-coverage.json` and linked to assertion-bearing cases in [`tests/theme/hue-contract.test.ts`](./theme/hue-contract.test.ts). Cases cover normalized and explicit hues, invalid values, accent and gray scale generation, hue avoidance and cache options, inversion boundaries, all flattened CSS steps, server theme fallback, and document updates/events for numeric and grayscale hues.
+- Lesson: the old alpha, Display-P3, contrast, and surface getters were private, unreachable from `colors()`, and had no repository callers. Remove unreachable private variants instead of keeping branches that cannot be asserted through the supported API. The retained contract is the public twelve-step light/dark RGB palette.
 
-### `src/lib/index.ts`
+### `tests/theme/hue.test.ts`
 
-- [ ] File behavior: execute or compile this source, including expected output and failure handling. No direct test file is linked yet.
-
-### `src/lib/tailwind-preset.ts`
-
-- [ ] `applyOpacityValue` (line 31): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `applyOpacity` (line 38): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `makeOpacityColors` (line 53): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `minWidthFromTheme` (line 69): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `typographyFromTheme` (line 79): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `registerTailwindVariants` (line 131): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-- [ ] `childSelector` (line 150): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
-
-### `src/lib/types.ts`
-
-- [ ] File behavior: execute or compile this source, including expected output and failure handling. No direct test file is linked yet.
-
-### `src/ui/index.ts`
-
-- [ ] File behavior: execute or compile this source, including expected output and failure handling. No direct test file is linked yet.
-
-### `tests/components/ui/entry.test.ts`
-
-- [ ] `publicUiEntryContract` (line 18): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `publicUiEntryKeepsHueAndComponentExports` (line 23): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-
-### `tests/components/ui/forms.test.ts`
-
-- [ ] `mappedCheckboxAccessibility` (line 23): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `renderCheckbox` (line 39): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `defaultCheckboxKeepsLabelBeforeControl` (line 61): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `horizontalCheckboxKeepsFeedbackAssociations` (line 78): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `genCheckboxIdConnectsLabelAndFeedback` (line 95): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `customControlWithoutIdentityHasNoDanglingLabel` (line 126): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-
-### `tests/components/ui/global-css.test.ts`
-
-- [ ] `stylesheetContracts` (line 27): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `source` (line 41): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `sourceStylesheetProvidesSharedTokensAndExports` (line 46): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `findNestedSelectors` (line 75): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `publishedStylesheetsAreBrowserReady` (line 91): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-
-### `tests/components/ui/interactive-controls.test.ts`
-
-- [ ] `callback@18` (line 18): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `callback@19` (line 19): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `callback@35` (line 35): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-
-### `tests/components/ui/variants.test.ts`
-
-- [ ] `matrixKey` (line 55): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `source` (line 65): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `hasClasses` (line 74): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `hasDistinctClasses` (line 84): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `sharedUiVariantContracts` (line 96): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `validVariantMatricesGenClasses` (line 114): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `legacyAliasesAndSemanticFeedbackRemainAvailable` (line 183): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `sharedClassContractsGenClasses` (line 200): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `sharedExportsRetainConsumersAndLocalContracts` (line 220): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-
-### `tests/lib/hue.test.ts`
-
-- [ ] `contains` (line 14): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `closest` (line 30): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `querySelectorAll` (line 40): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `constructor` (line 54): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `querySelectorAll` (line 65): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `dispatchEvent` (line 75): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `constructor` (line 89): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `detail` (line 99): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `resetApplyHueGlobals` (line 105): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `describeColorUtilities` (line 112): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `describeGetHue` (line 122): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `preservesExplicitSectionHues` (line 128): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `normDocumentLabelsBeforeDerivingHue` (line 133): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `describeInvert` (line 140): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `preservesNullHueDuringInversion` (line 147): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `rotatesHueByOneHalfTurn` (line 152): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `wrapsHueAtScaleBoundary` (line 158): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `describeFlattenColors` (line 163): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `flattensColorScales` (line 168): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `describeIsDarkMode` (line 197): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `returnsLightModeWithoutDocument` (line 202): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `describeColors` (line 207): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `useInvalidHue` (line 215): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `rejectsInvalidHueType` (line 220): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `returnsGrayscaleScalesForNullHue` (line 225): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `gensTwelveStepColorScales` (line 233): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `appliesHueAvoidanceShift` (line 243): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `describeApplyHue` (line 250): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `leavesServerCallsUntouched` (line 259): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `appliesNumericHueToDocument` (line 264): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `appliesHueOnlyToScopedWorkspace` (line 284): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `appliesGrayscaleHueToDocument` (line 302): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
-- [ ] `applyHueWithoutDocument` (line 318): Run this test and verify its assertions cover the helper, failure path, and relevant fixture. No direct test file is linked yet.
+- Test doubles and registration helpers are test implementation details, not product functions. Keep their assertions in the hue cases; do not add them to the production source coverage inventory or create tests that test the test harness.
 
 ## Document inventory
 
@@ -862,7 +596,7 @@ This checklist inventories repository-owned functions, documents, and configurat
 - [ ] `config/package-lock.json`: validate syntax or schema, exercise its owning tool, and check references to this file.
 - [ ] `config/package.json`: validate syntax or schema, exercise its owning tool, and check references to this file.
 - [ ] `config/patches/@terra-symposium__docs@0.4.3.patch`: validate syntax or schema, exercise its owning tool, and check references to this file.
-- [ ] `config/quality.json`: validate syntax or schema, exercise its owning tool, and check references to this file.
+- [ ] `config/hygiene.json`: validate syntax or schema, exercise its owning tool, and check references to this file.
 - [ ] `config/tests.json`: validate syntax or schema, exercise its owning tool, and check references to this file.
 - [ ] `config/tsconfig.json`: validate syntax or schema, exercise its owning tool, and check references to this file.
 - [ ] `.agents/skills/ui/agents/openai.yaml`: validate syntax or schema, exercise its owning tool, and check references to this file.
@@ -888,3 +622,17 @@ This checklist inventories repository-owned functions, documents, and configurat
 - [ ] `src/styles/global.css`: validate syntax or schema, exercise its owning tool, and check references to this file.
 
 Inventory: 533 function-like declarations, 20 documents, 34 other owned files, and 94 executable source files.
+
+## Latest verification
+
+- Latest full `pnpm test` (7 Dec 2026) built the package and passed 275/275 identities: UI 181 (13 browser cases), theme 40 (one browser case), documents 12, package 22, and tooling 20. All seven runner suites passed with no skipped or failed cases. The canonical workbook and PowerPoint are under `tests/results/`; stable merge state is stored in the workbook's hidden `_TestState` sheet, and legacy generic-browser identities were removed during the run.
+
+## Repository-wide evidence gaps
+
+- [x] Integrate stable `tests/results/report.xlsx` and `report.pptx` output. The Node JUnit adapter normalizes Playwright paths such as `ui/calendar-focus.spec.ts` to `tests/ui/calendar-focus.spec.ts`, resolves each test through manifest ownership, and replaces identities only for executed files; untouched same-domain and cross-domain rows survive partial runs. Stable identities and merge state live in the workbook’s hidden `_TestState` sheet. The UI browser runner lists every current UI spec in its replacement set so migrated generic-browser identities are removed on rerun. Browser runner suites are split by owning domain, with specs stored alongside their UI or theme tests.
+- [x] Add browser projects for components whose behavior depends on hydration or keyboard/pointer interaction: [`tests/theme/variant-background.spec.ts`](theme/variant-background.spec.ts) exercises the real variants docs route and captures screenshot evidence; [`tests/ui/calendar-focus.spec.ts`](ui/calendar-focus.spec.ts) exercises the real Calendar focus effect through an env-gated test route that is absent from normal Docs builds. Responsive layout, additional browser engines, and broader Calendar keyboard navigation remain unverified.
+- [ ] Replace the raw function-like count with reviewed mappings from material public/source behavior to assertion-bearing test IDs. Classify generated components, authored demos, private helpers covered by owners, and framework callbacks with reasons; keep actual uncovered contracts open.
+
+### `src/components/ui/sheet.tsx`
+
+- [x] [`tests/ui/sheet.test.tsx`](ui/sheet.test.tsx) covers all six declarations in this source file: portal/overlay/content composition and close affordance, plus accessible title/description and header/footer wrappers. Radix root and trigger are inspected as React elements; calling Radix component functions directly is invalid because they use hooks. The focused suite passes 3/3; refresh the full suite ledger after this addition.

@@ -59,6 +59,7 @@ REGEX
 
 const SHARED_REGEX = /^#/;
 
+
 /*//////////////////////////////////////////////////
 WORD TEMPLATE
 //////////////////////////////////////////////////*/
@@ -70,6 +71,7 @@ WORD TEMPLATE
  *
  * @return A Word invoice with reusable headings, customer details, line items, and payment fields.
  */
+// @terra-test-source styling.documents.word.create-template
 export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
   const brand = createDocumentBrand(opts.brand);
   const c = brand.colors;
@@ -100,6 +102,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
   };
   // hygiene-ignore single-use -- Share one margin-options object across the generated Word cells instead of recreating it for each cell.
   const cellMargins = { top: 100, bottom: 100, left: 140, right: 140 };
+
   // hygiene-ignore single-use -- Keep colorFill as a named declaration so its authored TSDoc stays attached. TSDoc: Removes a leading hash before assigning a Word cell fill.
   /**
    * Removes a leading hash before assigning a Word cell fill.
@@ -108,9 +111,11 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
    *
    * @return Word shading options for the fill.
    */
+  // @terra-test-source styling.documents.word.color-fill
   function colorFill(color: string) {
     return { type: ShadingType.CLEAR, fill: color.replace(SHARED_REGEX, "") };
   }
+
   /**
    * Creates a text run using the selected Terra body font.
    *
@@ -119,9 +124,11 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
    *
    * @return A styled Word text run.
    */
+  // @terra-test-source styling.documents.word.run-text
   function runText(val: string, run: Record<string, unknown> = {}) {
     return new TextRun({ text: val, font, ...run });
   }
+
   /**
    * Creates a Word paragraph with the template's default inline text run.
    *
@@ -131,6 +138,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
    *
    * @return A Word paragraph containing the requested text.
    */
+  // @terra-test-source styling.documents.word.paragraph
   function paragraph(
     val: string,
     style = "Normal",
@@ -138,6 +146,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
   ) {
     return new Paragraph({ style, alignment, children: [runText(val)] });
   }
+
   /**
    * Builds a numbered Word heading and keeps its following paragraph attached.
    *
@@ -146,6 +155,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
    *
    * @return A Word heading paragraph.
    */
+  // @terra-test-source styling.documents.word.heading
   function heading(headingText: string, level: 1 | 2 | 3) {
     const levelMap = {
       1: { heading: HeadingLevel.HEADING_1, style: "Heading1" },
@@ -159,6 +169,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
       children: [runText(headingText)],
     });
   }
+
   /**
    * Creates a table cell using the invoice template's spacing and vertical alignment.
    *
@@ -168,6 +179,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
    *
    * @return A Word table cell with template margins.
    */
+  // @terra-test-source styling.documents.word.cell
   function cell(
     paragraphs: Paragraph[],
     width: number,
@@ -188,6 +200,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
       children: paragraphs,
     });
   }
+
   /**
    * Creates a fixed-layout table with shared invoice borders.
    *
@@ -196,6 +209,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
    *
    * @return A fixed-layout Word table.
    */
+  // @terra-test-source styling.documents.word.make-table
   function makeTable(rows: TableRow[], widths: number[]) {
     return new Table({
       rows,
@@ -205,6 +219,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
       borders: emptyTableBorders,
     });
   }
+
   /**
    * Creates a body or header paragraph for a table cell.
    *
@@ -214,6 +229,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
    *
    * @return A paragraph formatted for a table cell.
    */
+  // @terra-test-source styling.documents.word.table-text
   function tableText(
     val: string,
     align?: "right" | "center",
@@ -230,6 +246,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
       children: [runText(val)],
     });
   }
+
   /**
    * Creates a bold total row label or amount.
    *
@@ -238,6 +255,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
    *
    * @return A bold total paragraph.
    */
+  // @terra-test-source styling.documents.word.table-total
   function tableTotal(val: string, align?: "right") {
     return new Paragraph({
       style: "TableTotal",
@@ -797,6 +815,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
   });
 }
 
+
 /**
  * Writes a new Word template to disk, creating its parent directory when needed.
  *
@@ -805,6 +824,7 @@ export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
  *
  * @return Resolves after the document has been written.
  */
+// @terra-test-source styling.documents.word.write-template
 export async function writeWordTemplate(
   destPath: string,
   opts: WordTemplateOptions = {},
@@ -812,6 +832,7 @@ export async function writeWordTemplate(
   await fs.mkdir(path.dirname(destPath), { recursive: true });
   await fs.writeFile(destPath, await Packer.toBuffer(createWordTemplate(opts)));
 }
+
 
 /**
  * Replaces exact text in a generated DOCX while preserving the rest of its OOXML package.
@@ -824,6 +845,7 @@ export async function writeWordTemplate(
  *
  * @throws If none of the requested source text occurs in editable document parts.
  */
+// @terra-test-source styling.documents.word.edit-template
 export async function editWordTemplate(
   srcPath: string,
   destPath: string,
@@ -831,6 +853,7 @@ export async function editWordTemplate(
 ): Promise<void> {
   await replaceWordText(srcPath, destPath, replacements);
 }
+
 
 // hygiene-ignore single-use -- Keep replaceWordText as a named declaration so its authored TSDoc stays attached. TSDoc: Replaces exact text in editable Word XML parts while preserving other package content.
 /**
@@ -844,6 +867,7 @@ export async function editWordTemplate(
  *
  * @throws If none of the requested text occurs in editable document parts.
  */
+// @terra-test-source styling.documents.word.replace-text
 async function replaceWordText(
   srcPath: string,
   destPath: string,
@@ -873,6 +897,7 @@ async function replaceWordText(
   await fs.writeFile(destPath, await zip.generateAsync({ type: "nodebuffer" }));
 }
 
+
 /**
  * Escapes XML-sensitive characters in text content.
  *
@@ -880,6 +905,7 @@ async function replaceWordText(
  *
  * @return The value with XML entities substituted for reserved characters.
  */
+// @terra-test-source styling.documents.word.escape-xml
 function escapeXml(val: string): string {
   return val
     .replaceAll("&", "&amp;")

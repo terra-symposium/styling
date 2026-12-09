@@ -1,3 +1,4 @@
+// @terra-test-source styling.lib.avatar.get-initials
 /**
  * src/lib/avatar.ts
  * Return the first available identity initial, matching the original Terra UI helper.

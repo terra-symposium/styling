@@ -1,5 +1,6 @@
 /**
  * src/documents/document.ts
+ * Builds and exports the shared document generation API.
  */
 
 /*//////////////////////////////////////////////////
@@ -17,7 +18,7 @@ import JSZip from 'jszip';
 import { AlignmentType, BorderStyle, Document, HeadingLevel, ImageRun, LevelFormat, Packer, Paragraph, ShadingType, Table, TableCell, TableRow, TextRun, VerticalAlignTable, WidthType } from 'docx';
 
 // TYPES
-import type { TerraDocumentBrandOptions } from './theme.js';
+import type { WordTemplateOptions } from '../lib/types.js';
 
 /*//////////////////////////////////////////////////
 REGEX
@@ -29,28 +30,16 @@ const SHARED_REGEX = /^#/;
 WORD TEMPLATE
 //////////////////////////////////////////////////*/
 
-/**
- * Branding and title options for the editable Word invoice template.
- */
-export type WordTemplateOptions = {
-	title?: string;
-	subtitle?: string;
-	brand?: TerraDocumentBrandOptions;
-	/**
-	 * Adds the second-page style guide used to review all reusable Word styles.
-	 */
-	showcase?: boolean;
-};
-
+// @terra-test-source styling.documents.word.create-template
 /**
  * Creates an editable, Pages-friendly invoice starter based on Terra's invoice layout.
  *
- * @param options - Optional title, subtitle, style showcase, and Terra brand settings.
+ * @param opts - Optional title, subtitle, style showcase, and Terra brand settings.
  *
  * @return A Word invoice with reusable headings, customer details, line items, and payment fields.
  */
-export function createWordTemplate(options: WordTemplateOptions = {}): Document {
-	const brand = createDocumentBrand(options.brand);
+export function createWordTemplate(opts: WordTemplateOptions = {}): Document {
+	const brand = createDocumentBrand(opts.brand);
 	const c = brand.colors;
 	const font = brand.fonts.body;
 	let bodyInk = '#';
@@ -63,6 +52,8 @@ export function createWordTemplate(options: WordTemplateOptions = {}): Document 
 	const emptyTableBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder, insideHorizontal: noBorder, insideVertical: noBorder };
 	// hygiene-ignore single-use -- Share one margin-options object across the generated Word cells instead of recreating it for each cell.
 	const cellMargins = { top: 100, bottom: 100, left: 140, right: 140 };
+
+	// @terra-test-source styling.documents.word.color-fill
 	// hygiene-ignore single-use -- Keep colorFill as a named declaration so its authored TSDoc stays attached. TSDoc: Removes a leading hash before assigning a Word cell fill.
 	/**
 	 * Removes a leading hash before assigning a Word cell fill.
@@ -74,29 +65,35 @@ export function createWordTemplate(options: WordTemplateOptions = {}): Document 
 	function colorFill(color: string) {
 		return { type: ShadingType.CLEAR, fill: color.replace(SHARED_REGEX, '') };
 	}
+
+	// @terra-test-source styling.documents.word.run-text
 	/**
 	 * Creates a text run using the selected Terra body font.
 	 *
-	 * @param value - Text shown in the run.
+	 * @param val - Text shown in the run.
 	 * @param run - Additional Word text-run options.
 	 *
 	 * @return A styled Word text run.
 	 */
-	function runText(value: string, run: Record<string, unknown> = {}) {
-		return new TextRun({ text: value, font, ...run });
+	function runText(val: string, run: Record<string, unknown> = {}) {
+		return new TextRun({ text: val, font, ...run });
 	}
+
+	// @terra-test-source styling.documents.word.paragraph
 	/**
 	 * Creates a Word paragraph with the template's default inline text run.
 	 *
-	 * @param value - Paragraph content.
+	 * @param val - Paragraph content.
 	 * @param style - Word paragraph style name.
 	 * @param alignment - Optional horizontal paragraph alignment.
 	 *
 	 * @return A Word paragraph containing the requested text.
 	 */
-	function paragraph(value: string, style = 'Normal', alignment?: (typeof AlignmentType)[keyof typeof AlignmentType]) {
-		return new Paragraph({ style, alignment, children: [runText(value)] });
+	function paragraph(val: string, style = 'Normal', alignment?: (typeof AlignmentType)[keyof typeof AlignmentType]) {
+		return new Paragraph({ style, alignment, children: [runText(val)] });
 	}
+
+	// @terra-test-source styling.documents.word.heading
 	/**
 	 * Builds a numbered Word heading and keeps its following paragraph attached.
 	 *
@@ -113,6 +110,8 @@ export function createWordTemplate(options: WordTemplateOptions = {}): Document 
 		} as const;
 		return new Paragraph({ heading: levelMap[level].heading, keepNext: true, style: levelMap[level].style, children: [runText(headingText)] });
 	}
+
+	// @terra-test-source styling.documents.word.cell
 	/**
 	 * Creates a table cell using the invoice template's spacing and vertical alignment.
 	 *
@@ -137,6 +136,8 @@ export function createWordTemplate(options: WordTemplateOptions = {}): Document 
 			children: paragraphs,
 		});
 	}
+
+	// @terra-test-source styling.documents.word.make-table
 	/**
 	 * Creates a fixed-layout table with shared invoice borders.
 	 *
@@ -148,28 +149,32 @@ export function createWordTemplate(options: WordTemplateOptions = {}): Document 
 	function makeTable(rows: TableRow[], widths: number[]) {
 		return new Table({ rows, width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: widths, layout: 'fixed', borders: emptyTableBorders });
 	}
+
+	// @terra-test-source styling.documents.word.table-text
 	/**
 	 * Creates a body or header paragraph for a table cell.
 	 *
-	 * @param value - Cell text.
+	 * @param val - Cell text.
 	 * @param align - Optional right or center alignment.
 	 * @param style - Word paragraph style name.
 	 *
 	 * @return A paragraph formatted for a table cell.
 	 */
-	function tableText(value: string, align?: 'right' | 'center', style = 'TableBody') {
-		return new Paragraph({ style, alignment: align === 'right' ? AlignmentType.RIGHT : align === 'center' ? AlignmentType.CENTER : AlignmentType.LEFT, children: [runText(value)] });
+	function tableText(val: string, align?: 'right' | 'center', style = 'TableBody') {
+		return new Paragraph({ style, alignment: align === 'right' ? AlignmentType.RIGHT : align === 'center' ? AlignmentType.CENTER : AlignmentType.LEFT, children: [runText(val)] });
 	}
+
+	// @terra-test-source styling.documents.word.table-total
 	/**
 	 * Creates a bold total row label or amount.
 	 *
-	 * @param value - Total label or amount.
+	 * @param val - Total label or amount.
 	 * @param align - Optional right alignment for the amount.
 	 *
 	 * @return A bold total paragraph.
 	 */
-	function tableTotal(value: string, align?: 'right') {
-		return new Paragraph({ style: 'TableTotal', alignment: align === 'right' ? AlignmentType.RIGHT : AlignmentType.LEFT, children: [runText(value, { bold: true })] });
+	function tableTotal(val: string, align?: 'right') {
+		return new Paragraph({ style: 'TableTotal', alignment: align === 'right' ? AlignmentType.RIGHT : AlignmentType.LEFT, children: [runText(val, { bold: true })] });
 	}
 	const serviceRows: TableRow[] = [];
 	const serviceItems = [
@@ -217,8 +222,8 @@ export function createWordTemplate(options: WordTemplateOptions = {}): Document 
 		);
 	}
 	children.push(
-		new Paragraph({ style: 'Title', keepNext: true, children: [runText(options.title ?? 'Invoice', { font: 'Avara', italics: true })] }),
-		new Paragraph({ style: 'Subtitle', keepNext: true, children: [runText(options.subtitle ?? 'Invoice number  [Invoice number]')] }),
+		new Paragraph({ style: 'Title', keepNext: true, children: [runText(opts.title ?? 'Invoice', { font: 'Avara', italics: true })] }),
+		new Paragraph({ style: 'Subtitle', keepNext: true, children: [runText(opts.subtitle ?? 'Invoice number  [Invoice number]')] }),
 		new Paragraph({ style: 'InvoiceMeta', children: [runText('Services rendered  [Service date]   ·   Invoice issued  [Issue date]')] }),
 		makeTable(
 			[
@@ -258,18 +263,18 @@ export function createWordTemplate(options: WordTemplateOptions = {}): Document 
 		paragraph('Account name  [Account name]     BSB  [BSB]     Account number  [Account number]', 'Payment'),
 		paragraph('Please include the invoice number with your payment.', 'Small'),
 	);
-	if (options.showcase) {
+	if (opts.showcase) {
 		const comparisonRows: TableRow[] = [];
-		const comparisonValues = [
+		const comparisonVals = [
 			['Prepare materials', 'Project lead', 'Ready', '[Date]'],
 			['Confirm attendees', 'Coordinator', 'Open', '[Date]'],
 			['Share follow-up', 'Facilitator', 'Planned', '[Date]'],
 		];
 		const comparisonWidths = [4100, 2400, 1400, 1906];
-		for (const rowValues of comparisonValues) {
+		for (const rowVals of comparisonVals) {
 			const rowCells: TableCell[] = [];
-			for (let index = 0; index < rowValues.length; index++) {
-				rowCells.push(cell([tableText(rowValues[index]!, index === 2 ? 'center' : index === 3 ? 'right' : undefined)], comparisonWidths[index]!, { borders: { bottom: { ...thinRule, size: 2 } } }));
+			for (let index = 0; index < rowVals.length; index++) {
+				rowCells.push(cell([tableText(rowVals[index]!, index === 2 ? 'center' : index === 3 ? 'right' : undefined)], comparisonWidths[index]!, { borders: { bottom: { ...thinRule, size: 2 } } }));
 			}
 			comparisonRows.push(new TableRow({ cantSplit: true, children: rowCells }));
 		}
@@ -323,7 +328,7 @@ export function createWordTemplate(options: WordTemplateOptions = {}): Document 
 	return new Document({
 		creator: 'Terra Symposium',
 		description: 'Editable Terra invoice and document style template',
-		title: options.title ?? 'Terra invoice template',
+		title: opts.title ?? 'Terra invoice template',
 		numbering: {
 			config: [
 				{ reference: 'demo-steps', levels: [{ level: 0, format: LevelFormat.DECIMAL, text: '%1.', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 540, hanging: 260 } } } }] },
@@ -466,19 +471,21 @@ export function createWordTemplate(options: WordTemplateOptions = {}): Document 
 	});
 }
 
+// @terra-test-source styling.documents.word.write-template
 /**
  * Writes a new Word template to disk, creating its parent directory when needed.
  *
  * @param destPath - Destination path for the generated `.docx` file.
- * @param options - Optional title, subtitle, and Terra brand settings.
+ * @param opts - Optional title, subtitle, and Terra brand settings.
  *
  * @return Resolves after the document has been written.
  */
-export async function writeWordTemplate(destPath: string, options: WordTemplateOptions = {}): Promise<void> {
+export async function writeWordTemplate(destPath: string, opts: WordTemplateOptions = {}): Promise<void> {
 	await fs.mkdir(path.dirname(destPath), { recursive: true });
-	await fs.writeFile(destPath, await Packer.toBuffer(createWordTemplate(options)));
+	await fs.writeFile(destPath, await Packer.toBuffer(createWordTemplate(opts)));
 }
 
+// @terra-test-source styling.documents.word.edit-template
 /**
  * Replaces exact text in a generated DOCX while preserving the rest of its OOXML package.
  *
@@ -494,6 +501,7 @@ export async function editWordTemplate(srcPath: string, destPath: string, replac
 	await replaceWordText(srcPath, destPath, replacements);
 }
 
+// @terra-test-source styling.documents.word.replace-text
 // hygiene-ignore single-use -- Keep replaceWordText as a named declaration so its authored TSDoc stays attached. TSDoc: Replaces exact text in editable Word XML parts while preserving other package content.
 /**
  * Replaces exact text in editable Word XML parts while preserving other package content.
@@ -525,13 +533,15 @@ async function replaceWordText(srcPath: string, destPath: string, replacements: 
 	await fs.writeFile(destPath, await zip.generateAsync({ type: 'nodebuffer' }));
 }
 
+// @terra-test-source styling.documents.word.escape-xml
 /**
  * Escapes XML-sensitive characters in text content.
  *
- * @param value - Text to escape.
+ * @param val - Text to escape.
  *
  * @return The value with XML entities substituted for reserved characters.
  */
-function escapeXml(value: string): string {
-	return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
+function escapeXml(val: string): string {
+	return val.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 }
+export type { WordTemplateOptions } from '../lib/types.js';

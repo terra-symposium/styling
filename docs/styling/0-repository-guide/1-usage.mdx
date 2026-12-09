@@ -8,33 +8,35 @@ After [installing Styling](/styling/0-repository-guide/0-installation/), import 
 ## Import components and theme helpers
 
 ```tsx
-import { useEffect } from 'react';
-import { applyHue } from '@terra-symposium/styling';
-import { Button, Card, Input } from '@terra-symposium/styling/ui';
-import '@terra-symposium/styling/global.css';
+import { useEffect } from "react";
+import { applyHue, hueStyle } from "@terra-symposium/styling";
+import { Button, Card, Input } from "@terra-symposium/styling/ui";
+import "@terra-symposium/styling/global.css";
 
 export function Example() {
-	useEffect(() => {
-		applyHue(220);
-	}, []);
+  useEffect(() => {
+    applyHue(220);
+  }, []);
 
-	return (
-		<Card variant='primary-tonal'>
-			<Button variant='primary-glass'>Open workspace</Button>
-			<Input aria-label='Workspace name' defaultValue='Terra Symposium' />
-		</Card>
-	);
+  return (
+    <div style={hueStyle(220)}>
+      <Card variant="primary-tonal">
+        <Button variant="primary-glass">Open workspace</Button>
+        <Input aria-label="Workspace name" defaultValue="Terra Symposium" />
+      </Card>
+    </div>
+  );
 }
 ```
 
-The `ui` entry point exports shared primitives, form compositions, the data table, public variant contracts, and associated types. See the [component catalog](/styling/1-colouring/2-components/) for live examples and the [Hue guide](/styling/1-colouring/0-hue/) for scoped palettes.
+`hueStyle` supplies the initial palette for server-rendered content, and `applyHue` updates it at runtime. The `ui` entry point exports shared primitives, form compositions, the data table, public variant contracts, and associated types. See the [component catalog](/styling/1-colouring/2-components/) for live examples and the [Hue guide](/styling/1-colouring/0-hue/) for scoped palettes.
 
 ## Optional Tailwind preset
 
 Most applications can use the prebuilt `global.css` stylesheet directly. If the host compiles additional Styling classes with Tailwind, it can extend its configuration with the package preset:
 
 ```js
-import terraStyling from '@terra-symposium/styling/tailwind-preset';
+import terraStyling from "@terra-symposium/styling/tailwind-preset";
 
 export default { presets: [terraStyling] };
 ```

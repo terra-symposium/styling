@@ -1,5 +1,6 @@
 /**
  * src/documents/spreadsheet.ts
+ * Creates Excel workbooks with shared Terra document styling.
  */
 
 /*//////////////////////////////////////////////////
@@ -15,48 +16,39 @@ import { createDocumentBrand } from './theme.js';
 import ExcelJS from 'exceljs';
 
 // TYPES
-import type { TerraDocumentBrandOptions } from './theme.js';
-/**
- * Workbook title and Terra brand settings for a generated spreadsheet.
- */
-export type SpreadsheetTemplateOptions = {
-	title?: string;
-	brand?: TerraDocumentBrandOptions;
-};
-/**
- * Cell values keyed by worksheet name and address for template customization.
- */
-export type SpreadsheetCellEdits = Record<string, Record<string, string | number | boolean | Date | null>>;
+import type { SpreadsheetCellEdits, SpreadsheetTemplateOptions } from '../lib/types.js';
 
 /*//////////////////////////////////////////////////
 SPREADSHEET TEMPLATE
 //////////////////////////////////////////////////*/
 
+// @terra-test-source styling.documents.spreadsheet.argb
 /**
  * Converts a CSS hex color to the eight-digit ARGB format used by ExcelJS.
  *
- * @param value - CSS hex color with or without a leading hash.
+ * @param val - CSS hex color with or without a leading hash.
  *
  * @return The uppercase ARGB color prefixed with full opacity.
  */
-function argb(value: string): string {
-	return `FF${value.replace(/^#/, '').toUpperCase()}`;
+function argb(val: string): string {
+	return `FF${val.replace(/^#/, '').toUpperCase()}`;
 }
 
+// @terra-test-source styling.documents.spreadsheet.create-template
 /**
  * Creates a two-sheet workbook template with editable planning inputs and linked summary formulas.
  *
- * @param options - Optional workbook title and Terra brand settings.
+ * @param opts - Optional workbook title and Terra brand settings.
  *
  * @return A workbook containing an overview and editable input sheet.
  */
-export function createSpreadsheetTemplate(options: SpreadsheetTemplateOptions = {}): ExcelJS.Workbook {
-	const brand = createDocumentBrand(options.brand);
+export function createSpreadsheetTemplate(opts: SpreadsheetTemplateOptions = {}): ExcelJS.Workbook {
+	const brand = createDocumentBrand(opts.brand);
 	const c = brand.colors;
 	const workbook = new ExcelJS.Workbook();
 	workbook.creator = 'Terra Symposium';
 	workbook.lastModifiedBy = 'Terra Symposium';
-	workbook.title = options.title ?? 'Terra workbook template';
+	workbook.title = opts.title ?? 'Terra workbook template';
 	workbook.subject = 'Editable Terra spreadsheet template';
 	workbook.properties.date1904 = false;
 	workbook.views = [
@@ -84,7 +76,7 @@ export function createSpreadsheetTemplate(options: SpreadsheetTemplateOptions = 
 	summary.columns = [{ width: 30 }, { width: 22 }, { width: 20 }, { width: 20 }, { width: 20 }, { width: 18 }];
 	fillRegion(summary, 1, 9, 1, 6, c.paper);
 	summary.mergeCells('A1:D1');
-	summary.getCell('A1').value = options.title ?? 'Terra workbook template';
+	summary.getCell('A1').value = opts.title ?? 'Terra workbook template';
 	summary.getCell('A1').font = {
 		name: brand.fonts.display,
 		size: 24,
@@ -226,6 +218,7 @@ export function createSpreadsheetTemplate(options: SpreadsheetTemplateOptions = 
 	return workbook;
 }
 
+// @terra-test-source styling.documents.spreadsheet.edit-template
 /**
  * Reopens a generated XLSX, applies cell edits, and writes a new XLSX.
  *
@@ -244,8 +237,8 @@ export async function editSpreadsheetTemplate(srcPath: string, destPath: string,
 	for (const [sheetName, cells] of Object.entries(edits)) {
 		const sheet = workbook.getWorksheet(sheetName);
 		if (!sheet) throw new Error(`No worksheet named "${sheetName}" in ${path.basename(srcPath)}.`);
-		for (const [address, value] of Object.entries(cells)) {
-			sheet.getCell(address).value = value;
+		for (const [address, val] of Object.entries(cells)) {
+			sheet.getCell(address).value = val;
 			edited += 1;
 		}
 	}
@@ -258,6 +251,7 @@ export async function editSpreadsheetTemplate(srcPath: string, destPath: string,
 STYLE HELPERS
 //////////////////////////////////////////////////*/
 
+// @terra-test-source styling.documents.spreadsheet.style-header
 /**
  * Applies header height, fill, font color, and vertical alignment to each row cell.
  *
@@ -282,6 +276,7 @@ function styleHeader(row: ExcelJS.Row, fill: string, textColor: string, font: st
 	}
 }
 
+// @terra-test-source styling.documents.spreadsheet.fill-region
 /**
  * Applies a solid fill to every cell in a rectangular worksheet region.
  *
@@ -306,6 +301,7 @@ function fillRegion(sheet: ExcelJS.Worksheet, firstRow: number, lastRow: number,
 	}
 }
 
+// @terra-test-source styling.documents.spreadsheet.style-table-borders
 // hygiene-ignore single-use -- Keep styleTableBorders as a named declaration so its authored TSDoc stays attached. TSDoc: Applies a bottom border to every cell in a rectangular worksheet region.
 /**
  * Applies a bottom border to every cell in a rectangular worksheet region.
@@ -328,3 +324,4 @@ function styleTableBorders(sheet: ExcelJS.Worksheet, startRow: number, endRow: n
 		}
 	}
 }
+export type { SpreadsheetCellEdits, SpreadsheetTemplateOptions } from '../lib/types.js';

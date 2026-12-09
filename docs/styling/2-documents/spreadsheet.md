@@ -12,10 +12,10 @@ description: Create and edit a Terra spreadsheet.
 ## Create
 
 ```ts
-import { createSpreadsheetTemplate } from '@terra-symposium/styling/documents';
+import { createSpreadsheetTemplate } from "@terra-symposium/styling/documents";
 
-const workbook = createSpreadsheetTemplate({ title: 'Project plan' });
-await workbook.xlsx.writeFile('project-plan.xlsx');
+const workbook = createSpreadsheetTemplate({ title: "Project plan" });
+await workbook.xlsx.writeFile("project-plan.xlsx");
 ```
 
 ## Preview
@@ -24,13 +24,13 @@ Enter work items on Inputs; Overview calculates project totals from those entrie
 
 ===[Inputs]
 
-![Spreadsheet Inputs sheet with sample work items](/_docs/assets/styling/2-documents/assets/spreadsheet-inputs.png 'Inputs')
+![Spreadsheet Inputs sheet with sample work items](/_docs/assets/styling/2-documents/assets/spreadsheet-inputs.png "Inputs")
 
 ===
 
 ===[Overview]
 
-![Spreadsheet Overview with calculated project counts](/_docs/assets/styling/2-documents/assets/spreadsheet-overview.png 'Overview')
+![Spreadsheet Overview with calculated project counts](/_docs/assets/styling/2-documents/assets/spreadsheet-overview.png "Overview")
 
 ===
 
@@ -39,9 +39,11 @@ Enter work items on Inputs; Overview calculates project totals from those entrie
 Pass a fixed `hue` or `hue: null` when creating the workbook. Edit cells by sheet name and address to retain the workbook styles and formulas:
 
 ```ts
-import { editSpreadsheetTemplate } from '@terra-symposium/styling/documents';
+import { editSpreadsheetTemplate } from "@terra-symposium/styling/documents";
 
-await editSpreadsheetTemplate('project-plan.xlsx', 'project-plan-final.xlsx', { Inputs: { A6: 'Confirm the launch date', B6: 'Project lead' } });
+await editSpreadsheetTemplate("project-plan.xlsx", "project-plan-final.xlsx", {
+  Inputs: { A6: "Confirm the launch date", B6: "Project lead" },
+});
 ```
 
 See the [document guide](https://github.com/Terra-Symposium/styling/blob/development/src/documents/GUIDE.md) for all brand options and editing details.

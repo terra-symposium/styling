@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.docs.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "rootDir": "..",
+    "incremental": false,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false
+  },
+  "include": [
+    "../src/**/*.ts",
+    "../src/**/*.tsx",
+    "../tests/**/*.ts",
+    "../tests/**/*.tsx",
+    "../docs/**/*.ts",
+    "../docs/**/*.tsx",
+    "./docs-env.d.ts"
+  ],
+  "exclude": ["../node_modules/**", "../dist/**", "../coverage/**"]
+}

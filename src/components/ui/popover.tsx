@@ -18,6 +18,9 @@ import * as React from 'react';
 // DATA
 import { OVERLAY_MOTION_VARIANTS, OVERLAY_SURFACE_VARIANTS, RADIX_SIDE_POSITION_VARIANTS } from './variants.js';
 
+// TYPES
+import type { PopoverContentProps } from '../../lib/types.js';
+
 /*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
@@ -26,11 +29,7 @@ const Popover = PopoverPrimitive.Root;
 const PopoverTrigger = PopoverPrimitive.Trigger;
 const PopoverPortal = createTerraPortal(PopoverPrimitive.Portal);
 
-/**
- * Props accepted by the styled Radix floating popover content panel.
- */
-type PopoverContentProps = React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>;
-
+// @terra-test-source styling.components.ui.popover.stop-scroll
 /**
  * Prevents content scrolling from reaching a parent scroll container.
  *
@@ -42,6 +41,7 @@ function stopContentScrollPropagation(event: React.SyntheticEvent<HTMLDivElement
 	event.stopPropagation();
 }
 
+// @terra-test-source styling.components.ui.popover.content
 // hygiene-ignore single-use -- Keep renderPopoverContent as a named declaration so its authored TSDoc stays attached. TSDoc: Renders popover content inside a portal with shared overlay styling.
 /**
  * Renders popover content inside a portal with shared overlay styling.
@@ -78,4 +78,9 @@ function renderPopoverContent(contentProps: PopoverContentProps, ref: React.Forw
 const PopoverContent = React.forwardRef<React.ElementRef<typeof PopoverPrimitive.Content>, PopoverContentProps>(renderPopoverContent);
 PopoverTrigger.displayName = PopoverPrimitive.Trigger.displayName;
 PopoverContent.displayName = 'PopoverContent';
+/**
+ * @docsId popover
+ * @docsUseWhen Use a trigger with an accessible name and keep content concise.
+ * @docsDont Avoid a positioned div with custom outside-click logic; use Popover for its shared styling and behavior.
+ */
 export { Popover, PopoverContent, PopoverTrigger };

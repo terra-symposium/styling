@@ -14,18 +14,15 @@ import { cn } from '../../lib/cn.js';
 import * as React from 'react';
 import * as ScrollAreaPrimitive from '@radix-ui/react-scroll-area';
 
+// TYPES
+import type { ScrollAreaProps } from '../../lib/types.js';
+
 /*//////////////////////////////////////////////////
-COMPONENTS
+RENDERERS
 //////////////////////////////////////////////////*/
 
-/**
- * Scroll area props that partition root and viewport layout classes.
- * @property children - Scroll area content elements.
- * @property viewportClassName - Additional class name applied to the viewport.
- */
-type ScrollAreaProps = React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Root> & { viewportClassName?: string };
-
 // hygiene-ignore single-use -- Keep renderScrollArea as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the scroll root, viewport, scrollbar, and corner together.
+// @terra-test-source styling.components.ui.scroll-area.layout
 /**
  * Renders the scroll root, viewport, scrollbar, and corner together.
  *
@@ -72,6 +69,7 @@ function renderScrollArea(areaProps: ScrollAreaProps, ref: React.ForwardedRef<Re
 
 const ScrollArea = React.forwardRef<React.ElementRef<typeof ScrollAreaPrimitive.Root>, ScrollAreaProps>(renderScrollArea);
 
+// @terra-test-source styling.components.ui.scroll-area.scrollbar
 // hygiene-ignore single-use -- Keep renderScrollBar as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the scrollbar track with an orientation-aware layout.
 /**
  * Renders the scrollbar track with an orientation-aware layout.
@@ -106,4 +104,9 @@ function renderScrollBar(
 const ScrollBar = React.forwardRef<React.ElementRef<typeof ScrollAreaPrimitive.ScrollAreaScrollbar>, React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.ScrollAreaScrollbar>>(renderScrollBar);
 ScrollArea.displayName = 'ScrollArea';
 ScrollBar.displayName = 'ScrollBar';
+/**
+ * @docsId scroll-area
+ * @docsUseWhen Keep the scroll region reachable and ensure important content is not hidden.
+ * @docsDont Avoid hidden native scrollbars and custom pseudo-elements; use ScrollArea for its shared styling and behavior.
+ */
 export { ScrollArea, ScrollBar };

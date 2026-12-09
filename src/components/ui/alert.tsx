@@ -19,11 +19,13 @@ import { SURFACE_VARIANTS } from './variants.js';
 
 // TYPES
 import type { VariantProps } from 'class-variance-authority';
+import type { AlertStatusProps } from '../../lib/types.js';
 
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
 
+// @terra-test-source styling.components.ui.alert.render
 // hygiene-ignore single-use -- Keep renderAlert as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the alert surface with a forwarded ref and variant classes.
 /**
  * Renders the alert surface with a forwarded ref and variant classes.
@@ -57,6 +59,7 @@ function renderAlert(
 }
 const Alert = React.forwardRef(renderAlert);
 
+// @terra-test-source styling.components.ui.alert.title
 // hygiene-ignore single-use -- Keep renderAlertTitle as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the alert heading with its shared text treatment.
 /**
  * Renders the alert heading with its shared text treatment.
@@ -72,6 +75,7 @@ function renderAlertTitle(titleProps: React.HTMLAttributes<HTMLHeadingElement>, 
 }
 const AlertTitle = React.forwardRef(renderAlertTitle);
 
+// @terra-test-source styling.components.ui.alert.description
 // hygiene-ignore single-use -- Keep renderAlertDescription as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the supporting text beneath an alert title.
 /**
  * Renders the supporting text beneath an alert title.
@@ -91,18 +95,7 @@ const AlertDescription = React.forwardRef(renderAlertDescription);
 HELPERS
 //////////////////////////////////////////////////*/
 
-// VARIANT
-/**
- * Content and accessibility properties accepted by each status alert.
- */
-type AlertStatusProps = {
-	children?: React.ReactNode;
-	className?: string;
-	description?: React.ReactNode;
-	id?: string;
-	title?: React.ReactNode;
-};
-
+// @terra-test-source styling.components.ui.alert.status-helper
 /**
  * Builds a status-specific alert from the shared alert primitives.
  *
@@ -129,6 +122,7 @@ function statusAlert(
 	);
 }
 
+// @terra-test-source styling.components.ui.alert.error
 /**
  * Renders an alert for destructive error feedback.
  *
@@ -140,6 +134,7 @@ export function AlertError(alertProps: AlertStatusProps): React.JSX.Element {
 	return statusAlert('destructive-tonal', 'Error', alertProps);
 }
 
+// @terra-test-source styling.components.ui.alert.success
 /**
  * Renders an alert for successful completion feedback.
  *
@@ -151,6 +146,7 @@ export function AlertSuccess(alertProps: AlertStatusProps): React.JSX.Element {
 	return statusAlert('success-tonal', 'Success', alertProps);
 }
 
+// @terra-test-source styling.components.ui.alert.warning
 /**
  * Renders an alert for warnings that need attention.
  *
@@ -162,12 +158,16 @@ export function AlertWarning(alertProps: AlertStatusProps): React.JSX.Element {
 	return statusAlert('caution-tonal', 'Warning', alertProps);
 }
 
+// @terra-test-source styling.components.ui.alert.info
 /**
  * Renders an informational alert.
  *
  * @param alertProps Optional title, description, body content, id, and class name.
  *
  * @return A secondary-toned alert titled `Information` unless a custom title is provided.
+ * @docsId alert
+ * @docsUseWhen Use AlertInfo, AlertWarning, or AlertError for persistent feedback in the page; use toast() for brief notices.
+ * @docsDont Avoid a hand-styled div with role="status" or role="alert"; use the matching Alert component for persistent feedback.
  */
 export function AlertInfo(alertProps: AlertStatusProps): React.JSX.Element {
 	return statusAlert('secondary-tonal', 'Information', alertProps);

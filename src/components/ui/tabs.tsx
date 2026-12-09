@@ -18,20 +18,15 @@ import * as TabsPrimitive from '@radix-ui/react-tabs';
 import { ACTION_VARIANTS, FOCUS_VISIBLE_VARIANTS } from './variants.js';
 
 // TYPES
-import type { ButtonVariant } from './types.js';
+import type { ButtonVariant, TabsListProps, TabsTriggerProps } from '../../lib/types.js';
 
 /*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
 
 const Tabs = TabsPrimitive.Root;
-/**
- * Radix tab-list container attributes plus the supported layout variants.
- */
-type TabsListProps = React.ComponentPropsWithoutRef<typeof TabsPrimitive.List> & {
-	variant?: 'default' | 'line' | 'dashboard-nav';
-};
 
+// @terra-test-source styling.components.ui.tabs.list
 // hygiene-ignore single-use -- Keep renderTabsList as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the shared tab list and its selected navigation layout.
 /**
  * Renders the shared tab list and its selected navigation layout.
@@ -61,19 +56,8 @@ function renderTabsList(listProps: TabsListProps, ref: React.ForwardedRef<React.
 }
 
 const TabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, TabsListProps>(renderTabsList);
-/**
- * Tabs trigger button primitive.
- *
- */
-type TabActionVariant = ButtonVariant;
-/**
- * Radix tab-trigger attributes plus action and selection variants.
- */
-type TabsTriggerProps = React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger> & {
-	variant?: TabActionVariant | 'dashboard-nav';
-	selection?: 'none' | 'surface' | 'line';
-};
 
+// @terra-test-source styling.components.ui.tabs.trigger
 // hygiene-ignore single-use -- Keep renderTabsTrigger as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a tab button with action and selection treatments.
 /**
  * Renders a tab button with action and selection treatments.
@@ -91,7 +75,10 @@ function renderTabsTrigger(triggerProps: TabsTriggerProps, ref: React.ForwardedR
 			data-slot='tabs-trigger'
 			ref={ref}
 			className={cn(
-				ACTION_VARIANTS({ variant: (dashboardNav ? 'primary-saturated' : variant) as TabActionVariant, size: 'sm' }),
+				ACTION_VARIANTS({
+					variant: (dashboardNav ? 'primary-saturated' : variant) as ButtonVariant,
+					size: 'sm',
+				}),
 				dashboardNav && 'min-h-14 rounded-none border-0 bg-transparent text-[0.93rem] font-semibold tracking-[-0.01em] text-white/80 hover:bg-transparent hover:text-white/95',
 				selection === 'surface' &&
 					'data-[state=active]:border-primary-4 data-[state=active]:bg-primary-3 data-[state=active]:text-primary-12 data-[state=active]:hover:bg-primary-4 data-[state=active]:shadow-sm',
@@ -107,6 +94,7 @@ function renderTabsTrigger(triggerProps: TabsTriggerProps, ref: React.ForwardedR
 
 const TabsTrigger = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Trigger>, TabsTriggerProps>(renderTabsTrigger);
 
+// @terra-test-source styling.components.ui.tabs.content
 // hygiene-ignore single-use -- Keep renderTabsContent as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a tab panel with visible focus treatment and print visibility.
 /**
  * Renders a tab panel with visible focus treatment and print visibility.
@@ -132,4 +120,9 @@ const TabsContent = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Conte
 TabsList.displayName = 'TabsList';
 TabsTrigger.displayName = 'TabsTrigger';
 TabsContent.displayName = 'TabsContent';
+/**
+ * @docsId tabs
+ * @docsUseWhen Use short tab labels and place each panel next to its trigger in reading order.
+ * @docsDont Avoid ordinary buttons toggling hidden panels; use Tabs for its shared styling and behavior.
+ */
 export { Tabs, TabsList, TabsTrigger, TabsContent };

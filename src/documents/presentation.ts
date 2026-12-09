@@ -1,5 +1,6 @@
 /**
  * src/documents/presentation.ts
+ * Creates PowerPoint presentations with shared Terra document styling.
  */
 
 /*//////////////////////////////////////////////////
@@ -18,6 +19,12 @@ import PptxGenJS from 'pptxgenjs';
 
 // TYPES
 import type { TerraDocumentBrand, TerraDocumentBrandOptions } from './theme.js';
+import type { PresentationTemplateOptions, TerraPresentation, TerraSlide } from '../lib/types.js';
+
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
 /**
  * Creates the pattern used to split a six-digit hex color into RGB pairs.
  *
@@ -33,46 +40,6 @@ const BTYPE_REGEX = /\btype="[^"]*"/;
 const P_SP_S_S_P_SP_G_REGEX = () => /<p:sp>[\s\S]*?<\/p:sp>/g;
 const PPT_SLIDES_SLIDE_D_XML_REGEX = /^ppt\/slides\/slide\d+\.xml$/;
 
-/**
- * Minimal slide surface consumed by the Terra presentation builder.
- */
-type TerraSlide = {
-	background: { color: string };
-	addText: (value: string | { text: string; options?: Record<string, unknown> }[], options: Record<string, unknown>) => void;
-	addShape: (shape: string, options: Record<string, unknown>) => void;
-	addImage: (options: Record<string, unknown>) => void;
-	addTable: (rows: unknown[][], options: Record<string, unknown>) => void;
-	addChart: (type: string, data: unknown[], options: Record<string, unknown>) => void;
-};
-/**
- * Minimal PptxGenJS API surface used by the presentation builder.
- */
-type TerraPresentation = {
-	layout: string;
-	author: string;
-	company: string;
-	subject: string;
-	title: string;
-	lang: string;
-	theme: Record<string, string>;
-	ShapeType: { line: string; rect: string; roundRect: string };
-	addSlide: (options?: { masterName?: string }) => TerraSlide;
-	defineSlideMaster: (props: Record<string, unknown>) => void;
-	writeFile: (options: { fileName: string }) => Promise<string>;
-};
-/**
- * Title, subtitle, and brand settings for the editable slide-deck template.
- */
-export type PresentationTemplateOptions = {
-	title?: string;
-	subtitle?: string;
-	/**
-	 * Include the narrative demo slides; false produces editable cover and graphic starter slides.
-	 */
-	showcase?: boolean;
-	brand?: TerraDocumentBrandOptions;
-};
-
 /*//////////////////////////////////////////////////
 PRESENTATION HELPERS
 //////////////////////////////////////////////////*/
@@ -80,12 +47,12 @@ PRESENTATION HELPERS
 /**
  * Converts a CSS hex color to the uppercase format expected by Office.
  *
- * @param value - CSS hex color with or without a leading hash.
+ * @param val - CSS hex color with or without a leading hash.
  *
  * @return The uppercase hexadecimal color without a leading hash.
  */
-function officeColor(value: string): string {
-	return value.replace(/^#/, '').toUpperCase();
+function officeColor(val: string): string {
+	return val.replace(/^#/, '').toUpperCase();
 }
 /**
  * Formats a light-appearance palette entry as a CSS hex color.
@@ -118,14 +85,14 @@ function colorChannelToHex(channel: string): string {
  *
  * @param fontFace - Font family applied to the text.
  * @param fontSize - Text size in points.
- * @param colorValue - CSS hex color used for the text.
+ * @param colorVal - CSS hex color used for the text.
  * @param extra - Additional PptxGenJS text options that override defaults.
  *
  * @return The normalized text options with color, font, and zero margin.
  */
-function textOptions(fontFace: string, fontSize: number, colorValue: string, extra: Record<string, unknown> = {}): Record<string, unknown> {
+function textOpts(fontFace: string, fontSize: number, colorVal: string, extra: Record<string, unknown> = {}): Record<string, unknown> {
 	return {
-		color: officeColor(colorValue),
+		color: officeColor(colorVal),
 		fontFace,
 		fontSize,
 		margin: 0,
@@ -137,14 +104,14 @@ function textOptions(fontFace: string, fontSize: number, colorValue: string, ext
  * Adds styled text to a slide at the supplied position.
  *
  * @param slide - Slide that receives the text.
- * @param value - Text content to add.
+ * @param val - Text content to add.
  * @param style - Text styling options.
  * @param position - Position and dimensions in slide units.
  *
  * @return Nothing; the slide is updated in place.
  */
-function addText(slide: TerraSlide, value: string, style: Record<string, unknown>, position: { x: number; y: number; w: number; h: number }): void {
-	slide.addText(value, { ...style, ...position } as never);
+function addText(slide: TerraSlide, val: string, style: Record<string, unknown>, position: { x: number; y: number; w: number; h: number }): void {
+	slide.addText(val, { ...style, ...position } as never);
 }
 
 /*//////////////////////////////////////////////////
@@ -154,12 +121,12 @@ PRESENTATION TEMPLATE
 /**
  * Creates a concise, multi-surface native PowerPoint starter deck with reusable editable layouts.
  *
- * @param options - Optional deck title, subtitle, and Terra brand settings.
+ * @param opts - Optional deck title, subtitle, and Terra brand settings.
  *
  * @return A PptxGenJS presentation whose write operation applies the brand palette.
  */
-export function createPresentationTemplate(options: PresentationTemplateOptions = {}): TerraPresentation {
-	const brand = createDocumentBrand(options.brand);
+export function createPresentationTemplate(opts: PresentationTemplateOptions = {}): TerraPresentation {
+	const brand = createDocumentBrand(opts.brand);
 	const p = brand.scales.primary;
 	const s = brand.scales.secondary;
 	const g = brand.scales.gray;
@@ -191,9 +158,21 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 		return `#${channels.map(n => n.toString(16).padStart(2, '0')).join('')}`;
 	};
 	const cardStyles = {
-		'secondary-tonal': { fill: light(s, 2), border: light(s, 6), text: light(s, 11) },
-		'primary-tonal': { fill: mix(palette.paper, palette.accent, 0.05), border: mix(palette.paper, palette.accent, 0.3), text: palette.text },
-		primary: { fill: light(p, 10), border: mix(light(p, 10), '#000000', 0.2), text: light(s, 5) },
+		'secondary-tonal': {
+			fill: light(s, 2),
+			border: light(s, 6),
+			text: light(s, 11),
+		},
+		'primary-tonal': {
+			fill: mix(palette.paper, palette.accent, 0.05),
+			border: mix(palette.paper, palette.accent, 0.3),
+			text: palette.text,
+		},
+		primary: {
+			fill: light(p, 10),
+			border: mix(light(p, 10), '#000000', 0.2),
+			text: light(s, 5),
+		},
 		outline: { fill: light(s, 4), border: light(s, 8), text: light(s, 11) },
 	} as const;
 	const pptx = new (PptxGenJS as unknown as new () => TerraPresentation)();
@@ -201,17 +180,21 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 	pptx.author = 'Terra Symposium';
 	pptx.company = 'Terra Symposium';
 	pptx.subject = 'Editable Terra presentation layouts';
-	pptx.title = options.title ?? 'Terra presentation template';
+	pptx.title = opts.title ?? 'Terra presentation template';
 	pptx.lang = 'en-AU';
-	pptx.theme = { headFontFace: options.brand?.fonts?.display ?? 'AUTHENTIC Sans 130', bodyFontFace: brand.fonts.body, lang: 'en-AU' };
+	pptx.theme = {
+		headFontFace: opts.brand?.fonts?.display ?? 'AUTHENTIC Sans 130',
+		bodyFontFace: brand.fonts.body,
+		lang: 'en-AU',
+	};
 	// hygiene-ignore single-use -- Keep the original write promise and its result explicit so branding and placeholder passes remain sequenced after the completed PPTX write.
 	const writeFile = pptx.writeFile.bind(pptx);
-	pptx.writeFile = async (writeOptions: { fileName: string }) => {
+	pptx.writeFile = async (writeOpts: { fileName: string }) => {
 		// hygiene-ignore single-use -- Keep the original write promise and its result explicit so branding and placeholder passes remain sequenced after the completed PPTX write.
-		const result = await writeFile(writeOptions);
-		await applyPresentationBrand(writeOptions.fileName, brand);
-		if (options.showcase === false) await specializeEditablePlaceholders(writeOptions.fileName);
-		await roundGraphicPictures(writeOptions.fileName);
+		const result = await writeFile(writeOpts);
+		await applyPresentationBrand(writeOpts.fileName, brand);
+		if (opts.showcase === false) await specializeEditablePlaceholders(writeOpts.fileName);
+		await roundGraphicPictures(writeOpts.fileName);
 		return result;
 	};
 	const W = 13.333,
@@ -219,13 +202,38 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 		inset = 0.72,
 		contentW = W - inset * 2;
 	const font = brand.fonts.body;
-	const heading = options.brand?.fonts?.display ?? 'AUTHENTIC Sans 130';
-	const text = (slide: TerraSlide, value: string, x: number, y: number, w: number, h: number, size = 20, color = palette.text, extra: Record<string, unknown> = {}) =>
-		addText(slide, value, textOptions(size >= 25 ? heading : font, size, color, { fit: 'shrink', breakLine: false, valign: 'mid', ...extra }), { x, y, w, h });
+	const heading = opts.brand?.fonts?.display ?? 'AUTHENTIC Sans 130';
+	const text = (slide: TerraSlide, val: string, x: number, y: number, w: number, h: number, size = 20, color = palette.text, extra: Record<string, unknown> = {}) =>
+		addText(
+			slide,
+			val,
+			textOpts(size >= 25 ? heading : font, size, color, {
+				fit: 'shrink',
+				breakLine: false,
+				valign: 'mid',
+				...extra,
+			}),
+			{ x, y, w, h },
+		);
 	const shape = (slide: TerraSlide, x: number, y: number, w: number, h: number, fill: string, line?: string) =>
-		slide.addShape(pptx.ShapeType.rect, { x, y, w, h, rectRadius: 0, fill: { color: officeColor(fill) }, line: { color: officeColor(line ?? fill), width: line ? 0.6 : 0 } });
+		slide.addShape(pptx.ShapeType.rect, {
+			x,
+			y,
+			w,
+			h,
+			rectRadius: 0,
+			fill: { color: officeColor(fill) },
+			line: { color: officeColor(line ?? fill), width: line ? 0.6 : 0 },
+		});
 	// hygiene-ignore single-use -- Keep rule as a named intermediate to preserve the current evaluation order in this generated output path.
-	const rule = (slide: TerraSlide, x: number, y: number, w: number, color = palette.border) => slide.addShape(pptx.ShapeType.line, { x, y, w, h: 0, line: { color: officeColor(color), width: 0.7 } });
+	const rule = (slide: TerraSlide, x: number, y: number, w: number, color = palette.border) =>
+		slide.addShape(pptx.ShapeType.line, {
+			x,
+			y,
+			w,
+			h: 0,
+			line: { color: officeColor(color), width: 0.7 },
+		});
 	const layouts = ['Cover', 'Homepage', 'Section public', 'Section demo', 'Content', 'Process', 'Chart', 'Theorist'] as const;
 	const darkLayouts = new Set(['Section demo']);
 	const saturatedLayouts = new Set(['Cover', 'Homepage', 'Section public', 'Theorist']);
@@ -235,15 +243,38 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 			.slice(1)
 			.match(G_REGEX())!
 			.map(part => parseInt(part, 16) / 255);
-		const linear = rgb.map(value => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+		const linear = rgb.map(val => (val <= 0.04045 ? val / 12.92 : ((val + 0.055) / 1.055) ** 2.4));
 		return linear[0]! * 0.2126 + linear[1]! * 0.7152 + linear[2]! * 0.0722 > 0.35 ? palette.text : palette.paper;
 	})();
 	const masterRect = (x: number, y: number, w: number, h: number, fill: string) => ({
-		rect: { x, y, w, h, fill: { color: officeColor(fill) }, line: { color: officeColor(fill), transparency: 100 } },
+		rect: {
+			x,
+			y,
+			w,
+			h,
+			fill: { color: officeColor(fill) },
+			line: { color: officeColor(fill), transparency: 100 },
+		},
 	});
-	const masterLine = (x: number, y: number, w: number, color: string, width = 0.7) => ({ line: { x, y, w, h: 0, line: { color: officeColor(color), width } } });
-	const masterText = (value: string, x: number, y: number, w: number, h: number, size: number, color: string, face = font) => ({
-		text: { text: value, options: { x, y, w, h, fontFace: face, italic: face === 'Avara Bold', fontSize: size, color: officeColor(color), margin: 0, breakLine: false } },
+	const masterLine = (x: number, y: number, w: number, color: string, width = 0.7) => ({
+		line: { x, y, w, h: 0, line: { color: officeColor(color), width } },
+	});
+	const masterText = (val: string, x: number, y: number, w: number, h: number, size: number, color: string, face = font) => ({
+		text: {
+			text: val,
+			options: {
+				x,
+				y,
+				w,
+				h,
+				fontFace: face,
+				italic: face === 'Avara Bold',
+				fontSize: size,
+				color: officeColor(color),
+				margin: 0,
+				breakLine: false,
+			},
+		},
 	});
 	const shortNames: Record<(typeof layouts)[number], string> = {
 		Cover: 'Cover',
@@ -258,15 +289,24 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 	// hygiene-ignore single-use -- Materialize variantHues once so each primary and secondary master uses the same deterministic hue sequence.
 	const variantHues = Array.from({ length: 6 }, (_, i) => ((typeof brand.hue === 'number' ? brand.hue : 200) + i * 50) % 300);
 	const masterVariants =
-		options.showcase === false
+		opts.showcase === false
 			? variantHues.flatMap((hue, i) => [
 					{ hue, index: i + 1, role: 'P' as const },
 					{ hue, index: i + 1, role: 'S' as const },
 				])
-			: [{ hue: typeof brand.hue === 'number' ? brand.hue : 200, index: 1, role: 'P' as const }];
+			: [
+					{
+						hue: typeof brand.hue === 'number' ? brand.hue : 200,
+						index: 1,
+						role: 'P' as const,
+					},
+				];
 	const editableMaster = (name: (typeof layouts)[number]) => `${shortNames[name]} P1`;
 	for (const variant of masterVariants) {
-		const variantBrand = createDocumentBrand({ ...options.brand, hue: variant.hue });
+		const variantBrand = createDocumentBrand({
+			...opts.brand,
+			hue: variant.hue,
+		});
 		const p = variant.role === 'P' ? variantBrand.scales.primary : variantBrand.scales.secondary;
 		// hygiene-ignore single-use -- Capture s as the complementary scale for this master before deriving its palette and card treatments.
 		const s = variant.role === 'P' ? variantBrand.scales.secondary : variantBrand.scales.primary;
@@ -293,7 +333,7 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 				.slice(1)
 				.match(G_REGEX())!
 				.map(part => parseInt(part, 16) / 255);
-			const linear = rgb.map(value => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+			const linear = rgb.map(val => (val <= 0.04045 ? val / 12.92 : ((val + 0.055) / 1.055) ** 2.4));
 			return linear[0]! * 0.2126 + linear[1]! * 0.7152 + linear[2]! * 0.0722 > 0.35 ? palette.text : palette.paper;
 		})();
 		for (const name of layouts) {
@@ -304,13 +344,49 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 			const brandMark = isDark || (saturated && saturatedText === palette.paper) ? palette.darkText : palette.text;
 			const customMark = isDark ? variantBrand.logoOnDark : variantBrand.logo;
 			const masterObjects: Record<string, unknown>[] = [
-				...(isDark || saturated ? [{ rect: { x: 0, y: 0, w: W, h: H, fill: { color: officeColor(bg) }, line: { color: officeColor(bg), transparency: 100 } } }] : []),
+				...(isDark || saturated
+					? [
+							{
+								rect: {
+									x: 0,
+									y: 0,
+									w: W,
+									h: H,
+									fill: { color: officeColor(bg) },
+									line: { color: officeColor(bg), transparency: 100 },
+								},
+							},
+						]
+					: []),
 				...(customMark === false
 					? []
 					: customMark === 'terra-wordmark'
 						? [masterText('terra symposium', inset, 7.02, 3.1, 0.32, 14, brandMark, 'Avara Bold')]
-						: [{ image: { path: customMark, x: inset, y: 7.02, w: 2.18, h: 0.3, altText: 'Presentation footer logo' } }]),
-				...(!isDark && !saturated ? [{ line: { x: inset, y: 6.88, w: contentW, h: 0, line: { color: officeColor(brandMark), width: 0.65 } } }] : []),
+						: [
+								{
+									image: {
+										path: customMark,
+										x: inset,
+										y: 7.02,
+										w: 2.18,
+										h: 0.3,
+										altText: 'Presentation footer logo',
+									},
+								},
+							]),
+				...(!isDark && !saturated
+					? [
+							{
+								line: {
+									x: inset,
+									y: 6.88,
+									w: contentW,
+									h: 0,
+									line: { color: officeColor(brandMark), width: 0.65 },
+								},
+							},
+						]
+					: []),
 			];
 			const decorations: Record<string, unknown>[] = [];
 			// The cover remains an open colour field, matching the edited deck.
@@ -350,7 +426,16 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 				if (name === 'Homepage') return [{ x: inset, y: 3.0, w: 5.75, h: 1.3 }];
 				if (name === 'Theorist') return [{ x: inset, y: 4.02, w: 6.35, h: 1.25 }];
 				if (name.startsWith('Section')) return [{ x: inset, y: 3.04, w: 9.7, h: 1.55 }];
-				if (name === 'Process') return [{ x: inset, y: 1.68, w: contentW, h: 0.55 }, ...[0, 1, 2, 3].map(i => ({ x: inset + i * 3.05, y: 3.5, w: 2.72, h: 2.65 }))];
+				if (name === 'Process')
+					return [
+						{ x: inset, y: 1.68, w: contentW, h: 0.55 },
+						...[0, 1, 2, 3].map(i => ({
+							x: inset + i * 3.05,
+							y: 3.5,
+							w: 2.72,
+							h: 2.65,
+						})),
+					];
 				if (name === 'Chart')
 					return [
 						{ x: inset, y: 1.68, w: contentW, h: 0.55 },
@@ -363,18 +448,38 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 			})();
 			const key = shortNames[name];
 			// Demo and editable decks each expose only their own layouts in PowerPoint's menu.
-			if (options.showcase !== false)
+			if (opts.showcase !== false)
 				pptx.defineSlideMaster({
 					title: key,
 					background: { color: officeColor(bg) },
 					objects: masterObjects,
-					slideNumber: { x: 11.7, y: 7.06, w: 0.9, h: 0.22, fontFace: font, fontSize: 9, color: officeColor(name === 'Homepage' ? palette.text : foreground), align: 'right', margin: 0 },
+					slideNumber: {
+						x: 11.7,
+						y: 7.06,
+						w: 0.9,
+						h: 0.22,
+						fontFace: font,
+						fontSize: 9,
+						color: officeColor(name === 'Homepage' ? palette.text : foreground),
+						align: 'right',
+						margin: 0,
+					},
 				});
 			else
 				pptx.defineSlideMaster({
 					title: `${key} ${variant.role}${variant.index}`,
 					background: { color: officeColor(bg) },
-					slideNumber: { x: 11.7, y: 7.06, w: 0.9, h: 0.22, fontFace: font, fontSize: 9, color: officeColor(name === 'Homepage' ? palette.text : foreground), align: 'right', margin: 0 },
+					slideNumber: {
+						x: 11.7,
+						y: 7.06,
+						w: 0.9,
+						h: 0.22,
+						fontFace: font,
+						fontSize: 9,
+						color: officeColor(name === 'Homepage' ? palette.text : foreground),
+						align: 'right',
+						margin: 0,
+					},
 					objects: [
 						...masterObjects,
 						{
@@ -399,8 +504,40 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 								text: '',
 							},
 						},
-						...(name === 'Chart' ? [{ placeholder: { options: { name: 'Chart', type: 'chart', x: inset, y: 2.6, w: 7.55, h: 3.74 }, text: '' } }] : []),
-						...(name === 'Theorist' ? [{ placeholder: { options: { name: 'Replace sketch', type: 'pic', x: 7.45, y: 1.12, w: 5.15, h: 5.15 }, text: '' } }] : []),
+						...(name === 'Chart'
+							? [
+									{
+										placeholder: {
+											options: {
+												name: 'Chart',
+												type: 'chart',
+												x: inset,
+												y: 2.6,
+												w: 7.55,
+												h: 3.74,
+											},
+											text: '',
+										},
+									},
+								]
+							: []),
+						...(name === 'Theorist'
+							? [
+									{
+										placeholder: {
+											options: {
+												name: 'Replace sketch',
+												type: 'pic',
+												x: 7.45,
+												y: 1.12,
+												w: 5.15,
+												h: 5.15,
+											},
+											text: '',
+										},
+									},
+								]
+							: []),
 						...bodyPositions.map((position, i) => ({
 							placeholder: {
 								options: {
@@ -458,12 +595,35 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 		return item;
 	};
 	// hygiene-ignore single-use -- Keep pictureShadow as a named intermediate in the presentation builder so derived palette or layout data is evaluated once before slide mutation.
-	const pictureShadow = () => ({ type: 'outer', color: '17232B', opacity: 0.25, blur: 12, angle: 45, offset: 4 });
+	const pictureShadow = () => ({
+		type: 'outer',
+		color: '17232B',
+		opacity: 0.25,
+		blur: 12,
+		angle: 45,
+		offset: 4,
+	});
 	const card = (item: TerraSlide, title: string, body: string, x: number, y: number, w: number, h: number, style: (typeof cardStyles)[keyof typeof cardStyles]) => {
 		item.addText(
 			[
-				{ text: title, options: { fontFace: brand.fonts.body, fontSize: 20, bold: true, breakLine: true, paraSpaceAfter: 12 } },
-				{ text: body, options: { fontFace: brand.fonts.body, fontSize: 15, breakLine: false } },
+				{
+					text: title,
+					options: {
+						fontFace: brand.fonts.body,
+						fontSize: 20,
+						bold: true,
+						breakLine: true,
+						paraSpaceAfter: 12,
+					},
+				},
+				{
+					text: body,
+					options: {
+						fontFace: brand.fonts.body,
+						fontSize: 15,
+						breakLine: false,
+					},
+				},
 			],
 			{
 				x,
@@ -480,7 +640,14 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 				color: officeColor(style.text),
 				fill: { color: officeColor(style.fill) },
 				line: { color: officeColor(style.border), width: 1.2 },
-				shadow: { type: 'outer', color: '17232B', opacity: 0.17, blur: 10, angle: 45, offset: 3 },
+				shadow: {
+					type: 'outer',
+					color: '17232B',
+					opacity: 0.17,
+					blur: 10,
+					angle: 45,
+					offset: 3,
+				},
 			},
 		);
 	};
@@ -503,14 +670,41 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 			breakLine: false,
 			fit: 'shrink',
 			fill: { color: officeColor(fill) },
-			line: { color: officeColor(mix(palette.accent, palette.paper, 0.25)), width: treatment === 'glass' ? 0.8 : 0 },
-			shadow: treatment === 'glass' ? { type: 'outer', color: '17232B', opacity: 0.15, blur: 4, angle: 45, offset: 1 } : undefined,
+			line: {
+				color: officeColor(mix(palette.accent, palette.paper, 0.25)),
+				width: treatment === 'glass' ? 0.8 : 0,
+			},
+			shadow:
+				treatment === 'glass'
+					? {
+							type: 'outer',
+							color: '17232B',
+							opacity: 0.15,
+							blur: 4,
+							angle: 45,
+							offset: 1,
+						}
+					: undefined,
 		});
 		if (icon)
-			item.addImage({ path: fileURLToPath(new URL(`./assets/${icon}.svg`, import.meta.url)), x: icon === 'location' ? x + 0.1 : x + w - 0.32, y: y + 0.09, w: 0.2, h: 0.2, altText: `${icon} icon` });
+			item.addImage({
+				path: fileURLToPath(new URL(`./assets/${icon}.svg`, import.meta.url)),
+				x: icon === 'location' ? x + 0.1 : x + w - 0.32,
+				y: y + 0.09,
+				w: 0.2,
+				h: 0.2,
+				altText: `${icon} icon`,
+			});
 	};
 	const addTheoristPicture = (item: TerraSlide) =>
-		item.addImage({ path: fileURLToPath(new URL('./assets/theorist-sketch.png', import.meta.url)), x: 7.45, y: 1.12, w: 5.15, h: 5.15, altText: 'Terra Sanity sketch of philosopher John Locke' });
+		item.addImage({
+			path: fileURLToPath(new URL('./assets/theorist-sketch.png', import.meta.url)),
+			x: 7.45,
+			y: 1.12,
+			w: 5.15,
+			h: 5.15,
+			altText: 'Terra Sanity sketch of philosopher John Locke',
+		});
 	const addPosterPicture = (item: TerraSlide) =>
 		item.addImage({
 			path: fileURLToPath(new URL('./assets/propaganda-demo.jpg', import.meta.url)),
@@ -527,8 +721,8 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 			bottom = { type: 'solid', color: officeColor(palette.border), pt: 0.7 };
 		item.addTable(
 			rows.map((row, i) =>
-				row.map((value, j) => ({
-					text: value,
+				row.map((val, j) => ({
+					text: val,
 					options: {
 						fontFace: font,
 						fontSize: i ? 16 : 14,
@@ -540,7 +734,15 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 					},
 				})),
 			),
-			{ x: inset, y: 2.62, w: contentW, colW: [2.0, 3.3, 2.4, 4.19], rowH: [0.66, 0.68, 0.68, 0.68, 0.68], autoFit: false, border: [none, none, none, none] },
+			{
+				x: inset,
+				y: 2.62,
+				w: contentW,
+				colW: [2.0, 3.3, 2.4, 4.19],
+				rowH: [0.66, 0.68, 0.68, 0.68, 0.68],
+				autoFit: false,
+				border: [none, none, none, none],
+			},
 		);
 	};
 	// The component library exposes every surface treatment in six colour families.
@@ -559,7 +761,12 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 			if (treatment === 'ghost') return { fill: backdrop, border: backdrop, text: deep };
 			if (treatment === 'outline') return { fill: backdrop, border, text: deep };
 			if (treatment === 'tonal') return { fill: soft, border, text: deep };
-			if (treatment === 'glass') return { fill: mix(accent, backdrop, 0.3), border: mix(accent, backdrop, 0.55), text: deep };
+			if (treatment === 'glass')
+				return {
+					fill: mix(accent, backdrop, 0.3),
+					border: mix(accent, backdrop, 0.55),
+					text: deep,
+				};
 			return { fill: accent, border: accent, text: deep };
 		}
 		const base = scale ? light(scale, 9) : family === 'destructive' ? '#e11d48' : family === 'success' ? '#047857' : '#b45309';
@@ -568,16 +775,36 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 		const pale = scale ? light(scale, 2) : family === 'destructive' ? '#fff1f2' : family === 'success' ? '#ecfdf5' : '#fffbeb';
 		const border = scale ? light(scale, 6) : family === 'destructive' ? '#fda4af' : family === 'success' ? '#6ee7b7' : '#fcd34d';
 		if (treatment === 'ghost') return { fill: palette.paper, border: palette.paper, text: deep };
-		if (treatment === 'outline') return { fill: family === 'secondary' ? light(s, 1) : palette.paper, border, text: deep };
+		if (treatment === 'outline')
+			return {
+				fill: family === 'secondary' ? light(s, 1) : palette.paper,
+				border,
+				text: deep,
+			};
 		if (treatment === 'tonal') return { fill: pale, border, text: deep };
-		if (treatment === 'glass') return { fill: mix(base, palette.paper, 0.3), border: mix(base, palette.paper, 0.45), text: deep };
+		if (treatment === 'glass')
+			return {
+				fill: mix(base, palette.paper, 0.3),
+				border: mix(base, palette.paper, 0.45),
+				text: deep,
+			};
 		if (family === 'secondary') return { fill: light(s, 7), border: light(s, 11), text: light(s, 1) };
 		return { fill: base, border: deep, text: palette.paper };
 	};
 	const variantGallery = (item: TerraSlide, family: (typeof variantColors)[number]) => {
 		const halves = [
-			{ mode: 'light' as const, x: inset, background: palette.paper, label: palette.text },
-			{ mode: 'dark' as const, x: 6.76, background: '#111820', label: '#f5fbfb' },
+			{
+				mode: 'light' as const,
+				x: inset,
+				background: palette.paper,
+				label: palette.text,
+			},
+			{
+				mode: 'dark' as const,
+				x: 6.76,
+				background: '#111820',
+				label: '#f5fbfb',
+			},
 		];
 		for (const half of halves) {
 			shape(item, half.x - 0.12, 2.25, 5.94, 4.28, half.background);
@@ -630,7 +857,7 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 			}
 		}
 	};
-	if (options.showcase === false) {
+	if (opts.showcase === false) {
 		pptx.addSlide({ masterName: editableMaster('Cover') });
 		const homepage = pptx.addSlide({ masterName: editableMaster('Homepage') });
 		card(homepage, 'Why is philosophy important?', 'Discussion gives students a way to test ideas and explain their choices.', 7.47, 2.18, 5.13, 1.73, cardStyles['secondary-tonal']);
@@ -652,33 +879,43 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 			['Review', 'Team', 'Pending', 'Record outcome'],
 		]);
 		pptx.addSlide({ masterName: editableMaster('Process') });
-		pptx.addSlide({ masterName: editableMaster('Chart') }).addChart('bar', [{ name: 'Attendees', labels: ['1', '2', '3', '4'], values: [18, 24, 31, 38] }], {
-			x: inset,
-			y: 2.6,
-			w: 7.55,
-			h: 3.74,
-			barDir: 'col',
-			showLegend: false,
-			showTitle: false,
-			showValue: true,
-			showCatName: false,
-			valAxisHidden: true,
-			catAxisLineShow: false,
-			valGridLine: { style: 'none' },
-			catGridLine: { style: 'none' },
-			chartColors: [officeColor(palette.accent)],
-			catAxisLabelFontFace: font,
-			catAxisLabelFontSize: 14,
-			catAxisLabelColor: officeColor(palette.muted),
-			dataLabelColor: officeColor(palette.text),
-			showBorder: false,
-		});
+		pptx.addSlide({ masterName: editableMaster('Chart') }).addChart(
+			'bar',
+			[
+				{
+					name: 'Attendees',
+					labels: ['1', '2', '3', '4'],
+					values: [18, 24, 31, 38],
+				},
+			],
+			{
+				x: inset,
+				y: 2.6,
+				w: 7.55,
+				h: 3.74,
+				barDir: 'col',
+				showLegend: false,
+				showTitle: false,
+				showValue: true,
+				showCatName: false,
+				valAxisHidden: true,
+				catAxisLineShow: false,
+				valGridLine: { style: 'none' },
+				catGridLine: { style: 'none' },
+				chartColors: [officeColor(palette.accent)],
+				catAxisLabelFontFace: font,
+				catAxisLabelFontSize: 14,
+				catAxisLabelColor: officeColor(palette.muted),
+				dataLabelColor: officeColor(palette.text),
+				showBorder: false,
+			},
+		);
 		for (const family of variantColors) variantGallery(pptx.addSlide({ masterName: editableMaster('Content') }), family);
 		return pptx;
 	}
 	// The illustrative pilot runs from need, through delivery and evidence, to a decision.
 	{
-		const a = slide('Cover', options.title ?? 'Community workshop pilot', options.subtitle ?? 'An illustrative story from need to decision.');
+		const a = slide('Cover', opts.title ?? 'Community workshop pilot', opts.subtitle ?? 'An illustrative story from need to decision.');
 		text(a, 'ILLUSTRATIVE DATA  /  TERRA SYMPOSIUM', inset, 4.47, 7.2, 0.38, 11, saturatedText, { charSpacing: 1.2 });
 		text(a, 'Four sessions.\nOne testable idea.\nA clear next step.', 8.86, 2.08, 3.3, 2.5, 24, palette.text, { breakLine: true });
 	}
@@ -718,9 +955,13 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 	}
 	{
 		const a = slide('Content', 'Why run a pilot?', 'The team needed evidence before expanding the programme.');
-		text(a, 'Observed need', inset, 2.58, 5.6, 0.46, 23, palette.text, { underline: { color: officeColor(palette.text), style: 'sng' } });
+		text(a, 'Observed need', inset, 2.58, 5.6, 0.46, 23, palette.text, {
+			underline: { color: officeColor(palette.text), style: 'sng' },
+		});
 		text(a, 'Families asked for practical workshops, but attendance and project completion were untested.', inset, 3.45, 5.6, 1.45, 19);
-		text(a, 'Pilot question', 7.0, 2.58, 5.6, 0.46, 23, palette.text, { underline: { color: officeColor(palette.text), style: 'sng' } });
+		text(a, 'Pilot question', 7.0, 2.58, 5.6, 0.46, 23, palette.text, {
+			underline: { color: officeColor(palette.text), style: 'sng' },
+		});
 		text(a, 'Would a four-session format attract participants and help them finish a project?', 7.0, 3.45, 5.6, 1.45, 19);
 	}
 	{
@@ -754,29 +995,39 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 	}
 	{
 		const a = slide('Chart', 'Attendance rose each session', 'The native chart remains editable in PowerPoint.');
-		a.addChart('bar', [{ name: 'Attendees', labels: ['1', '2', '3', '4'], values: [18, 24, 31, 38] }], {
-			x: inset,
-			y: 2.6,
-			w: 7.55,
-			h: 3.74,
-			barDir: 'col',
-			showLegend: false,
-			showTitle: false,
-			showValue: true,
-			showCatName: false,
-			valAxisHidden: true,
-			catAxisLineShow: false,
-			valGridLine: { style: 'none' },
-			catGridLine: { style: 'none' },
-			chartColors: [officeColor(palette.accent)],
-			showMarker: false,
-			catAxisLabelFontFace: font,
-			catAxisLabelFontSize: 14,
-			catAxisLabelColor: officeColor(palette.muted),
-			dataLabelColor: officeColor(palette.text),
-			dataLabelFormatCode: '0',
-			showBorder: false,
-		});
+		a.addChart(
+			'bar',
+			[
+				{
+					name: 'Attendees',
+					labels: ['1', '2', '3', '4'],
+					values: [18, 24, 31, 38],
+				},
+			],
+			{
+				x: inset,
+				y: 2.6,
+				w: 7.55,
+				h: 3.74,
+				barDir: 'col',
+				showLegend: false,
+				showTitle: false,
+				showValue: true,
+				showCatName: false,
+				valAxisHidden: true,
+				catAxisLineShow: false,
+				valGridLine: { style: 'none' },
+				catGridLine: { style: 'none' },
+				chartColors: [officeColor(palette.accent)],
+				showMarker: false,
+				catAxisLabelFontFace: font,
+				catAxisLabelFontSize: 14,
+				catAxisLabelColor: officeColor(palette.muted),
+				dataLabelColor: officeColor(palette.text),
+				dataLabelFormatCode: '0',
+				showBorder: false,
+			},
+		);
 		text(a, '38 attended the final session, up from 18 at the start.', 9.22, 3.25, 3.18, 1.65, 21);
 	}
 	{
@@ -784,7 +1035,9 @@ export function createPresentationTemplate(options: PresentationTemplateOptions 
 		['Repeat the four-session format', 'Track attendance and completion again', 'Compare results before expanding'].forEach((item, i) => {
 			const y = 2.7 + i * 0.95;
 			text(a, `0${i + 1}`, inset, y, 0.7, 0.46, 17, palette.accentText);
-			text(a, item, 1.48, y, 10.6, 0.52, 22, palette.text, { underline: { color: officeColor(palette.border), style: 'sng' } });
+			text(a, item, 1.48, y, 10.6, 0.52, 22, palette.text, {
+				underline: { color: officeColor(palette.border), style: 'sng' },
+			});
 		});
 	}
 	{
@@ -848,30 +1101,57 @@ async function specializeEditablePlaceholders(fileName: string): Promise<void> {
 		zip.file(name, withoutOverlay);
 	}
 	const starterCopy: { title: string; bodies: string[] }[] = [
-		{ title: 'Presentation title', bodies: ['A clear sentence about the work.'] },
-		{ title: 'The work in one view', bodies: ['One sentence introduces the idea.'] },
-		{ title: 'An idea worth testing', bodies: ['Explain how this thinker relates to your point.'] },
-		{ title: 'Use images for immersion', bodies: ['Explain what the campaign image shows.'] },
-		{ title: '01 / A new chapter', bodies: ['The public-facing section message.'] },
-		{ title: '02 / Live demonstration', bodies: ['Introduce the demonstration.'] },
-		{ title: 'Text Hierarchy', bodies: ['An example of different text hierarchies.', 'nested-list'] },
-		{ title: 'Evidence at a glance', bodies: ['Replace the native table data.'] },
+		{
+			title: 'Presentation title',
+			bodies: ['A clear sentence about the work.'],
+		},
+		{
+			title: 'The work in one view',
+			bodies: ['One sentence introduces the idea.'],
+		},
+		{
+			title: 'An idea worth testing',
+			bodies: ['Explain how this thinker relates to your point.'],
+		},
+		{
+			title: 'Use images for immersion',
+			bodies: ['Explain what the campaign image shows.'],
+		},
+		{
+			title: '01 / A new chapter',
+			bodies: ['The public-facing section message.'],
+		},
+		{
+			title: '02 / Live demonstration',
+			bodies: ['Introduce the demonstration.'],
+		},
+		{
+			title: 'Text Hierarchy',
+			bodies: ['An example of different text hierarchies.', 'nested-list'],
+		},
+		{
+			title: 'Evidence at a glance',
+			bodies: ['Replace the native table data.'],
+		},
 		{
 			title: 'How the work moves',
 			bodies: ['Four stages, each with a distinct outcome.', 'Discover: define the need.', 'Design: choose an approach.', 'Test: check the result.', 'Share: put it to use.'],
 		},
-		{ title: 'What the data shows', bodies: ['Replace the native chart data.', 'One sentence states the takeaway.'] },
+		{
+			title: 'What the data shows',
+			bodies: ['Replace the native chart data.', 'One sentence states the takeaway.'],
+		},
 		...(['primary', 'secondary', 'gray', 'destructive', 'success', 'caution'] as const).map(family => ({
 			title: `${family[0]!.toUpperCase()}${family.slice(1)} surfaces`,
 			bodies: [`Light and dark card and badge treatments.`],
 		})),
 	];
-	const escapeXml = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-	const paragraph = (value: string) => `<a:p><a:pPr><a:buNone/></a:pPr><a:r><a:rPr lang="en-US" dirty="0"/><a:t>${escapeXml(value)}</a:t></a:r><a:endParaRPr lang="en-US"/></a:p>`;
-	const listParagraph = (value: string, level = 0) =>
-		`<a:p><a:pPr lvl="${level}" marL="${level ? 594360 : 274320}" indent="-228600"><a:lnSpc><a:spcPct val="112000"/></a:lnSpc><a:spcAft><a:spcPts val="700"/></a:spcAft><a:buChar char="•"/><a:defRPr sz="1800" u="none"><a:latin typeface="AUTHENTIC Sans 90"/></a:defRPr></a:pPr><a:r><a:rPr lang="en-US" sz="1800" u="none" dirty="0"><a:latin typeface="AUTHENTIC Sans 90"/></a:rPr><a:t>${escapeXml(value)}</a:t></a:r><a:endParaRPr lang="en-US" sz="1800" u="none"/></a:p>`;
-	const h3Paragraph = (value: string) =>
-		`<a:p><a:pPr><a:buNone/><a:defRPr sz="2000" b="1"><a:latin typeface="AUTHENTIC Sans 90"/></a:defRPr></a:pPr><a:r><a:rPr lang="en-US" sz="2000" b="1" dirty="0"><a:latin typeface="AUTHENTIC Sans 90"/></a:rPr><a:t>${escapeXml(value)}</a:t></a:r><a:endParaRPr lang="en-US" sz="2000"/></a:p>`;
+	const escapeXml = (val: string) => val.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+	const paragraph = (val: string) => `<a:p><a:pPr><a:buNone/></a:pPr><a:r><a:rPr lang="en-US" dirty="0"/><a:t>${escapeXml(val)}</a:t></a:r><a:endParaRPr lang="en-US"/></a:p>`;
+	const listParagraph = (val: string, level = 0) =>
+		`<a:p><a:pPr lvl="${level}" marL="${level ? 594360 : 274320}" indent="-228600"><a:lnSpc><a:spcPct val="112000"/></a:lnSpc><a:spcAft><a:spcPts val="700"/></a:spcAft><a:buChar char="•"/><a:defRPr sz="1800" u="none"><a:latin typeface="AUTHENTIC Sans 90"/></a:defRPr></a:pPr><a:r><a:rPr lang="en-US" sz="1800" u="none" dirty="0"><a:latin typeface="AUTHENTIC Sans 90"/></a:rPr><a:t>${escapeXml(val)}</a:t></a:r><a:endParaRPr lang="en-US" sz="1800" u="none"/></a:p>`;
+	const h3Paragraph = (val: string) =>
+		`<a:p><a:pPr><a:buNone/><a:defRPr sz="2000" b="1"><a:latin typeface="AUTHENTIC Sans 90"/></a:defRPr></a:pPr><a:r><a:rPr lang="en-US" sz="2000" b="1" dirty="0"><a:latin typeface="AUTHENTIC Sans 90"/></a:rPr><a:t>${escapeXml(val)}</a:t></a:r><a:endParaRPr lang="en-US" sz="2000"/></a:p>`;
 	for (const [index, copy] of starterCopy.entries()) {
 		const name = `ppt/slides/slide${index + 1}.xml`;
 		const file = zip.file(name);
@@ -881,17 +1161,17 @@ async function specializeEditablePlaceholders(fileName: string): Promise<void> {
 		const xml = (await file.async('string')).replace(P_SP_S_S_P_SP_G_REGEX(), shape => {
 			const type = shape.match(/<p:ph\b[^>]*\btype="(title|body)"/)?.[1];
 			if (!type) return shape;
-			const value = type === 'title' ? copy.title : copy.bodies[bodyIndex++];
-			if ((index === 7 || index >= 10) && type === 'body' && value === undefined) return '';
-			if (value === undefined) throw new Error(`Missing ${type} copy on ${name}`);
+			const val = type === 'title' ? copy.title : copy.bodies[bodyIndex++];
+			if ((index === 7 || index >= 10) && type === 'body' && val === undefined) return '';
+			if (val === undefined) throw new Error(`Missing ${type} copy on ${name}`);
 			// hygiene-ignore single-use -- Keep content as a named OOXML transformation stage so the exact input snapshot and replacement order remain explicit.
-			const content = value.startsWith('Subheading\n')
-				? '<a:p><a:pPr><a:buNone/></a:pPr><a:r><a:rPr lang="en-US" u="sng" dirty="0"/><a:t>Subheading</a:t></a:r></a:p>' + paragraph(value.split('\n')[1]!)
-				: value === 'nested-list'
+			const content = val.startsWith('Subheading\n')
+				? '<a:p><a:pPr><a:buNone/></a:pPr><a:r><a:rPr lang="en-US" u="sng" dirty="0"/><a:t>Subheading</a:t></a:r></a:p>' + paragraph(val.split('\n')[1]!)
+				: val === 'nested-list'
 					? [h3Paragraph('Prepare the next session'), listParagraph('Confirm the date and facilitator', 1), listParagraph('Invite the participants', 1), listParagraph('Review the evidence')].join('')
 					: index === 3 && type === 'title'
-						? `<a:p><a:pPr><a:buNone/></a:pPr><a:r><a:rPr lang="en-US" sz="4800" b="1" i="1" dirty="0"><a:latin typeface="Avara Bold"/></a:rPr><a:t>${escapeXml(value)}</a:t></a:r><a:endParaRPr lang="en-US"/></a:p>`
-						: paragraph(value);
+						? `<a:p><a:pPr><a:buNone/></a:pPr><a:r><a:rPr lang="en-US" sz="4800" b="1" i="1" dirty="0"><a:latin typeface="Avara Bold"/></a:rPr><a:t>${escapeXml(val)}</a:t></a:r><a:endParaRPr lang="en-US"/></a:p>`
+						: paragraph(val);
 			// hygiene-ignore single-use -- Keep label as a named OOXML transformation stage so the exact input snapshot and replacement order remain explicit.
 			const label = type === 'title' ? 'Slide title' : `Content ${bodyIndex}`;
 			let result = shape.replace(/(<p:cNvPr\b[^>]*\bname=")[^"]*(")/, `$1${label}$2`).replace(/<a:p>[\s\S]*?<\/a:p>/, content);
@@ -955,12 +1235,12 @@ async function roundGraphicPictures(fileName: string): Promise<void> {
  * Applies a generated Terra palette to the OOXML theme of a PptxGenJS deck.
  *
  * @param presentationPath - Path to the `.pptx` file whose theme will be updated.
- * @param brandOrOptions - Existing brand or options used to generate one.
+ * @param brandOrOpts - Existing brand or options used to generate one.
  *
  * @return Resolves after the theme palette and package content types are finalized.
  */
-export async function applyPresentationBrand(presentationPath: string, brandOrOptions: TerraDocumentBrand | TerraDocumentBrandOptions = {}): Promise<void> {
-	await finalizePresentation(presentationPath, 'scales' in brandOrOptions ? brandOrOptions : createDocumentBrand(brandOrOptions));
+export async function applyPresentationBrand(presentationPath: string, brandOrOpts: TerraDocumentBrand | TerraDocumentBrandOptions = {}): Promise<void> {
+	await finalizePresentation(presentationPath, 'scales' in brandOrOpts ? brandOrOpts : createDocumentBrand(brandOrOpts));
 }
 
 /**
@@ -1071,9 +1351,9 @@ async function finalizePresentation(presentationPath: string, brand: TerraDocume
 		hlink: brand.colors.primary,
 		folHlink: brand.colors.secondary,
 	};
-	for (const [name, value] of Object.entries(scheme)) {
+	for (const [name, val] of Object.entries(scheme)) {
 		// hygiene-ignore single-use -- Keep replacement as a named OOXML transformation step so the source snapshot, validation, and replacement sequence stay in their current order.
-		const replacement = '<a:' + name + '><a:srgbClr val="' + officeColor(value) + '"/></a:' + name + '>';
+		const replacement = '<a:' + name + '><a:srgbClr val="' + officeColor(val) + '"/></a:' + name + '>';
 		const pattern = new RegExp('<a:' + name + '>[\\s\\S]*?<\\/a:' + name + '>');
 		if (!pattern.test(themeXml)) throw new Error('The generated presentation theme is missing ' + name + '.');
 		themeXml = themeXml.replace(pattern, replacement);
@@ -1094,10 +1374,11 @@ async function finalizePresentation(presentationPath: string, brand: TerraDocume
 /**
  * Escapes XML-sensitive characters in text content.
  *
- * @param value - Text to escape.
+ * @param val - Text to escape.
  *
  * @return The value with XML entities substituted for reserved characters.
  */
-function escapeXml(value: string): string {
-	return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
+function escapeXml(val: string): string {
+	return val.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 }
+export type { PresentationTemplateOptions } from '../lib/types.js';

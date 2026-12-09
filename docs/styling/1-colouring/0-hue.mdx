@@ -33,7 +33,7 @@ These are variants of the **same hue-generated palette**, not saturation setting
 `colors(hue)` returns a tuple containing accent and gray scales. Each scale has twelve light values and twelve dark values. Passing `null` generates grayscale scales. Hue values are degrees.
 
 ```ts
-import { colors } from '@terra-symposium/styling';
+import { colors } from "@terra-symposium/styling";
 
 const [accent, gray] = colors(220);
 const lightAccent = accent.light;
@@ -46,27 +46,42 @@ const darkAccent = accent.dark;
 
 `applyHue(hue)` applies the generated palette to the document. Pass an element to scope the variables to that part of the page.
 
+For server-rendered pages, use `hueStyle(hue)` to place both palettes on the initial HTML. The shared global stylesheet selects the light or dark semantic tokens before client code runs, avoiding a default-color first paint while the page hydrates.
+
 ```tsx
-import { useEffect, useRef } from 'react';
-import { applyHue } from '@terra-symposium/styling';
+import { useEffect, useRef } from "react";
+import { applyHue } from "@terra-symposium/styling";
 
 function ThemePreview() {
-	const preview = useRef<HTMLDivElement>(null);
+  const preview = useRef<HTMLDivElement>(null);
 
-	useEffect(() => {
-		if (preview.current) applyHue(220, preview.current);
-	}, []);
+  useEffect(() => {
+    if (preview.current) applyHue(220, preview.current);
+  }, []);
 
-	return <div ref={preview}>The scoped primary, secondary, and gray palette</div>;
+  return (
+    <div ref={preview}>The scoped primary, secondary, and gray palette</div>
+  );
 }
 ```
 
 The active light or dark scale follows the nearest explicit `.dark` or `.light` class, then the document theme class, then the operating-system preference. Applying a hue dispatches a `docs:hue-change` event on the document for consumers that need to refresh derived values.
 
+```astro
+---
+import { hueStyle } from "@terra-symposium/styling";
+
+const hue = 220;
+---
+
+<main style={hueStyle(hue)}>The page starts with its calibrated hue.</main>
+```
+
 ### Helpers
 
 - `isDarkMode(scope?)` reports the active theme using the same scoped and system preference rules.
 - `getHue(title, hue?)` returns the provided hue or a stable hue derived from a title.
+- `hueStyle(hue)` creates both palettes for server-rendered HTML; `global.css` selects the active semantic tokens.
 - `flattenColors(name, scale, prefix?)` creates a flat map from a light/dark color scale.
 
 The generated UI stylesheet provides the package defaults. Use `applyHue` when an application needs a different accent palette at runtime.
@@ -79,6 +94,6 @@ The presentation content slide uses roles from one generated hue. Every build ma
 
 ## Interactive sampler
 
-import { HueDemo } from '../../../src/lib/hue-demo.tsx';
+import { HueDemo } from "../../../src/lib/hue-demo.tsx";
 
 <HueDemo client:load />

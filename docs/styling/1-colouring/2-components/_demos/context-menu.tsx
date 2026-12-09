@@ -1,12 +1,21 @@
 /**
  * docs/styling/1-colouring/2-components/_demos/context-menu.tsx
+ * Shows the context menu component in the shared Styling gallery.
  */
+
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
-import * as React from 'react';
-import * as UI from '../../../../../src/components/ui/index.js';
+// COMPONENTS
+import * as React from "react";
+
+// DATA
+import * as UI from "../../../../../src/components/ui/index.js";
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
 
 /**
  * Renders the context menu component example.
@@ -14,15 +23,17 @@ import * as UI from '../../../../../src/components/ui/index.js';
  * @return Renders the example and returns its React element.
  */
 export default function Demo(): React.JSX.Element {
-	return (
-		<UI.ContextMenu>
-			<UI.ContextMenuTrigger className='rounded border p-3'>Right click here</UI.ContextMenuTrigger>
-			<UI.ContextMenuContent>
-				<UI.ContextMenuItem>Copy</UI.ContextMenuItem>
-			</UI.ContextMenuContent>
-		</UI.ContextMenu>
-	);
+  return (
+    <UI.CtxMenu>
+      <UI.CtxMenuTrigger className="rounded border p-3">
+        Right click here
+      </UI.CtxMenuTrigger>
+      <UI.CtxMenuContent>
+        <UI.CtxMenuItem>Copy</UI.CtxMenuItem>
+      </UI.CtxMenuContent>
+    </UI.CtxMenu>
+  );
 }
 
 export const exampleCode =
-	"import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem } from '@terra-symposium/styling/ui';\n\n<ContextMenu><ContextMenuTrigger className='rounded border p-3'>Right click here</ContextMenuTrigger><ContextMenuContent><ContextMenuItem>Copy</ContextMenuItem></ContextMenuContent></ContextMenu>";
+  "import { CtxMenu, CtxMenuTrigger, CtxMenuContent, CtxMenuItem } from '@terra-symposium/styling/ui';\n\n<CtxMenu><CtxMenuTrigger className='rounded border p-3'>Right click here</CtxMenuTrigger><CtxMenuContent><CtxMenuItem>Copy</CtxMenuItem></CtxMenuContent></CtxMenu>";

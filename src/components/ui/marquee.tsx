@@ -1,48 +1,30 @@
 /**
  * src/components/ui/marquee.tsx
+ * Provides accessible marquee and scrolling message components.
  */
+
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
-/**
- * Scrolling marquee text component.
- */
-
+// API
+/** Scrolling marquee text component. */
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { ElementType, KeyboardEvent, PointerEvent, ReactNode } from 'react';
 import { cn } from '../../lib/cn.js';
+
+// TYPES
+import type { KeyboardEvent, PointerEvent, ReactNode } from 'react';
+import type { MarqueeProps } from '../../lib/types.js';
+
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
 
 const SPEEDS = [0.86, 1.08, 0.93, 1.17, 0.98, 1.12, 0.9, 1.04];
 
-/**
- * Configuration for repeated text, animation, interaction, and responsive row layout.
- */
-export type MarqueeProps = {
-	reverse?: boolean;
-	alternate?: boolean;
-	duration?: number;
-	delay?: number;
-	ease?: string | true;
-	pauseOnHover?: boolean;
-	pauseOnClick?: boolean;
-	className?: string;
-	rowClassName?: string;
-	size?: 'sm' | 'lg';
-	as?: ElementType;
-	terms?: string[];
-	separator?: string;
-	rows?: number;
-	fit?: boolean;
-	/**
-	 * Wait to show the marquee until its responsive layout is measured.
-	 */
-	measureBeforeShow?: boolean;
-	/**
-	 * Give each row a random starting offset that stays fixed as it resizes.
-	 */
-	randomizeDelay?: boolean;
-};
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
 
 /**
  * Repeats text in animated rows, with optional pointer pause and auto sizing.
@@ -66,6 +48,9 @@ export type MarqueeProps = {
  * @param randomizeDelay - Gives each row a stable randomized animation offset.
  *
  * @return A marquee that repeats the supplied terms across animated rows.
+ * @docsId marquee
+ * @docsUseWhen Use sparingly and allow pointer or keyboard users to pause motion.
+ * @docsDont Avoid an unpausable continuously scrolling animation; use Marquee for its shared styling and behavior.
  */
 export function Marquee({
 	reverse = false,
@@ -103,9 +88,7 @@ export function Marquee({
 	function setupLayoutEffect(): (() => void) | undefined {
 		if (!root.current) return;
 		const node = root.current;
-		/**
-		 * Recalculates the number of rows, repeated terms, and stable offsets.
-		 */
+		/** Recalculates the number of rows, repeated terms, and stable offsets. */
 		function updateLayout(): void {
 			let containerHeight = node.clientHeight;
 			for (let ancestor = node.parentElement; ancestor; ancestor = ancestor.parentElement) {
@@ -136,16 +119,12 @@ export function Marquee({
 			setMeasured(true);
 		}
 		// hygiene-ignore single-use -- Keep updateOnNextFrame as a named declaration so its authored TSDoc stays attached. TSDoc: Runs one post-paint measurement if this effect has not been cleaned up.
-		/**
-		 * Runs one post-paint measurement if this effect has not been cleaned up.
-		 */
+		/** Runs one post-paint measurement if this effect has not been cleaned up. */
 		function updateOnNextFrame(): void {
 			if (active) updateLayout();
 		}
 		// hygiene-ignore single-use -- Keep cleanupLayoutEffect as a named declaration so its authored TSDoc stays attached. TSDoc: Disconnects the resize observer and listeners for this component instance.
-		/**
-		 * Disconnects the resize observer and listeners for this component instance.
-		 */
+		/** Disconnects the resize observer and listeners for this component instance. */
 		function cleanupLayoutEffect(): void {
 			active = false;
 			resize.disconnect();
@@ -169,7 +148,7 @@ export function Marquee({
 	 * @return One separator-joined term ordering for every visible row.
 	 */
 	function createRowTerms(): string[] {
-		const rowValues: string[] = [];
+		const rowVals: string[] = [];
 		for (let index = 0; index < count; index++) {
 			const shuffled = [...terms];
 			let state = (index + 1) * 0x9e3779b1;
@@ -178,60 +157,52 @@ export function Marquee({
 				const k = (state >>> 0) % (j + 1);
 				[shuffled[j], shuffled[k]] = [shuffled[k], shuffled[j]];
 			}
-			rowValues.push(shuffled.join(separator));
+			rowVals.push(shuffled.join(separator));
 		}
-		return rowValues;
+		return rowVals;
 	}
 	// hygiene-ignore single-use -- Keep row text memoized at this hook position so rerenders preserve shuffled terms.
 	const rowTerms = useMemo(createRowTerms, [count, separator, terms]);
 
 	// hygiene-ignore single-use -- Keep holdRow as a named React event handler so pointer capture and held-row updates remain one ordered pointer event boundary.
-	/**
-	 * Holds the selected row while its pointer is pressed.
-	 */
-	function holdRow(event: PointerEvent<HTMLDivElement>, index: number): void {
+	/** Holds the selected row while its pointer is pressed. */
+	function holdRow(event: PointerEvent<HTMLDivElement>, i: number): void {
 		if (!pauseOnClick || (event.pointerType === 'mouse' && event.button !== 0)) return;
 		event.currentTarget.setPointerCapture(event.pointerId);
-		setHeldRow(index);
+		setHeldRow(i);
 	}
 
-	/**
-	 * Releases a row after its pointer is lifted or cancelled.
-	 */
-	function releaseRow(index: number): void {
-		setHeldRow(current => (current === index ? null : current));
+	/** Releases a row after its pointer is lifted or cancelled. */
+	function releaseRow(i: number): void {
+		setHeldRow(curr => (curr === i ? null : curr));
 	}
 
 	// hygiene-ignore single-use -- Keep holdRowWithKeyboard as a named React event handler so key filtering, default prevention, and held-row updates remain one ordered keyboard event boundary.
-	/**
-	 * Holds a focused row while Enter or Space is down.
-	 */
-	function holdRowWithKeyboard(event: KeyboardEvent<HTMLDivElement>, index: number): void {
+	/** Holds a focused row while Enter or Space is down. */
+	function holdRowWithKeyboard(event: KeyboardEvent<HTMLDivElement>, i: number): void {
 		if (!pauseOnClick || (event.key !== 'Enter' && event.key !== ' ')) return;
 		event.preventDefault();
-		setHeldRow(index);
+		setHeldRow(i);
 	}
 
 	// hygiene-ignore single-use -- Keep releaseRowWithKeyboard as a named React event handler so key filtering, default prevention, and held-row release remain one ordered keyboard event boundary.
-	/**
-	 * Releases a focused row when Enter or Space is lifted.
-	 */
-	function releaseRowWithKeyboard(event: KeyboardEvent<HTMLDivElement>, index: number): void {
+	/** Releases a focused row when Enter or Space is lifted. */
+	function releaseRowWithKeyboard(event: KeyboardEvent<HTMLDivElement>, i: number): void {
 		if (event.key !== 'Enter' && event.key !== ' ') return;
 		event.preventDefault();
-		releaseRow(index);
+		releaseRow(i);
 	}
 
 	/**
 	 * Renders one animated track and its repeated term copies.
 	 *
 	 * @param joinedTerms - Separator-joined terms displayed along this track.
-	 * @param index - Zero-based row position used to calculate motion and direction.
+	 * @param i - Zero-based row position used to calculate motion and direction.
 	 *
 	 * @return The animated track for one visible marquee row.
 	 */
-	function renderRow(joinedTerms: string, index: number): React.JSX.Element {
-		const speed = Math.round(duration * itemsPerSet * SPEEDS[index % SPEEDS.length]);
+	function renderRow(joinedTerms: string, i: number): React.JSX.Element {
+		const speed = Math.round(duration * itemsPerSet * SPEEDS[i % SPEEDS.length]);
 		const copies: ReactNode[] = [];
 		for (let copy = 0; copy < itemsPerSet * 2; copy++) {
 			copies.push(
@@ -246,7 +217,7 @@ export function Marquee({
 		}
 		return (
 			<div
-				key={index}
+				key={i}
 				className={cn(
 					'group relative shrink-0 select-none overflow-x-clip',
 					size === 'lg' ? 'mb-4 text-4xl font-bold leading-normal' : 'mb-0 text-sm font-semibold leading-tight tracking-tight sm:text-base',
@@ -255,27 +226,27 @@ export function Marquee({
 				)}
 				role={pauseOnClick ? 'button' : undefined}
 				tabIndex={pauseOnClick ? 0 : undefined}
-				aria-label={pauseOnClick ? `Hold to pause marquee row ${index + 1}` : undefined}
-				aria-pressed={pauseOnClick ? heldRow === index : undefined}
+				aria-label={pauseOnClick ? `Hold to pause marquee row ${i + 1}` : undefined}
+				aria-pressed={pauseOnClick ? heldRow === i : undefined}
 				aria-hidden={pauseOnClick ? undefined : true}
-				onPointerDown={event => holdRow(event, index)}
-				onPointerUp={() => releaseRow(index)}
-				onPointerCancel={() => releaseRow(index)}
-				onLostPointerCapture={() => releaseRow(index)}
-				onKeyDown={event => holdRowWithKeyboard(event, index)}
-				onKeyUp={event => releaseRowWithKeyboard(event, index)}
-				onBlur={() => releaseRow(index)}
+				onPointerDown={event => holdRow(event, i)}
+				onPointerUp={() => releaseRow(i)}
+				onPointerCancel={() => releaseRow(i)}
+				onLostPointerCapture={() => releaseRow(i)}
+				onKeyDown={event => holdRowWithKeyboard(event, i)}
+				onKeyUp={event => releaseRowWithKeyboard(event, i)}
+				onBlur={() => releaseRow(i)}
 			>
 				<span
 					className={cn(
 						pauseOnHover && 'group-hover:[animation-play-state:paused]',
-						reverse !== (alternate && index % 2 === 1) && '[animation-direction:reverse]',
+						reverse !== (alternate && i % 2 === 1) && '[animation-direction:reverse]',
 						'inline-flex whitespace-nowrap [will-change:transform] motion-reduce:[animation-play-state:paused]',
 					)}
 					data-marquee-track='true'
 					style={{
-						animation: `styling-marquee-slide ${speed}ms ${delay - (randomizeDelay ? (randomOffsets[index] ?? 0) : (((index * 37) % 100) * speed) / 100)}ms ${ease === true ? 'cubic-bezier(0.46,0.03,0.52,0.96)' : ease} infinite`,
-						animationPlayState: heldRow === index ? 'paused' : undefined,
+						animation: `styling-marquee-slide ${speed}ms ${delay - (randomizeDelay ? (randomOffsets[i] ?? 0) : (((i * 37) % 100) * speed) / 100)}ms ${ease === true ? 'cubic-bezier(0.46,0.03,0.52,0.96)' : ease} infinite`,
+						animationPlayState: heldRow === i ? 'paused' : undefined,
 					}}
 				>
 					{copies}
@@ -296,3 +267,4 @@ export function Marquee({
 		</div>
 	);
 }
+export type { MarqueeProps } from '../../lib/types.js';

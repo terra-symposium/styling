@@ -10,7 +10,7 @@ IMPORTS
 // API
 import { cn } from '../../lib/cn.js';
 import { useFormStatus } from 'react-dom';
-import { useOptionalFormContext } from './form.js';
+import { useOptionalFormCtx } from './form.js';
 
 // COMPONENTS
 import * as React from 'react';
@@ -21,12 +21,14 @@ import { Spinner } from './spinner.js';
 import { ACTION_VARIANTS } from './variants.js';
 
 // TYPES
-import type { ButtonSize, ButtonVariant, UiButtonButtonProps as ButtonProps } from './types.js';
+import type { UiButtonButtonProps as ButtonProps } from './types.js';
+import type { ButtonLinkProps } from '../../lib/types.js';
 
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
 
+// @terra-test-source styling.components.ui.button.render
 // hygiene-ignore single-use -- Keep ButtonRender as a named React component to preserve its identity. TSDoc: Renders the primary button with form, loading, and menu-trigger states.
 /**
  * Renders the primary button with form, loading, and menu-trigger states.
@@ -42,7 +44,7 @@ function ButtonRender(buttonProps: ButtonProps, ref: React.ForwardedRef<HTMLButt
 	// hygiene-ignore single-use -- Keep the form-status hook at this unconditional position before loading-state derivation.
 	const formStatus = useFormStatus();
 	// hygiene-ignore single-use -- Keep the optional-form hook at this unconditional position after form status.
-	const form = useOptionalFormContext();
+	const form = useOptionalFormCtx();
 	const isLoading = loading || formStatus.pending || Boolean(form?.formState.isSubmitting);
 	const iconOnly = size === 'icon' || size === 'icon-xs' || size === 'icon-sm' || size === 'icon-lg';
 	const slottedChild = asChild && React.isValidElement(children) ? React.Children.only(children) : null;
@@ -82,16 +84,7 @@ function ButtonRender(buttonProps: ButtonProps, ref: React.ForwardedRef<HTMLButt
 }
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(ButtonRender);
 
-/**
- * Attributes and variant choices for an anchor styled to match buttons.
- * The anchor defaults to the underline treatment.
- */
-type ButtonLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
-	variant?: ButtonVariant;
-	size?: ButtonSize;
-	controlEnvironment?: 'selected' | 'available';
-};
-
+// @terra-test-source styling.components.ui.button.link
 // hygiene-ignore single-use -- Keep ButtonLinkRender as a named React component to preserve its identity. TSDoc: Renders an anchor using button variants and optional selected-state treatment.
 /**
  * Renders an anchor using button variants and optional selected-state treatment.
@@ -126,4 +119,9 @@ function ButtonLinkRender(linkProps: ButtonLinkProps, ref: React.ForwardedRef<HT
 const ButtonLink = React.forwardRef<HTMLAnchorElement, ButtonLinkProps>(ButtonLinkRender);
 Button.displayName = 'Button';
 ButtonLink.displayName = 'ButtonLink';
+/**
+ * @docsId button
+ * @docsUseWhen Use the shared variants, focus treatment, loading, and disabled states for UI actions.
+ * @docsDont Avoid a raw <button> with utility classes; use Button for its shared styling and behavior.
+ */
 export { Button, ButtonLink };

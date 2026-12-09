@@ -15,18 +15,15 @@ import * as React from 'react';
 import { CircleSolid as DotIcon } from '@carbon/icons-react';
 import { OTPInput, OTPInputContext } from 'input-otp';
 
+// TYPES
+import type { InputOTPProps } from '../../lib/types.js';
+
 /*//////////////////////////////////////////////////
-COMPONENTS
+RENDERERS
 //////////////////////////////////////////////////*/
 
-/**
- * OTP input props with an optional class hook for its container.
- */
-type InputOTPProps = React.ComponentPropsWithoutRef<typeof OTPInput> & {
-	containerClassName?: string;
-};
-
 // hygiene-ignore single-use -- Keep renderInputOTP as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the one-time-password input with a shared container layout.
+// @terra-test-source styling.components.ui.input-otp.root
 /**
  * Renders the one-time-password input with a shared container layout.
  *
@@ -46,11 +43,10 @@ function renderInputOTP(otpProps: InputOTPProps, ref: React.ForwardedRef<React.E
 		/>
 	);
 }
-/**
- * Root OTP input component for entering one-time passwords.
- */
+/** Root OTP input component for entering one-time passwords. */
 const InputOTP = React.forwardRef<React.ElementRef<typeof OTPInput>, InputOTPProps>(renderInputOTP);
 
+// @terra-test-source styling.components.ui.input-otp.group
 // hygiene-ignore single-use -- Keep renderInputOTPGroup as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the container for a related group of OTP character slots.
 /**
  * Renders the container for a related group of OTP character slots.
@@ -67,6 +63,7 @@ function renderInputOTPGroup(groupProps: React.ComponentPropsWithoutRef<'div'>, 
 
 const InputOTPGroup = React.forwardRef<React.ElementRef<'div'>, React.ComponentPropsWithoutRef<'div'>>(renderInputOTPGroup);
 
+// @terra-test-source styling.components.ui.input-otp.slot
 // hygiene-ignore single-use -- Keep renderInputOTPSlot as a named declaration so its authored TSDoc stays attached. TSDoc: Renders one OTP character and the active fake caret when present.
 /**
  * Renders one OTP character and the active fake caret when present.
@@ -101,6 +98,7 @@ function renderInputOTPSlot(slotProps: React.ComponentPropsWithoutRef<'div'> & {
 
 const InputOTPSlot = React.forwardRef<React.ElementRef<'div'>, React.ComponentPropsWithoutRef<'div'> & { index: number }>(renderInputOTPSlot);
 
+// @terra-test-source styling.components.ui.input-otp.separator
 // hygiene-ignore single-use -- Keep renderInputOTPSeparator as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the decorative divider between OTP slot groups.
 /**
  * Renders the decorative divider between OTP slot groups.
@@ -122,4 +120,9 @@ const InputOTPSeparator = Object.assign(React.forwardRef<React.ElementRef<'div'>
 InputOTP.displayName = 'InputOTP';
 InputOTPGroup.displayName = 'InputOTPGroup';
 InputOTPSlot.displayName = 'InputOTPSlot';
+/**
+ * @docsId input-otp
+ * @docsUseWhen Set the expected code length and give the input an accessible name.
+ * @docsDont Avoid separate digit inputs synchronized by hand; use InputOTP for its shared styling and behavior.
+ */
 export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator };

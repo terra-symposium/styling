@@ -21,20 +21,25 @@ import { OVERLAY_MOTION_VARIANTS, OVERLAY_SURFACE_VARIANTS, RADIX_SIDE_POSITION_
 
 // TYPES
 import type { UiSize } from './types.js';
-import type { VariantProps } from 'class-variance-authority';
+import type { TooltipContentProps } from '../../lib/types.js';
 
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
 
 const TooltipProvider = TooltipPrimitive.Provider;
+/**
+ * @docsId tooltip
+ * @docsUseWhen Keep essential instructions visible elsewhere; the tooltip supplements its trigger.
+ * @docsDont Avoid a custom hover-only popup; use TooltipProvider for its shared styling and behavior.
+ */
 const Tooltip = TooltipPrimitive.Root;
 const TooltipTrigger = TooltipPrimitive.Trigger;
 const TooltipPortal = createTerraPortal(TooltipPrimitive.Portal);
 
 TooltipProvider.displayName = TooltipPrimitive.Provider.displayName;
 TooltipTrigger.displayName = TooltipPrimitive.Trigger.displayName;
-const tooltipVariants = cva(
+export const tooltipVariants = cva(
 	cn(
 		'relative z-50 origin-[--radix-tooltip-content-transform-origin] rounded-md border',
 		TEXT_VARIANTS({ size: 'sm' }),
@@ -56,11 +61,8 @@ const tooltipVariants = cva(
 		defaultVariants: { size: 'default' },
 	},
 );
-/**
- * Radix tooltip content props with the shared visual size variant.
- */
-type TooltipContentProps = React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content> & VariantProps<typeof tooltipVariants>;
 
+// @terra-test-source styling.components.ui.tooltip.content
 // hygiene-ignore single-use -- Keep renderTooltipContent as a named declaration so its authored TSDoc stays attached. TSDoc: Renders tooltip content, its trigger-relative placement, and the arrow.
 /**
  * Renders tooltip content, its trigger-relative placement, and the arrow.
@@ -93,6 +95,7 @@ function renderTooltipContent(tooltipProps: TooltipContentProps, ref: React.Forw
 const TooltipContent = React.forwardRef<React.ElementRef<typeof TooltipPrimitive.Content>, TooltipContentProps>(renderTooltipContent);
 TooltipContent.displayName = 'TooltipContent';
 
+// @terra-test-source styling.components.ui.tooltip.text
 /**
  * Renders the text tooltip component.
  *
@@ -146,6 +149,7 @@ export default function TextTooltip({
 	);
 }
 
+// @terra-test-source styling.components.ui.tooltip.arrow
 /**
  * Renders the arrow component.
  *

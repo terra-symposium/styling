@@ -1,11 +1,53 @@
 {
-	"version": 1,
-	"suites": [
-		{
-			"name": "unit",
-			"command": "pnpm",
-			"args": ["test"],
-			"owns": ["tests/**"]
-		}
-	]
+  "version": 1,
+  "coverage": "config/test-coverage.json",
+  "suites": [
+    {
+      "name": "ui",
+      "command": "pnpm",
+      "args": ["run", "test:ui"],
+      "owns": [
+        "tests/ui/*.test.ts",
+        "tests/ui/*.test.tsx"
+      ]
+    },
+    {
+      "name": "theme",
+      "command": "pnpm",
+      "args": ["run", "test:theme"],
+      "owns": ["tests/theme/*.test.ts"]
+    },
+    {
+      "name": "documents",
+      "command": "pnpm",
+      "args": ["run", "test:documents"],
+      "owns": ["tests/documents/*.test.ts"]
+    },
+    {
+      "name": "package",
+      "command": "pnpm",
+      "args": ["run", "test:package"],
+      "owns": ["tests/package/*.test.ts", "tests/ui/types.contract.ts"]
+    },
+    {
+      "name": "tooling",
+      "command": "pnpm",
+      "args": ["run", "test:tooling"],
+      "owns": ["tests/tooling/*.test.mjs", "tests/tooling/*.test.ts"]
+    },
+    {
+      "name": "browser",
+      "command": "pnpm",
+      "args": ["run", "test:browser:run"],
+      "domain": "theme",
+      "owns": ["tests/theme/*.spec.ts"]
+    },
+    {
+      "name": "browser-ui",
+      "command": "pnpm",
+      "args": ["run", "test:browser:ui"],
+      "domain": "ui",
+      "owns": ["tests/ui/*.spec.ts"]
+    }
+  ]
 }

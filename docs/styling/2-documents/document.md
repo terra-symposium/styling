@@ -12,10 +12,13 @@ description: Create and edit a Terra Word document.
 ## Create
 
 ```ts
-import { writeWordTemplate } from '@terra-symposium/styling/documents';
+import { writeWordTemplate } from "@terra-symposium/styling/documents";
 
-await writeWordTemplate('invoice.docx', { title: 'Invoice' });
-await writeWordTemplate('style-example.docx', { title: 'Invoice', showcase: true });
+await writeWordTemplate("invoice.docx", { title: "Invoice" });
+await writeWordTemplate("style-example.docx", {
+  title: "Invoice",
+  showcase: true,
+});
 ```
 
 ## Preview
@@ -24,13 +27,13 @@ Open each editable Word type to inspect its template. Replace the invoice placeh
 
 ===[Invoice]
 
-![Word invoice with recipient, line items and payment placeholders](/_docs/assets/styling/2-documents/assets/document-invoice.png 'Invoice')
+![Word invoice with recipient, line items and payment placeholders](/_docs/assets/styling/2-documents/assets/document-invoice.png "Invoice")
 
 ===
 
 ===[Word styles]
 
-![Word style example with headings, lists and tables](/_docs/assets/styling/2-documents/assets/document-style-guide.png 'Word styles')
+![Word style example with headings, lists and tables](/_docs/assets/styling/2-documents/assets/document-style-guide.png "Word styles")
 
 ===
 
@@ -39,9 +42,11 @@ Open each editable Word type to inspect its template. Replace the invoice placeh
 Pass a fixed `hue`, `hue: null` for grayscale, or `brand.logo: false` when creating the file. Replace exact text runs without changing the remaining document structure:
 
 ```ts
-import { editWordTemplate } from '@terra-symposium/styling/documents';
+import { editWordTemplate } from "@terra-symposium/styling/documents";
 
-await editWordTemplate('invoice.docx', 'invoice-final.docx', { Invoice: 'Project invoice' });
+await editWordTemplate("invoice.docx", "invoice-final.docx", {
+  Invoice: "Project invoice",
+});
 ```
 
 See the [document guide](https://github.com/Terra-Symposium/styling/blob/development/src/documents/GUIDE.md) for all brand options and editing details.

@@ -1,5 +1,27 @@
 # @terra-symposium/styling
 
+## 0.4.0
+
+### Minor Changes
+
+- 76c3cbc: Rename destructive menu styling from the intent prop to the variant prop.
+- b335da7: Add a reusable, copyable CodeBlock UI component with optional line numbers and wrapping.
+
+### Patch Changes
+
+- 67085d5: Add server-rendered hue styles and select the matching light or dark semantic palette before client hydration.
+
+## 0.3.0
+
+### Minor Changes
+
+- Export shared Fieldset and Legend components for consistently styled semantic form groups.
+
+### Patch Changes
+
+- b15c48d: Align primary tonal buttons and surfaces with the palette by using `primary-2` backgrounds and `primary-3` hover backgrounds.
+- dcc9e1b: Export shared brand components for the Media Kit and documentation.
+
 ## 0.2.0
 
 ### Minor Changes

@@ -1,15 +1,28 @@
 /**
  * src/lib/hue-demo.tsx
+ * Renders the interactive hue and theme demonstration.
  */
+
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
+// API
+import { applyHue, colors, invert } from './hue.js';
+
+// COMPONENTS
 import * as React from 'react';
 import { Copy, Moon, Sun } from '@carbon/icons-react';
-import { applyHue, colors, invert } from './hue.js';
 import { Button, Label, Slider, Switch } from '../components/ui/index.js';
+
+// TYPES
 import type { ColorGenOpts } from './types.js';
+import type { HueDemoPreviewProps, HueDemoProps } from './types.js';
+
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
 const GRID_GAP_2_CLASS = 'grid gap-2';
 const FONT_MEDIUM_TEXT_PRIMARY_12_CLASS = 'font-medium text-primary-12';
 
@@ -21,22 +34,10 @@ export const DEFAULT_HUE_DEMO_OPTS: Required<ColorGenOpts> = {
 	hoverLightnessShift: 0.03,
 	hoverChromaMultiplier: 0.93,
 };
-/**
- * Required color-generation settings used by the hue demo.
- */
-export type HueDemoOptions = Required<ColorGenOpts>;
 
-/**
- * Properties for rendering the generated palette without its controls.
- */
-export type HueDemoPreviewProps = {
-	hue: number;
-	appearance?: 'light' | 'dark';
-	generatorOpts?: Required<ColorGenOpts>;
-	showGeneratorConstants?: boolean;
-	compact?: boolean;
-	className?: string;
-};
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
 
 /**
  * The Website palette preview, shared with the Styling documentation. Controls belong outside this preview.
@@ -97,7 +98,7 @@ export function HueDemoPreview({
 						return (
 							<Button
 								key={key}
-								type='button'
+
 								variant='primary-ghost'
 								size='sm'
 								className='h-auto min-w-0 w-full flex-col items-stretch gap-1 rounded-md p-1 text-left font-normal'
@@ -152,11 +153,6 @@ export function HueDemoPreview({
 }
 
 /**
- * Optional controlled value, callback, and layout settings for the standalone hue demo.
- */
-export type HueDemoProps = { hue?: number; onHueChange?: (hue: number) => void; compact?: boolean; className?: string };
-
-/**
  * Standalone docs demo: palette preview followed by its controls. The hue themes the whole page.
  *
  * @param controlledHue Optional controlled hue value.
@@ -178,8 +174,8 @@ export function HueDemo({ hue: controlledHue, onHueChange, compact = false, clas
 	}, [hue]);
 
 	// hygiene-ignore single-use -- Keep hue clamping and controlled/uncontrolled updates together as the Slider callback boundary.
-	function setHue(value: number): void {
-		const next = Math.max(0, Math.min(360, value));
+	function setHue(val: number): void {
+		const next = Math.max(0, Math.min(360, val));
 		if (controlledHue === undefined) setLocalHue(next);
 		onHueChange?.(next);
 	}
@@ -191,15 +187,7 @@ export function HueDemo({ hue: controlledHue, onHueChange, compact = false, clas
 					<span>{label}</span>
 					<span>{opts[key].toFixed(key === 'accentChroma' ? 3 : 2)}</span>
 				</Label>
-				<Slider
-					id={`hue-demo-${key}`}
-					aria-label={label}
-					min={min}
-					max={max}
-					step={step}
-					value={[opts[key]]}
-					onValueChange={values => setOpts(current => ({ ...current, [key]: values[0] ?? current[key] }))}
-				/>
+				<Slider id={`hue-demo-${key}`} aria-label={label} min={min} max={max} step={step} value={[opts[key]]} onValueChange={vals => setOpts(curr => ({ ...curr, [key]: vals[0] ?? curr[key] }))} />
 			</div>
 		);
 	}
@@ -215,16 +203,16 @@ export function HueDemo({ hue: controlledHue, onHueChange, compact = false, clas
 						<span>Hue</span>
 						<span>{hue}°</span>
 					</Label>
-					<Slider id='hue-demo-slider' aria-label='Hue' min={0} max={360} step={1} value={[hue]} onValueChange={values => setHue(values[0] ?? 0)} />
+					<Slider id='hue-demo-slider' aria-label='Hue' min={0} max={360} step={1} value={[hue]} onValueChange={vals => setHue(vals[0] ?? 0)} />
 				</div>
 				<div className={GRID_GAP_2_CLASS}>
 					<Label>Appearance</Label>
 					<div className='flex gap-2' role='group' aria-label='Appearance'>
-						<Button type='button' size='sm' variant={appearance === 'light' ? 'primary-tonal' : 'primary-ghost'} aria-pressed={appearance === 'light'} onClick={() => setAppearance('light')}>
+						<Button size='sm' variant={appearance === 'light' ? 'primary-tonal' : 'primary-ghost'} aria-pressed={appearance === 'light'} onClick={() => setAppearance('light')}>
 							<Sun />
 							Light
 						</Button>
-						<Button type='button' size='sm' variant={appearance === 'dark' ? 'primary-tonal' : 'primary-ghost'} aria-pressed={appearance === 'dark'} onClick={() => setAppearance('dark')}>
+						<Button size='sm' variant={appearance === 'dark' ? 'primary-tonal' : 'primary-ghost'} aria-pressed={appearance === 'dark'} onClick={() => setAppearance('dark')}>
 							<Moon />
 							Dark
 						</Button>
@@ -247,3 +235,4 @@ export function HueDemo({ hue: controlledHue, onHueChange, compact = false, clas
 		</div>
 	);
 }
+export type { HueDemoOptions, HueDemoPreviewProps, HueDemoProps } from './types.js';

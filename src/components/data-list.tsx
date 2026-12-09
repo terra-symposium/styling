@@ -9,16 +9,17 @@ IMPORTS
 
 // API
 import { cn } from '../lib/cn.js';
-import React from 'react';
 
 // TYPES
 import type { JSX, Key, ReactNode } from 'react';
+import type { MetricGridItem } from '../lib/types.js';
 
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
 
 // MAPPED LIST
+// @terra-test-source styling.components.data-list.mapped-list
 /**
  * Renders supplied data as an ordered or unordered semantic list.
  *
@@ -49,27 +50,19 @@ export function MappedList<T>({
 	const List = ordered ? 'ol' : 'ul';
 	return (
 		<List className={cn('list-disc', className)}>
-			{data.map((value, i) => (
-				<li key={getKey?.(value, i) ?? i} className={itemClassName}>
-					{renderItem ? renderItem(value, i) : (value as ReactNode)}
-				</li>
-			))}
+			{data.map(
+				// @terra-test-source styling.components.data-list.mapped-list.map-item
+				(val, i) => (
+					<li key={getKey?.(val, i) ?? i} className={itemClassName}>
+						{renderItem ? renderItem(val, i) : (val as ReactNode)}
+					</li>
+				),
+			)}
 		</List>
 	);
 }
 
-// METRIC GRID
-/**
- * One label and value in a shared semantic metric grid.
- */
-export type MetricGridItem = {
-	label: string;
-	value: ReactNode;
-	itemClassName?: string;
-	labelClassName?: string;
-	valueClassName?: string;
-};
-
+// @terra-test-source styling.components.data-list.metric-grid
 /**
  * Renders metric data as a description list with shared item, label, and value styling.
  *
@@ -77,7 +70,7 @@ export type MetricGridItem = {
  * @param className - Classes for the grid.
  * @param itemClassName - Classes for each metric container.
  * @param labelClassName - Classes for each metric label.
- * @param valueClassName - Classes for each metric value.
+ * @param valClassName - Classes for each metric value.
  *
  * @return A description list containing one labelled metric per data item.
  */
@@ -86,7 +79,7 @@ export function MetricGrid({
 	className = 'grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-3',
 	itemClassName = 'rounded-lg border border-gray-6 bg-gray-1 p-2',
 	labelClassName = 'text-gray-10 text-xs font-semibold',
-	valueClassName = 'mt-1 font-extrabold text-gray-12',
+	valueClassName: valClassName = 'mt-1 font-extrabold text-gray-12',
 }: {
 	data: readonly MetricGridItem[];
 	className?: string;
@@ -96,12 +89,16 @@ export function MetricGrid({
 }): JSX.Element {
 	return (
 		<dl className={className}>
-			{data.map(item => (
-				<div key={item.label} className={cn(itemClassName, item.itemClassName)}>
-					<dt className={cn(labelClassName, item.labelClassName)}>{item.label}</dt>
-					<dd className={cn(valueClassName, item.valueClassName)}>{item.value}</dd>
-				</div>
-			))}
+			{data.map(
+				// @terra-test-source styling.components.data-list.metric-grid.map-item
+				item => (
+					<div key={item.label} className={cn(itemClassName, item.itemClassName)}>
+						<dt className={cn(labelClassName, item.labelClassName)}>{item.label}</dt>
+						<dd className={cn(valClassName, item.valueClassName)}>{item.value}</dd>
+					</div>
+				),
+			)}
 		</dl>
 	);
 }
+export type { MetricGridItem } from '../lib/types.js';

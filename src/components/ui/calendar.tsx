@@ -21,12 +21,13 @@ import { DayPicker } from 'react-day-picker';
 // TYPES
 import type { ButtonVariantProps, CompactSize } from './types.js';
 import type { DayButton } from 'react-day-picker';
+import type { DayPickerComponents } from '../../lib/types.js';
 
-/**
- * DayPicker's component override map with optional entries made concrete.
- */
-type DayPickerComponents = NonNullable<React.ComponentProps<typeof DayPicker>['components']>;
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
 
+// @terra-test-source styling.components.ui.calendar.month-dropdown
 // hygiene-ignore single-use -- Keep formatMonthDropdown as a named declaration so its authored TSDoc stays attached. TSDoc: Formats the month caption used by DayPicker's month dropdown.
 /**
  * Formats the month caption used by DayPicker's month dropdown.
@@ -35,10 +36,15 @@ type DayPickerComponents = NonNullable<React.ComponentProps<typeof DayPicker>['c
  *
  * @return The abbreviated localized month name.
  */
-function formatMonthDropdown(date: Date): string {
+function fmtMonthDropdown(date: Date): string {
 	return date.toLocaleString('default', { month: 'short' });
 }
 
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
+// @terra-test-source styling.components.ui.calendar.root
 // hygiene-ignore single-use -- Keep CalendarRoot as a named React component to preserve its identity. TSDoc: Renders the DayPicker root with the shared calendar data slot.
 /**
  * Renders the DayPicker root with the shared calendar data slot.
@@ -53,7 +59,9 @@ function CalendarRoot({ className, rootRef, ...rootProps }: React.ComponentProps
 	return <div data-slot='calendar' ref={rootRef} className={cn(className)} {...rootProps} />;
 }
 
+// @terra-test-source styling.components.ui.calendar.chevron
 // hygiene-ignore single-use -- Keep CalendarChevron as a named React component to preserve its identity. TSDoc: Renders the orientation-specific chevron used by DayPicker.
+// @terra-test-source styling.components.ui.calendar.carbon-chevron
 /**
  * Renders the orientation-specific chevron used by DayPicker.
  *
@@ -69,6 +77,7 @@ function CalendarChevron({ className, orientation, ...chevronProps }: React.Comp
 	return <ChevronDownIcon className={cn('size-4', className)} aria-hidden='true' {...chevronProps} />;
 }
 
+// @terra-test-source styling.components.ui.calendar.week-number
 // hygiene-ignore single-use -- Keep CalendarWeekNumber as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a week number in the center of its table cell.
 /**
  * Renders a week number in the center of its table cell.
@@ -95,6 +104,7 @@ function CalendarWeekNumber({
 INTERNAL HELPERS
 //////////////////////////////////////////////////*/
 
+// @terra-test-source styling.components.ui.calendar.nav-classes
 /**
  * Computes the navigation button class name for the calendar.
  *
@@ -126,6 +136,7 @@ function getNavButtonClassName(variant: ButtonVariantProps | undefined): string 
 COMPONENT
 //////////////////////////////////////////////////*/
 
+// @terra-test-source styling.components.ui.calendar.render
 /**
  * React DayPicker wrapper with compact, fixed-width, and responsive layouts.
  * `size` scales calendar cells and text; `buttonVariant` styles month navigation.
@@ -136,7 +147,7 @@ COMPONENT
  * @param captionLayout Layout style used for the month caption.
  * @param buttonVariant Visual variant used by month navigation buttons.
  * @param size Calendar cell sizing preset.
- * @param formatters DayPicker formatter overrides.
+ * @param fmts DayPicker formatter overrides.
  * @param components DayPicker component overrides.
  * @param dayPickerProps Remaining properties forwarded to DayPicker.
  *
@@ -150,7 +161,7 @@ function Calendar({
 	buttonVariant = 'ghost',
 	// set 'sm' as the new default size
 	size = 'sm',
-	formatters,
+	formatters: fmts,
 	components,
 	...dayPickerProps
 }: React.ComponentProps<typeof DayPicker> & {
@@ -160,15 +171,14 @@ function Calendar({
 	// cache default class names from DayPicker (typed as a simple rec)
 	const defaultClassNames: Record<string, string> = getDefaultClassNames();
 
-	// LOGIC HELPERS
 	// 'xs' is the only layout using compact nav buttons
 	const isCompact = size === 'xs';
 	// 'responsive' is the only layout that fills its container
 	const isResponsive = size === 'responsive';
 	// hygiene-ignore single-use -- Read caller formatter overrides before building JSX; inlining this spread would delay getter reads until after class computation.
-	const monthFormatters: Partial<NonNullable<React.ComponentProps<typeof DayPicker>['formatters']>> = {
-		formatMonthDropdown,
-		...formatters,
+	const monthFmts: Partial<NonNullable<React.ComponentProps<typeof DayPicker>['formatters']>> = {
+		formatMonthDropdown: fmtMonthDropdown,
+		...fmts,
 	};
 	return (
 		<DayPicker
@@ -177,7 +187,6 @@ function Calendar({
 			className={cn(
 				'group/calendar bg-white p-2 dark:bg-black',
 
-				// CONDITIONAL BASE STYLING
 				// set base text size based on the size prop
 				(size === 'xs' || size === 'sm') && 'text-sm',
 				size === 'md' && 'text-base',
@@ -185,13 +194,12 @@ function Calendar({
 				// responsive adds padding helpers and is full width
 				isResponsive && 'w-full text-base sm:p-3',
 
-				// RTL STYLING
 				String.raw`rtl:**:[.rdp-button_next>svg]:rotate-180`,
 				String.raw`rtl:**:[.rdp-button_previous>svg]:rotate-180`,
 				className,
 			)}
 			captionLayout={captionLayout}
-			formatters={monthFormatters}
+			formatters={monthFmts}
 			classNames={{
 				root: cn(isResponsive ? 'w-full' : 'w-fit', defaultClassNames.root),
 				months: cn('relative flex flex-col gap-4 md:flex-row', defaultClassNames.months),
@@ -223,7 +231,6 @@ function Calendar({
 					'flex w-full items-center justify-center',
 					!isCompact && 'relative flex justify-center py-1',
 
-					// CONDITIONAL CAPTION SIZING
 					(size === 'sm' || size === 'xs' || isResponsive) && 'text-lg',
 					size === 'md' && 'text-xl',
 					size === 'lg' && 'text-2xl',
@@ -243,9 +250,7 @@ function Calendar({
 					!isCompact && '', // inherits font size
 					defaultClassNames.caption_label,
 				),
-				table: cn(
-					// Use custom table styling only; avoid relying on a `table`
-					// key in DayPicker's internal classNames to keep this safe.
+				month_grid: cn(
 					'border-collapse',
 					isResponsive && 'w-full', // table is only full-width in responsive mode
 					!isCompact && 'space-y-1',
@@ -254,7 +259,6 @@ function Calendar({
 				weekday: cn(
 					'flex-1 select-none rounded-md font-normal text-primary-11',
 
-					// CONDITIONAL WEEKDAY SIZING
 					(size === 'xs' || size === 'sm' || isResponsive) && 'text-[0.8rem]',
 					size === 'md' && 'text-sm',
 					size === 'lg' && 'text-base',
@@ -265,7 +269,6 @@ function Calendar({
 				week_number: cn(
 					'select-none text-primary-11',
 
-					// CONDITIONAL WEEK NUMBER SIZING
 					(size === 'xs' || size === 'sm' || isResponsive) && 'text-[0.8rem]',
 					size === 'md' && 'text-sm',
 					size === 'lg' && 'text-base',
@@ -274,7 +277,6 @@ function Calendar({
 				day: cn(
 					'group/day relative aspect-square select-none p-0 text-center [&:first-child[data-selected=true]_button]:rounded-l-md [&:last-child[data-selected=true]_button]:rounded-r-md',
 
-					// CONDITIONAL CELL SIZING
 					size === 'xs' && 'size-9',
 					size === 'sm' && 'size-10',
 					size === 'md' && 'size-12',
@@ -310,6 +312,7 @@ function Calendar({
 	);
 }
 
+// @terra-test-source styling.components.ui.calendar.day-button
 /**
  * Custom day button that preserves DayPicker focus and selection state styling.
  *
@@ -323,11 +326,11 @@ function Calendar({
 function CalendarDayButton({ className, day, modifiers, ...dayButtonProps }: React.ComponentProps<typeof DayButton>): React.JSX.Element {
 	// create a ref to manually manage focus
 	const ref = React.useRef<HTMLButtonElement>(null);
+
 	// ensures the focused day is programmatically focused
+	// @terra-test-source styling.components.ui.calendar.focus-effect
 	// hygiene-ignore single-use -- Keep focusDayButton as a named declaration so its authored TSDoc stays attached. TSDoc: Moves browser focus to the button when DayPicker marks the day focused.
-	/**
-	 * Moves browser focus to the button when DayPicker marks the day focused.
-	 */
+	/** Moves browser focus to the button when DayPicker marks the day focused. */
 	function focusDayButton(): void {
 		if (modifiers.focused) ref.current?.focus();
 	}
@@ -339,7 +342,6 @@ function CalendarDayButton({ className, day, modifiers, ...dayButtonProps }: Rea
 			size='icon'
 			data-day={day.date.toLocaleDateString()}
 
-			// DATA ATTRIBUTES FOR STYLING
 			// handle a single selected day
 			data-selected-single={modifiers.selected && !modifiers.range_start && !modifiers.range_end && !modifiers.range_middle}
 			// handle range selection
@@ -375,4 +377,9 @@ function CalendarDayButton({ className, day, modifiers, ...dayButtonProps }: Rea
 }
 Calendar.displayName = 'Calendar';
 CalendarDayButton.displayName = 'CalendarDayButton';
+/**
+ * @docsId calendar
+ * @docsUseWhen Give the date picker an accessible label and test keyboard date selection.
+ * @docsDont Avoid a table of clickable day numbers; use Calendar for its shared styling and behavior.
+ */
 export { Calendar };

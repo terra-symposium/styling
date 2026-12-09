@@ -1,78 +1,25 @@
 /**
  * src/documents/theme.ts
+ * Defines reusable typography and color tokens for Office documents.
  */
+
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
+
+// API
 import { colors, invert } from '../lib/hue.js';
+
+// TYPES
 import type { ColorScales } from '../lib/types.js';
-
-/**
- * Public colors intentionally name the same roles used by Styling's UI palette.
- */
-export type DocumentColors = {
-	primary: string;
-	primaryStrong: string;
-	primarySoft: string;
-	secondary: string;
-	ink: string;
-	muted: string;
-	paper: string;
-	surface: string;
-	line: string;
-	/**
-	 * Backward-compatible aliases for earlier template consumers.
-	 */
-	accent: string;
-	accentStrong: string;
-	accentSoft: string;
-};
-
-/**
- * Light/dark color scales applied to shared template roles.
- */
-export type DocumentColorScales = {
-	primary: ColorScales;
-	secondary: ColorScales;
-	gray: ColorScales;
-};
-
-/**
- * Optional consumer settings for document branding and palette generation.
- */
-export type TerraDocumentBrandOptions = {
-	/**
-	 * `false` removes the Terra wordmark; a path supplies a consumer logo.
-	 */
-	logo?: false | string;
-	/**
-	 * Optional alternate logo for saturated backgrounds.
-	 */
-	logoOnDark?: false | string;
-	/**
-	 * Hue passed to Styling's palette generator. Omit for the website's random hue; null selects grayscale.
-	 */
-	hue?: number | null;
-	colors?: Partial<DocumentColors>;
-	fonts?: { display?: string; body?: string };
-};
-
-/**
- * Resolved palette, fonts, and logo assets consumed by document templates.
- */
-export type TerraDocumentBrand = {
-	logo: false | string;
-	logoOnDark: false | string;
-	hue: number | null;
-	colors: DocumentColors;
-	scales: DocumentColorScales;
-	fonts: { display: string; body: string };
-};
+import type { DocumentColorScales, DocumentColors, TerraDocumentBrand, TerraDocumentBrandOptions } from '../lib/types.js';
 
 /*//////////////////////////////////////////////////
 PALETTE HELPERS
 //////////////////////////////////////////////////*/
+
 // hygiene-ignore single-use -- Keep hex as a named declaration so its authored TSDoc stays attached. TSDoc: Converts a space-separated RGB triplet to a hash-prefixed hexadecimal color.
+// @terra-test-source styling.documents.theme.hex
 /**
  * Converts a space-separated RGB triplet to a hash-prefixed hexadecimal color.
  *
@@ -87,6 +34,8 @@ function hex(rgb: string): string {
 	}
 	return `#${channels.join('')}`;
 }
+
+// @terra-test-source styling.documents.theme.token
 /**
  * Selects one palette entry and converts it to hexadecimal notation.
  *
@@ -103,18 +52,20 @@ function token(scales: ColorScales, i: number, appearance: 'light' | 'dark' = 'l
 /*//////////////////////////////////////////////////
 BRAND PALETTE
 //////////////////////////////////////////////////*/
+
+// @terra-test-source styling.documents.theme.create-brand
 /**
  * Builds the color, logo, and font settings shared by native Office templates.
  *
- * @param options - Optional hue, color, font, and logo overrides.
+ * @param opts - Optional hue, color, font, and logo overrides.
  *
  * @returns A resolved brand with generated scales and merged public color roles.
  */
-export function createDocumentBrand(options: TerraDocumentBrandOptions = {}): TerraDocumentBrand {
-	const hue = options.hue === undefined ? Math.random() * 300 : options.hue;
-	const logo = options.logo === false ? false : (options.logo ?? 'terra-wordmark');
+export function createDocumentBrand(opts: TerraDocumentBrandOptions = {}): TerraDocumentBrand {
+	const hue = opts.hue === undefined ? Math.random() * 300 : opts.hue;
+	const logo = opts.logo === false ? false : (opts.logo ?? 'terra-wordmark');
 	// hygiene-ignore single-use -- Read the dark-logo option before random palette generation so option getter order stays unchanged.
-	const logoOnDark = options.logoOnDark === false ? false : (options.logoOnDark ?? logo);
+	const logoOnDark = opts.logoOnDark === false ? false : (opts.logoOnDark ?? logo);
 	const [basePrimary] = colors(hue);
 	// Match the website's palette assignment: both secondary and gray come from
 	// the inverted hue, with secondary using its accent scale and gray its neutral scale.
@@ -142,7 +93,7 @@ export function createDocumentBrand(options: TerraDocumentBrandOptions = {}): Te
 		accentStrong: token(scales.primary, 10),
 		accentSoft: token(scales.primary, 1),
 	};
-	const overrides = options.colors ?? {};
+	const overrides = opts.colors ?? {};
 	const mergedColors = { ...gen, ...overrides };
 	// Preserve old accent overrides as aliases only when callers do not supply the new primary names.
 	if (overrides.accent && !overrides.primary) mergedColors.primary = overrides.accent;
@@ -159,12 +110,13 @@ export function createDocumentBrand(options: TerraDocumentBrandOptions = {}): Te
 		scales,
 		fonts: {
 			// Editorial display text uses Avara; functional text stays in Authentic Sans.
-			display: options.fonts?.display ?? 'Avara',
-			body: options.fonts?.body ?? 'AUTHENTIC Sans 90',
+			display: opts.fonts?.display ?? 'Avara',
+			body: opts.fonts?.body ?? 'AUTHENTIC Sans 90',
 		},
 	};
 }
 
+// @terra-test-source styling.documents.theme.random-hue
 /**
  * Returns a random hue in the same 0–300 range used by the Terra website.
  *
@@ -173,3 +125,4 @@ export function createDocumentBrand(options: TerraDocumentBrandOptions = {}): Te
 export function randomDocumentHue(): number {
 	return Math.random() * 300;
 }
+export type { DocumentColorScales, DocumentColors, TerraDocumentBrand, TerraDocumentBrandOptions } from '../lib/types.js';

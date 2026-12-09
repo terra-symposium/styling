@@ -17,11 +17,13 @@ import plugin from 'tailwindcss/plugin.js';
 
 // TYPES
 import type { Config } from 'tailwindcss';
+import type { ThemeExtOpts } from './types.js';
 
 /*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
 
+// @terra-test-source styling.lib.tailwind-preset.apply-opacity-value
 /**
  * Creates a Tailwind color callback for a CSS variable containing RGB channels.
  *
@@ -29,7 +31,8 @@ CONFIG
  *
  * @return A color callback that uses `opacityValue`, falling back to `100` when it is falsy.
  */
-function applyOpacityValue(variable: string) {
+function applyOpacityVal(variable: string) {
+	// @terra-test-source styling.lib.tailwind-preset.apply-opacity
 	// hygiene-ignore single-use -- Keep applyOpacity as a named declaration so its authored TSDoc stays attached. TSDoc: Builds an RGB declaration with Tailwind's optional opacity modifier.
 	/**
 	 * Builds an RGB declaration with Tailwind's optional opacity modifier.
@@ -44,27 +47,24 @@ function applyOpacityValue(variable: string) {
 	return applyOpacity;
 }
 
+// @terra-test-source styling.lib.tailwind-preset.make-opacity-colors
 /**
  * Creates numbered Tailwind color entries for legacy and current scale names.
  *
  * @param prefix - CSS custom property prefix used for each scale entry.
  * @param legacy - Legacy color steps retained for existing consumers.
- * @param current - Current one-through-twelve scale step numbers.
+ * @param curr - Current one-through-twelve scale step numbers.
  *
  * @return Color callbacks keyed by the legacy and current step numbers.
  */
-function makeOpacityColors(prefix: string, legacy: readonly number[], current: readonly number[]): Record<number, ReturnType<typeof applyOpacityValue>> {
-	const colors: Record<number, ReturnType<typeof applyOpacityValue>> = {};
-	for (const step of legacy) colors[step] = applyOpacityValue(`${prefix}${step}`);
-	for (const step of current) colors[step] = applyOpacityValue(`${prefix}-${step}`);
+function makeOpacityColors(prefix: string, legacy: readonly number[], curr: readonly number[]): Record<number, ReturnType<typeof applyOpacityVal>> {
+	const colors: Record<number, ReturnType<typeof applyOpacityVal>> = {};
+	for (const step of legacy) colors[step] = applyOpacityVal(`${prefix}${step}`);
+	for (const step of curr) colors[step] = applyOpacityVal(`${prefix}-${step}`);
 	return colors;
 }
 
-/**
- * Theme resolver passed to computed min-width and typography extensions.
- */
-type ThemeExtOptions = { theme: (path: string) => unknown };
-
+// @terra-test-source styling.lib.tailwind-preset.min-width-from-theme
 // hygiene-ignore single-use -- Keep minWidthFromTheme as a named declaration so its authored TSDoc stays attached. TSDoc: Returns the shared maximum-width scale for Tailwind's min-width extension.
 /**
  * Returns the shared maximum-width scale for Tailwind's min-width extension.
@@ -73,10 +73,11 @@ type ThemeExtOptions = { theme: (path: string) => unknown };
  *
  * @return A shallow copy of the configured max-width entries.
  */
-function minWidthFromTheme({ theme }: ThemeExtOptions): Record<string, string> {
+function minWidthFromTheme({ theme }: ThemeExtOpts): Record<string, string> {
 	return { ...(theme('maxWidth') as Record<string, string>) };
 }
 
+// @terra-test-source styling.lib.tailwind-preset.typography-from-theme
 // hygiene-ignore single-use -- Keep typographyFromTheme as a named declaration so its authored TSDoc stays attached. TSDoc: Builds the shared prose colors and typography rules from Tailwind's theme resolver.
 /**
  * Builds the shared prose colors and typography rules from Tailwind's theme resolver.
@@ -85,7 +86,7 @@ function minWidthFromTheme({ theme }: ThemeExtOptions): Record<string, string> {
  *
  * @return Typography plugin defaults for prose content.
  */
-function typographyFromTheme({ theme }: ThemeExtOptions) {
+function typographyFromTheme({ theme }: ThemeExtOpts) {
 	return {
 		DEFAULT: {
 			css: {
@@ -131,6 +132,7 @@ function typographyFromTheme({ theme }: ThemeExtOptions) {
 	};
 }
 
+// @terra-test-source styling.lib.tailwind-preset.register-variants
 // hygiene-ignore single-use -- Keep registerTailwindVariants as a named declaration so its authored TSDoc stays attached. TSDoc: Registers the shared focus, enabled, and direct-child variants.
 /**
  * Registers the shared focus, enabled, and direct-child variants.
@@ -143,7 +145,7 @@ function registerTailwindVariants({
 	matchVariant,
 }: {
 	addVariant: (name: string, selector: string | string[]) => void;
-	matchVariant: (name: string, selector: (value: string) => string, options: { values: Record<string, string> }) => void;
+	matchVariant: (name: string, selector: (val: string) => string, opts: { values: Record<string, string> }) => void;
 }): void {
 	addVariant('hocus', ['&:hover', '&:focus']);
 	addVariant('hocus-visible', ['&:hover', '&:focus-visible']);
@@ -151,16 +153,17 @@ function registerTailwindVariants({
 	matchVariant('*', childSelector, { values: { DEFAULT: '*' } });
 }
 
+// @terra-test-source styling.lib.tailwind-preset.child-selector
 // hygiene-ignore single-use -- Keep childSelector as a named declaration so its authored TSDoc stays attached. TSDoc: Converts underscores in a matched child selector to spaces.
 /**
  * Converts underscores in a matched child selector to spaces.
  *
- * @param value - Child selector value supplied by Tailwind.
+ * @param val - Child selector value supplied by Tailwind.
  *
  * @return Selector with spaces restored for CSS syntax.
  */
-function childSelector(value: string): string {
-	return `:where(& > ${value.replace(/_/g, ' ')})`;
+function childSelector(val: string): string {
+	return `:where(& > ${val.replace(/_/g, ' ')})`;
 }
 const transform =
 	'translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)) ';
@@ -220,13 +223,13 @@ export default {
 				primary: makeOpacityColors('--primary', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]),
 				gray: makeOpacityColors('--gray', [], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]),
 				secondary: makeOpacityColors('--secondary', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]),
-				accent: applyOpacityValue('--accent'),
-				'accent-foreground': applyOpacityValue('--accent-foreground'),
-				ring: applyOpacityValue('--ring'),
-				background: applyOpacityValue('--background'),
+				accent: applyOpacityVal('--accent'),
+				'accent-foreground': applyOpacityVal('--accent-foreground'),
+				ring: applyOpacityVal('--ring'),
+				background: applyOpacityVal('--background'),
 			},
-			ringColor: { ring: applyOpacityValue('--ring') },
-			ringOffsetColor: { background: applyOpacityValue('--background') },
+			ringColor: { ring: applyOpacityVal('--ring') },
+			ringOffsetColor: { background: applyOpacityVal('--background') },
 			scale: { 175: '1.75', 200: '2' },
 			minWidth: minWidthFromTheme,
 			// Simple 20 column grid

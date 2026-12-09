@@ -1,0 +1,31 @@
+---
+import "../../dist/global.css";
+import {
+  CalendarHarness,
+  CarouselHarness,
+  CheckboxHarness,
+  ComboboxHarness,
+  EmptyHarness,
+  FormSelectHarness,
+  PasswordHarness,
+  RadioHarness,
+} from "./BrowserHarnesses.tsx";
+const { name = "" } = Astro.params;
+export function getStaticPaths() {
+  return ["calendar", "carousel", "checkbox", "combobox", "empty", "form-select", "password", "radio-group"].map((name) => ({ params: { name } }));
+}
+---
+<html lang="en">
+  <head><title>Styling browser test</title></head>
+  <body>
+    {name === "calendar" && <CalendarHarness client:load />}
+    {name === "carousel" && <CarouselHarness client:load />}
+    {name === "checkbox" && <CheckboxHarness client:load />}
+    {name === "combobox" && <ComboboxHarness client:load />}
+    {name === "empty" && <EmptyHarness client:load />}
+    {name === "form-select" && <FormSelectHarness client:load />}
+    {name === "password" && <PasswordHarness client:load />}
+    {name === "radio-group" && <RadioHarness client:load />}
+    {!name && <h1>Unknown harness</h1>}
+  </body>
+</html>

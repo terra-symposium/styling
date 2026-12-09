@@ -19,29 +19,32 @@ import { Slot } from '@radix-ui/react-slot';
 import { FOCUS_VISIBLE_VARIANTS, SURFACE_VARIANTS } from './variants.js';
 
 // TYPES
-import type { SurfaceMatrixVariant, UiColor, UiSize } from './types.js';
-/**
- * Surface and solid-color variants accepted by the shared Badge component.
- */
-type BadgeVariant = SurfaceMatrixVariant | `${UiColor}-default`;
+import type { UiColor, UiSize } from './types.js';
+import type { BadgeVariant } from '../../lib/types.js';
+
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
 const BADGE_COLORS: readonly UiColor[] = ['primary', 'secondary', 'gray', 'destructive', 'success', 'caution'];
 const BADGE_TREATMENTS = ['default', 'outline', 'ghost', 'tonal', 'saturated', 'glass'] as const;
-const badgeVariantValues: Record<BadgeVariant | UiColor, string> = {} as Record<BadgeVariant | UiColor, string>;
+const badgeVariantVals: Record<BadgeVariant | UiColor, string> = {} as Record<BadgeVariant | UiColor, string>;
 for (const color of BADGE_COLORS) {
 	for (const treatment of BADGE_TREATMENTS) {
 		const surfaceVariant = treatment === 'default' ? (`${color}-default` as BadgeVariant) : (`${color}-${treatment}` as BadgeVariant);
-		badgeVariantValues[surfaceVariant] = SURFACE_VARIANTS({
+		badgeVariantVals[surfaceVariant] = SURFACE_VARIANTS({
 			variant: surfaceVariant,
 		});
 	}
-	badgeVariantValues[color] = SURFACE_VARIANTS({ variant: color });
+	badgeVariantVals[color] = SURFACE_VARIANTS({ variant: color });
 }
-export const BADGE_VARIANT_VALUES = badgeVariantValues;
+export const BADGE_VARIANT_VALUES = badgeVariantVals;
 
 /*//////////////////////////////////////////////////
-COMPONENT
+COMPONENTS
 //////////////////////////////////////////////////*/
 
+// @terra-test-source styling.components.ui.badge
 /**
  * Renders a badge using the selected palette, size, and shape.
  *
@@ -50,9 +53,12 @@ COMPONENT
  * @param size - Text and padding size preset.
  * @param rounded - Corner radius variant.
  * @param asChild - Whether to render the child element through Radix Slot.
- * @param attributes - Remaining HTML attributes forwarded to the rendered element.
+ * @param attrs - Remaining HTML attributes forwarded to the rendered element.
  *
  * @return The styled badge element.
+ * @docsId badge
+ * @docsUseWhen Use a short status label; color alone should not carry the meaning.
+ * @docsDont Do not replace it with a styled span when shared styling or behavior is needed; use Badge.
  */
 function Badge({
 	className,
@@ -60,7 +66,7 @@ function Badge({
 	size,
 	rounded,
 	asChild = false,
-	...attributes
+	...attrs
 }: React.HTMLAttributes<HTMLDivElement> & {
 	variant?: BadgeVariant;
 	asChild?: boolean;
@@ -104,9 +110,14 @@ function Badge({
 				)({ variant, size, rounded, className }),
 				FOCUS_VISIBLE_VARIANTS(),
 			)}
-			{...attributes}
+			{...attrs}
 		/>
 	);
 }
 Badge.displayName = 'Badge';
+/**
+ * @docsId badge
+ * @docsUseWhen Use a short status label; color alone should not carry the meaning.
+ * @docsDont Avoid a styled span; use Badge for its shared styling and behavior.
+ */
 export { Badge };

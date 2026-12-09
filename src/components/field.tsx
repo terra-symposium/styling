@@ -22,12 +22,8 @@ import { TEXT_VARIANTS } from './ui/variants.js';
 // TYPES
 import type { VariantProps } from 'class-variance-authority';
 
-/*//////////////////////////////////////////////////
-CONFIG
-//////////////////////////////////////////////////*/
-
 // ORIENTATION RECIPE
-const fieldVariants = cva('', {
+export const fieldVariants = cva('', {
 	variants: {
 		orientation: {
 			vertical: 'flex-col *:w-full [&>.sr-only]:w-auto',
@@ -40,20 +36,11 @@ const fieldVariants = cva('', {
 });
 
 /*//////////////////////////////////////////////////
-TYPES
-//////////////////////////////////////////////////*/
-
-// ORIENTATION CONTRACT
-/**
- * Supported field group layouts, including container-responsive orientation.
- */
-export type FieldOrientation = NonNullable<VariantProps<typeof fieldVariants>['orientation']>;
-
-/*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
 
 // FIELD GROUP
+// @terra-test-source styling.components.field.group
 /**
  * Groups a form control with its label and supporting content.
  *
@@ -62,6 +49,9 @@ COMPONENTS
  * @param fieldProps Remaining div properties forwarded to the group.
  *
  * @return A field group with the requested orientation.
+ * @docsId field
+ * @docsUseWhen Connect the label and description to the field they explain.
+ * @docsDont Avoid repeated label, hint, and validation wiring; use Field for its shared styling and behavior.
  */
 export function Field({ className, orientation = 'vertical', ...fieldProps }: React.ComponentProps<'div'> & VariantProps<typeof fieldVariants>): React.JSX.Element {
 	return (
@@ -76,6 +66,7 @@ export function Field({ className, orientation = 'vertical', ...fieldProps }: Re
 }
 
 // LABEL AND DESCRIPTION
+// @terra-test-source styling.components.field.label
 /**
  * Labels a field and exposes focus and checked state to the containing layout.
  *
@@ -98,6 +89,7 @@ export function FieldLabel({ className, ...labelProps }: React.ComponentProps<ty
 	);
 }
 
+// @terra-test-source styling.components.field.description
 /**
  * Displays optional supporting instructions under a field.
  *
@@ -122,6 +114,7 @@ export function FieldDescription({ className, ...descProps }: React.ComponentPro
 }
 
 // VALIDATION FEEDBACK
+// @terra-test-source styling.components.field.error
 /**
  * Displays explicit content or unique validation messages in an alert.
  *
@@ -158,3 +151,4 @@ export function FieldError({
 		</div>
 	);
 }
+export type { FieldOrientation } from '../lib/types.js';

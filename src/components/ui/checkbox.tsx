@@ -9,7 +9,7 @@ IMPORTS
 
 // API
 import { cn } from '../../lib/cn.js';
-import { useOptionalFormContext } from './form.js';
+import { useOptionalFormCtx } from './form.js';
 
 // COMPONENTS
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
@@ -21,19 +21,13 @@ import { INTERACTIVE_CONTROL_VARIANTS } from './variants.js';
 
 // TYPES
 import type { FieldValues } from 'react-hook-form';
+import type { CheckboxProps } from '../../lib/types.js';
 
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
 
-/**
- * Radix checkbox attributes with an optional react-hook-form field name.
- * The styled checkbox supports focus, disabled, and checked states.
- */
-type CheckboxProps = React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root> & {
-	name?: string;
-};
-
+// @terra-test-source styling.components.ui.checkbox.update-value
 // hygiene-ignore single-use -- Keep updateCheckboxValue as a named declaration so its authored TSDoc stays attached. TSDoc: Writes a checkbox change to the form before notifying the caller.
 /**
  * Writes a checkbox change to the form before notifying the caller.
@@ -45,10 +39,10 @@ type CheckboxProps = React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Roo
  *
  * @return Nothing; form state and the caller callback receive the change.
  */
-function updateCheckboxValue(
+function updateCheckboxVal(
 	next: Parameters<NonNullable<React.ComponentProps<typeof CheckboxPrimitive.Root>['onCheckedChange']>>[0],
 	name: string | undefined,
-	form: ReturnType<typeof useOptionalFormContext<FieldValues>>,
+	form: ReturnType<typeof useOptionalFormCtx<FieldValues>>,
 	onCheckedChange: React.ComponentProps<typeof CheckboxPrimitive.Root>['onCheckedChange'],
 ): void {
 	if (form && name)
@@ -60,6 +54,7 @@ function updateCheckboxValue(
 	onCheckedChange?.(next);
 }
 
+// @terra-test-source styling.components.ui.checkbox.render
 // hygiene-ignore single-use -- Keep renderCheckbox as a named declaration so its authored TSDoc stays attached. TSDoc: Renders a controlled or form-registered Radix checkbox.
 /**
  * Renders a controlled or form-registered Radix checkbox.
@@ -71,18 +66,20 @@ function updateCheckboxValue(
  */
 function renderCheckbox(checkboxProps: CheckboxProps, ref: React.ForwardedRef<React.ElementRef<typeof CheckboxPrimitive.Root>>): React.JSX.Element {
 	const { className, name, checked, defaultChecked, onCheckedChange, ...props } = checkboxProps;
-	const form = useOptionalFormContext<FieldValues>();
+	const form = useOptionalFormCtx<FieldValues>();
 	const formChecked = form && name ? form.watch(name) : undefined;
+
+	// @terra-test-source styling.components.ui.checkbox.initialize-form-value
 	// hygiene-ignore single-use -- Keep initializeFormValue as a named declaration so its authored TSDoc stays attached. TSDoc: Seeds a registered checkbox from its initial value without marking it dirty.
-	/**
-	 * Seeds a registered checkbox from its initial value without marking it dirty.
-	 */
-	function initializeFormValue(): void {
-		const initialValue = checked ?? defaultChecked;
-		if (!form || !name || typeof initialValue !== 'boolean' || form.getValues(name) !== undefined) return;
-		form.setValue(name, initialValue as never, { shouldDirty: false });
+	/** Seeds a registered checkbox from its initial value without marking it dirty. */
+	function initFormVal(): void {
+		const initialVal = checked ?? defaultChecked;
+		if (!form || !name || typeof initialVal !== 'boolean' || form.getValues(name) !== undefined) return;
+		form.setValue(name, initialVal as never, { shouldDirty: false });
 	}
-	React.useEffect(initializeFormValue, [form, name, checked, defaultChecked]);
+	React.useEffect(initFormVal, [form, name, checked, defaultChecked]);
+
+	// @terra-test-source styling.components.ui.checkbox.handle-change
 	// hygiene-ignore single-use -- Keep handleCheckedChange as a named declaration so its authored TSDoc stays attached. TSDoc: Persists the Radix state and notifies the optional caller callback.
 	/**
 	 * Persists the Radix state and notifies the optional caller callback.
@@ -92,7 +89,7 @@ function renderCheckbox(checkboxProps: CheckboxProps, ref: React.ForwardedRef<Re
 	 * @return Nothing; the form and caller receive the value in order.
 	 */
 	function handleCheckedChange(next: Parameters<NonNullable<React.ComponentProps<typeof CheckboxPrimitive.Root>['onCheckedChange']>>[0]): void {
-		updateCheckboxValue(next, name, form, onCheckedChange);
+		updateCheckboxVal(next, name, form, onCheckedChange);
 	}
 	return (
 		<CheckboxPrimitive.Root
@@ -119,6 +116,7 @@ function renderCheckbox(checkboxProps: CheckboxProps, ref: React.ForwardedRef<Re
 
 const Checkbox = React.forwardRef<React.ElementRef<typeof CheckboxPrimitive.Root>, CheckboxProps>(renderCheckbox);
 
+// @terra-test-source styling.components.ui.checkbox.indicator
 // hygiene-ignore single-use -- Keep renderCheckboxIndicator as a named declaration so its authored TSDoc stays attached. TSDoc: Renders the optional checkbox icon or mark inside Radix's indicator slot.
 /**
  * Renders the optional checkbox icon or mark inside Radix's indicator slot.
@@ -141,4 +139,9 @@ const CheckboxIndicator = Object.assign(
 	{ displayName: CheckboxPrimitive.Indicator.displayName },
 );
 Checkbox.displayName = 'Checkbox';
+/**
+ * @docsId checkbox
+ * @docsUseWhen Use for independent on/off choices and provide an adjacent label.
+ * @docsDont Avoid a hand-drawn checkbox or locally styled input; use Checkbox for its shared styling and behavior.
+ */
 export { Checkbox, CheckboxIndicator };

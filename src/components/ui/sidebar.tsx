@@ -24,7 +24,7 @@ import { Slot } from '@radix-ui/react-slot';
 
 // TYPES
 import type { SidebarCtxProps } from './types.js';
-import type { VariantProps } from 'class-variance-authority';
+import type { SidebarGroupActionProps, SidebarGroupLabelProps, SidebarMenuActionProps, SidebarMenuButtonProps, SidebarProps } from '../../lib/types.js';
 
 /*//////////////////////////////////////////////////
 CONFIG
@@ -74,7 +74,7 @@ function SidebarProviderRender(
 	ref: React.ForwardedRef<HTMLDivElement>,
 ): React.JSX.Element {
 	const { defaultOpen = true, open: openProp, onOpenChange: setOpenProp, className, style, children, ...props } = providerProps;
-	// STATE
+
 	// Track the same media query used by the mobile sidebar variant.
 	const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined);
 	// hygiene-ignore single-use -- Keep subscribeToMobileBreakpoint as a named declaration so its authored TSDoc stays attached. TSDoc: Registers the mobile breakpoint listener and returns its cleanup.
@@ -109,18 +109,17 @@ function SidebarProviderRender(
 	const [_open, _setOpen] = React.useState(defaultOpen);
 	const open = openProp ?? _open;
 
-	// HANDLERS
 	// updates state and persists to cookie
 	// hygiene-ignore single-use -- Keep applySidebarOpenState as a named declaration so its authored TSDoc stays attached. TSDoc: Updates controlled or local sidebar state and persists the choice.
 	/**
 	 * Updates controlled or local sidebar state and persists the choice.
 	 *
-	 * @param value - The next open state or an updater based on the current state.
+	 * @param val - The next open state or an updater based on the current state.
 	 *
 	 * @return Nothing; state, callback, and cookie reflect the chosen value.
 	 */
-	function applySidebarOpenState(value: boolean | ((value: boolean) => boolean)): void {
-		const openState = typeof value === 'function' ? value(open) : value;
+	function applySidebarOpenState(val: boolean | ((val: boolean) => boolean)): void {
+		const openState = typeof val === 'function' ? val(open) : val;
 		if (setOpenProp) setOpenProp(openState);
 		else _setOpen(openState);
 		document.cookie = `${'sidebar_state'}=${openState}; path=/; max-age=${60 * 60 * 24 * 7}`;
@@ -131,12 +130,12 @@ function SidebarProviderRender(
 	/**
 	 * Returns the opposite boolean for the sidebar state updaters.
 	 *
-	 * @param value - Current open state supplied by a state updater.
+	 * @param val - Current open state supplied by a state updater.
 	 *
 	 * @return The next open state.
 	 */
-	function invertSidebarOpenState(value: boolean): boolean {
-		return !value;
+	function invertSidebarOpenState(val: boolean): boolean {
+		return !val;
 	}
 	// hygiene-ignore single-use -- Keep toggleSidebarState as a named declaration so its authored TSDoc stays attached. TSDoc: Toggles the mobile drawer or desktop sidebar according to the viewport.
 	/**
@@ -148,7 +147,7 @@ function SidebarProviderRender(
 	}
 	const toggleSidebar = React.useCallback(toggleSidebarState, [isMobile, setOpen, setOpenMobile]);
 
-	// EFFECTS
+	// SCROLL EFFECTS
 	// adds keyboard shortcut
 	/**
 	 * Handles the sidebar keyboard shortcut.
@@ -188,7 +187,7 @@ function SidebarProviderRender(
 	 *
 	 * @return Current state, mobile status, and control methods.
 	 */
-	function createSidebarContextValue(): SidebarCtxProps {
+	function createSidebarCtxVal(): SidebarCtxProps {
 		return {
 			state,
 			open,
@@ -200,9 +199,9 @@ function SidebarProviderRender(
 		};
 	}
 	// hygiene-ignore single-use -- Keep the sidebar context memo at this hook position and preserve its value identity between renders.
-	const contextValue = React.useMemo(createSidebarContextValue, [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]);
+	const ctxVal = React.useMemo(createSidebarCtxVal, [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]);
 	return (
-		<SidebarCtx.Provider value={contextValue}>
+		<SidebarCtx.Provider value={ctxVal}>
 			<TooltipProvider delayDuration={0}>
 				<div
 					style={
@@ -237,16 +236,6 @@ const SidebarProvider = React.forwardRef<
 >(SidebarProviderRender);
 SidebarProvider.displayName = 'SidebarProvider';
 
-/**
- * Props that configure sidebar placement, collapse behavior, and DOM attributes.
- */
-type SidebarProps = React.ComponentProps<'div'> & {
-	side?: 'left' | 'right';
-	sticky?: boolean;
-	variant?: 'sidebar' | 'floating' | 'inset';
-	collapsible?: 'offcanvas' | 'icon' | 'none';
-};
-
 // hygiene-ignore single-use -- Keep SidebarRender as a named React component to preserve its identity. TSDoc: Renders the responsive sidebar surface for the current viewport.
 /**
  * Renders the responsive sidebar surface for the current viewport.
@@ -258,7 +247,7 @@ type SidebarProps = React.ComponentProps<'div'> & {
  */
 function SidebarRender(sidebarProps: SidebarProps, ref: React.ForwardedRef<HTMLDivElement>): React.JSX.Element {
 	const { side = 'left', sticky: _sticky = false, variant = 'sidebar', collapsible = 'offcanvas', className, children, ...props } = sidebarProps;
-	// PREP
+
 	const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
 
 	// RENDER
@@ -552,12 +541,11 @@ const SidebarSeparator = Object.assign(React.forwardRef<React.ElementRef<typeof 
  */
 function SidebarContentRender(contentProps: React.ComponentProps<'div'>, ref: React.ForwardedRef<HTMLDivElement>): React.JSX.Element {
 	const { className, children, ...props } = contentProps;
-	// STATE
+
 	const [scroll, setScroll] = React.useState({ top: false, bottom: true });
 	// We use a local ref to track the scrolling element (Inner Container)
 	const scrollRef = React.useRef<HTMLDivElement>(null);
 
-	// HANDLERS
 	// hygiene-ignore single-use -- Keep updateSidebarScrollState as a named declaration so its authored TSDoc stays attached. TSDoc: Updates the top and bottom scrim state from the scroll position.
 	/**
 	 * Updates the top and bottom scrim state from the scroll position.
@@ -573,16 +561,15 @@ function SidebarContentRender(contentProps: React.ComponentProps<'div'>, ref: Re
 	}
 	const onScroll = React.useCallback(updateSidebarScrollState, []);
 
-	// EFFECTS
 	// Check initial scroll state on mount
 	// hygiene-ignore single-use -- Keep initializeSidebarScroll as a named declaration so its authored TSDoc stays attached. TSDoc: Initializes the scroll scrims after the content element mounts.
 	/**
 	 * Initializes the scroll scrims after the content element mounts.
 	 */
-	function initializeSidebarScroll(): void {
+	function initSidebarScroll(): void {
 		onScroll();
 	}
-	React.useEffect(initializeSidebarScroll, [onScroll]);
+	React.useEffect(initSidebarScroll, [onScroll]);
 
 	// hygiene-ignore single-use -- Keep attachSidebarScrollElement as a named declaration so its authored TSDoc stays attached. TSDoc: Stores the scrolling element and forwards its ref to the caller.
 	/**
@@ -654,13 +641,6 @@ function SidebarGroupRender(groupProps: React.ComponentProps<'div'>, ref: React.
 const SidebarGroup = React.forwardRef<HTMLDivElement, React.ComponentProps<'div'>>(SidebarGroupRender);
 SidebarGroup.displayName = 'SidebarGroup';
 
-/**
- * Props for a sidebar group text label that can render as a slotted child.
- */
-type SidebarGroupLabelProps = React.ComponentProps<'div'> & {
-	asChild?: boolean;
-};
-
 // hygiene-ignore single-use -- Keep SidebarGroupLabelRender as a named React component to preserve its identity. TSDoc: Renders a visible or slotted heading for a sidebar group.
 /**
  * Renders a visible or slotted heading for a sidebar group.
@@ -682,13 +662,6 @@ function SidebarGroupLabelRender(labelProps: SidebarGroupLabelProps, ref: React.
 
 const SidebarGroupLabel = React.forwardRef<HTMLDivElement, SidebarGroupLabelProps>(SidebarGroupLabelRender);
 SidebarGroupLabel.displayName = 'SidebarGroupLabel';
-
-/**
- * Props for a secondary action button or slotted action in a sidebar group header.
- */
-type SidebarGroupActionProps = React.ComponentProps<'button'> & {
-	asChild?: boolean;
-};
 
 // hygiene-ignore single-use -- Keep SidebarGroupActionRender as a named React component to preserve its identity. TSDoc: Renders a button or slotted action in a sidebar group header.
 /**
@@ -773,7 +746,7 @@ const SidebarMenuItem = React.forwardRef<HTMLLIElement, React.ComponentProps<'li
 SidebarMenuItem.displayName = 'SidebarMenuItem';
 
 // BUTTON
-const sidebarMenuButtonVariants = cva(
+export const sidebarMenuButtonVariants = cva(
 	'peer/menu-button flex w-full items-center gap-3 overflow-hidden rounded-md p-2 text-left text-sm no-underline outline-none ring-primary-8 transition-[width,height,padding] hover:bg-primary-4 hover:text-primary-12 hover:no-underline focus-visible:ring-2 active:bg-primary-5 active:text-primary-12 disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-primary-5 data-[active=true]:font-medium data-[active=true]:text-primary-12 data-[state=open]:hover:bg-primary-4 data-[state=open]:hover:text-primary-12 group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:!p-2 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
 	{
 		variants: {
@@ -793,15 +766,6 @@ const sidebarMenuButtonVariants = cva(
 		},
 	},
 );
-
-/**
- * Props for the primary sidebar link, including its collapsed tooltip.
- */
-type SidebarMenuButtonProps = React.ComponentProps<'button'> & {
-	asChild?: boolean;
-	isActive?: boolean;
-	tooltip?: string | React.ComponentProps<typeof TooltipContent>;
-} & VariantProps<typeof sidebarMenuButtonVariants>;
 
 // hygiene-ignore single-use -- Keep SidebarMenuButtonRender as a named React component to preserve its identity. TSDoc: Renders the primary button and optional collapsed-sidebar tooltip.
 /**
@@ -834,14 +798,6 @@ function SidebarMenuButtonRender(buttonProps: SidebarMenuButtonProps, ref: React
  */
 const SidebarMenuButton = React.forwardRef<HTMLButtonElement, SidebarMenuButtonProps>(SidebarMenuButtonRender);
 SidebarMenuButton.displayName = 'SidebarMenuButton';
-
-/**
- * Props for an action displayed beside a sidebar menu button.
- */
-type SidebarMenuActionProps = React.ComponentProps<'button'> & {
-	asChild?: boolean;
-	showOnHover?: boolean;
-};
 
 // hygiene-ignore single-use -- Keep SidebarMenuActionRender as a named React component to preserve its identity. TSDoc: Renders a contextual action button alongside a sidebar menu item.
 /**
@@ -1051,6 +1007,11 @@ export {
 	SidebarMenuSub,
 	SidebarMenuSubButton,
 	SidebarMenuSubItem,
+	/**
+	 * @docsId sidebar
+	 * @docsUseWhen Provide a labelled trigger and keep navigation order stable when collapsed.
+	 * @docsDont Avoid a fixed nav rail and separate mobile drawer state; use SidebarProvider for its shared styling and behavior.
+	 */
 	SidebarProvider,
 	SidebarRail,
 	SidebarSeparator,

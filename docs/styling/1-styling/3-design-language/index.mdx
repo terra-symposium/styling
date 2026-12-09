@@ -1,0 +1,344 @@
+---
+title: Design language
+description: Apply Terra's visual principles to hierarchy, layout, type, components, and brand.
+---
+
+## Overview
+
+These standards describe how Terra pages and artifacts should feel and behave. Styling should strengthen hierarchy, clarify actions, and preserve the visual language across websites, application interfaces, Docs, and native documents.
+
+### Styling priorities
+
+Use these priorities when work spans layout, content hierarchy, and interaction design.
+
+| Area | Standard |
+| --- | --- |
+| Workflow | Work in low fidelity, build simply, and refine from real use. |
+| Hierarchy | Combine size, weight, colour, and spacing to guide attention. |
+| Layout | Use grids, a spacing scale, and width constraints for responsive structure. |
+| Typography | Use Terra's role-based fonts and restrained scale for clear reading. |
+| Components | Compose shared Terra components and variants to preserve behaviour. |
+| Iconography | Choose the approved icon source for each runtime and meaning. |
+| Accessibility | Preserve clarity across screen sizes, keyboard use, and motion settings. |
+
+## Workflow
+
+Move from broad structure to detail. Establish the task, reading order, and layout first; refine colour, typography, and polish only after the real interface works.
+
+### Design loop
+
+Design work is cyclical. Build a simple version, review it in context, and refine the problems that the interface reveals.
+
+:::tip[Work in low fidelity]
+
+Sketch with a thick marker or work in greyscale to examine hierarchy and flow before colour does the work. This exposes layout problems before visual polish makes them harder to see.
+
+:::
+
+| Step | Goal |
+| --- | --- |
+| Start with the feature | Design around the user's core task, not every edge case at once. |
+| Work at low fidelity | Validate hierarchy and flow before visual polish. |
+| Build simply | Put the smallest working version into the real interface. |
+| Review | If it works, ship and repeat; otherwise identify what is not working. |
+| Refine | Fix the problem the first version exposed, then review again. |
+
+### Personality
+
+Typography, colour, shape, and language work together to set a surface's personality. Keep those choices consistent with its purpose rather than mixing formal, playful, and editorial cues without intent.
+
+Terra pairs expressive editorial moments with a quiet, readable working interface. The Website can use a strong hue field and an Avara display phrase; dense controls, data, and long-form reading use restrained surfaces and functional type. Reuse these roles across platforms instead of copying one page's exact geometry.
+
+| Element | Effect to consider | Terra example |
+| --- | --- | --- |
+| Typeface | Display and functional faces create different tones. | Avara for short display phrases; Authentic Sans for reading. |
+| Colour | Associations depend on audience and context. | A saturated hue field beside a quiet reading surface. |
+| Shape | Corners can feel formal or playful. | Choose the radius to suit the component and its role. |
+| Language | Formal or conversational copy changes the experience. | Match voice to task and audience, from “Verify your identity” to “Sweet, thanks Steve!” |
+
+### Systems
+
+Limitless choices slow design and create visual drift. Reuse a small system for type, colour, spacing, and elevation instead of inventing choices for every screen.
+
+| System | Standard |
+| --- | --- |
+| Type | Use a small, deliberate scale and the font assigned to each role. |
+| Colour | Generate a palette from a hue and apply its semantic roles consistently. |
+| Spacing | Use the established spacing scale instead of arbitrary offsets. |
+| Elevation | Reuse the system's restrained elevation choices. |
+
+## Visual Hierarchy
+
+Visual hierarchy determines what a reader notices first, second, and last. Guide attention without relying on labels everywhere or overusing any one visual signal.
+
+### Hierarchy tools
+
+Combine size, weight, colour, and spacing. Use a restrained set of differences so headings, totals, primary actions, and active states stand out without making every element compete.
+
+| Tool | Standard | Typical use |
+| --- | --- | --- |
+| Size | Make important content larger, but avoid too many distinct sizes. | Headings, totals, primary actions. |
+| Weight | Use weight for emphasis rather than increasing size alone. | Headings, active states, key labels. |
+| Colour | Reduce contrast for supporting content without making it hard to read. | Metadata, hints, inactive navigation. |
+| Spacing | Group related information and separate distinct ideas. | Sections, controls, content clusters. |
+
+:::tip[Hierarchy trio]
+
+Create strong and subtle levels by combining size, weight, and colour instead of overusing any one of them.
+
+:::
+
+### Supporting emphasis
+
+Hierarchy also depends on what is de-emphasised. Use colours that remain legible on their actual backgrounds, soften competing detail around important content, and prefer context-rich phrasing when the layout already explains a value.
+
+| Technique | Standard |
+| --- | --- |
+| Coloured backgrounds | On coloured surfaces, use a related semantic hue role with enough contrast rather than generic grey text. |
+| Relative emphasis | Make important elements stand out by softening the competing elements around them. |
+| Avoid repeated labels | Prefer a natural phrase over `label: value` when the layout already provides the meaning. |
+
+### Phrasing example
+
+| Avoid | Prefer |
+| --- | --- |
+| `In stock: 12` | `12 left in stock` |
+| `Bedrooms: 3` | `3 bedrooms` |
+
+When a label is necessary, treat it as supporting content by reducing its weight, contrast, or size without compromising legibility.
+
+### Action priority
+
+Actions should look as prominent as their consequence, not merely as prominent as their semantic tag. Use the shared button variants so each action's emphasis follows the component contract.
+
+| Priority | Goal | Terra treatment |
+| --- | --- | --- |
+| Primary | Most obvious and high contrast. | A primary button variant. |
+| Secondary | Clear, but less prominent. | A secondary or outline button variant. |
+| Tertiary | Discoverable and link-like. | A ghost or text link treatment. |
+
+## Layout
+
+Layouts define the structural experience of a page or document. Make content grouping, navigation, and reading width intentional across screen sizes.
+
+### Layout roles
+
+Use the shared page frame for global navigation, theme, and page chrome; let each page own its content. The public homepage pairs a strong hue field with a calm reading column. The Media Kit uses numbered identity sections and a responsive image grid. Docs keeps navigation and tools compact around a clear content column. These layouts share roles without copying one another's geometry.
+
+The Website uses several page layouts as examples of these roles:
+
+| Layout | Role |
+| --- | --- |
+| `Base.astro` | Shared document structure, theme, metadata, and global UI such as the toaster. |
+| `Dashboard.astro` | Authenticated navigation and user controls. |
+| `Static.astro` | Public navigation, search, and footer. |
+| `Modal.astro` | Focused dialog surface with an animated backdrop and optional footer. |
+
+These are Website implementations, not required layouts for every consumer.
+
+These optional examples show how the shared roles fit the public Website and Docs.
+
+===[Public homepage]
+
+![Terra Symposium public homepage with a dark hue field, pale reading column, and workshop photo](/_docs/assets/styling/1-colouring/3-design-language/assets/website-home.png "Public Website · editorial field and reading column")
+
+===
+
+===[Docs workspace]
+
+![Styling Docs workspace with a compact left navigation and a clear reading column](/_docs/assets/styling/1-colouring/3-design-language/assets/docs-workspace.png "Docs · compact navigation and reading space")
+
+===
+
+### Spacing system
+
+A systematic approach makes layout easier to reason about. Start with a clear outside margin and one alignment grid. Use the established spacing scale, grid, flex, and width constraints instead of arbitrary pixel values or offsets.
+
+| Principle | Practice |
+| --- | --- |
+| Use a system | Apply the spacing scale, such as `p-4` and `space-y-8`, instead of arbitrary offsets. |
+| Constrain width | Limit long-form text with a readable measure such as `max-w-prose`. |
+| Use flexible grids | Build with grid and flex; use a stable width such as `w-64` only when the layout needs one. |
+| Group with space | Make the distance between groups at least twice the spacing within a group as a useful starting point. |
+| Avoid excess framing | Let spacing separate ideas; do not wrap every block in a Card. |
+
+For editorial content, a numbered kicker, strong heading, and brief supporting copy can establish the reading order before the main content. Use this pattern when it fits the content rather than as a requirement for every page.
+
+### Responsive structure
+
+Layouts should adapt without squeezing content. When columns stack or navigation collapses, preserve reading order and content grouping first.
+
+| Concern | Standard |
+| --- | --- |
+| Reading width | Constrain long-form content to a readable measure. |
+| Sidebars | Keep stable widths on large screens, then collapse or stack them on narrow screens. |
+| Grid density | Use fewer columns on small screens instead of shrinking content until it becomes cramped. |
+| Grouping rhythm | Retain clear between-group spacing when content stacks. |
+
+When space is tight, preserve hierarchy and reading order before decoration. Let content stack before text or controls become cramped, and reduce ornament before legibility. Balance expressive hue fields with pale reading space; keep tables and controls restrained on working surfaces.
+
+### Slides and tables
+
+Use a common safe margin and baseline across all five presentation layouts. A cover or divider can carry one oversized editorial phrase; content and table slides use smaller functional headings. Align captions, body, rules, and table columns to the same grid.
+
+Tables use left-aligned cells, generous padding, and subtle horizontal rules. Avoid vertical grid lines and alternating fills unless they communicate state.
+
+===[Presentation cover]
+
+![Presentation cover with an editable Terra text mark on a saturated field beside a pale panel](/_docs/assets/styling/2-documents/assets/presentation-cover.png "PowerPoint · editable text mark")
+
+===
+
+===[Presentation table]
+
+![Editable presentation table with aligned headings and horizontal row rules](/_docs/assets/styling/2-documents/assets/presentation-table.png "PowerPoint · restrained data layout")
+
+===
+
+Check the final render for long-text clipping, slide-edge collisions, image crop, and readable contrast. For UI, also check keyboard focus, mobile width, dark mode, and print.
+
+## Typography
+
+Typography is one of the strongest tools for clarity. A restrained scale and readable rhythm usually outperform a larger catalogue of decorative choices.
+
+### Type scale
+
+Use Terra's role-based type system rather than generic font-selection rules. Keep a small scale and avoid inventing intermediate sizes for every heading. See [Typography](/styling/1-styling/4-typography/) for the exact web and Office font names and role table.
+
+| Role | Use |
+| --- | --- |
+| Avara Bold Italic | Short editorial display phrases. |
+| Authentic Sans | Functional headings, body text, labels, and tables. |
+| Monospace | Code. |
+
+Avoid Avara for paragraphs, table cells, and small instructions. Inter serves some Docs chrome; it is not the public brand body face.
+
+### Font selection
+
+Choose fonts by their role in Terra's system. For body text, favour the registered Authentic Sans face and review its legibility in the actual interface. Keep Avara display phrases short and use the proper Bold Italic face where available; do not substitute a generic serif or simulate the face with fake weight or italic styling.
+
+In Office files, use the actual family names installed by the supplied font files. The registered web family `Authentic Sans` corresponds to the Office families `AUTHENTIC Sans 90`, `AUTHENTIC Sans 130`, and `AUTHENTIC Sans 150`; the Avara italic wordmark and display face uses Avara Bold with italic style.
+
+Missing fonts may silently fall back, so check the document on a computer without the Terra fonts as well. For an approved fallback, check that its body text has a generous x-height and that its available weights support the needed hierarchy.
+
+### Readability rules
+
+Readable type depends on line length, alignment, and line height as well as size. Check line breaks at the real viewport or output size.
+
+| Concern | Standard | Example |
+| --- | --- | --- |
+| Line length | Keep long-form lines around 45–75 characters where the layout permits. | `max-w-prose` or a constrained reading column. |
+| Alignment | Align mixed-size text deliberately, often on the baseline. | A metric and unit on one line. |
+| Line height | Use more leading for small text and long lines, less for large headings. | Relaxed body copy; tight display heading. |
+| Paragraph alignment | Prefer left alignment for paragraphs. | Long-form reading. |
+
+Keep display phrases short and review the final line breaks. Use weight and colour as well as size to distinguish levels.
+
+### Example
+
+The Media Kit pairs an Avara italic title with Authentic Sans descriptions, section headings, and labels. The reusable PowerPoint library uses Authentic Sans for headings and body so changing content remains predictable; its wordmark remains an image where the logo must retain its exact form.
+
+Use leading utilities to keep small copy comfortable and display headings compact:
+
+```tsx
+<h2 className="text-4xl font-bold leading-tight">A clear heading</h2>
+```
+
+## Components
+
+Component styling should stay consistent with the existing system. Compose shared building blocks rather than hand-rolling one-off primitives.
+
+### Shared components
+
+Terra's UI package contains shared components based on familiar primitives. Use the Terra component API and its canonical variants and sizes; do not copy generic Shadcn examples or old Tailwind colour classes into consumers. Make minimal changes to shared component logic and keep variants aligned with the project's existing usage.
+
+| Rule | Standard |
+| --- | --- |
+| Source | Use the shared Terra component for a common UI primitive. |
+| Alteration | Prefer a variant or composition over a fork of component behaviour. |
+| Consistency | Follow the component's documented variants and sizes. |
+
+See the [component reference](/styling/1-styling/2-components/) for the available components and their APIs.
+
+```tsx
+import { Button } from "@terra-symposium/styling/ui";
+
+export function SaveAction() {
+  return <Button variant="primary-tonal">Save changes</Button>;
+}
+```
+
+### Interaction states
+
+Components must communicate state clearly. An interface that hides focus, disabled, or loading states is not usable.
+
+| State | Standard |
+| --- | --- |
+| Focus | Provide a visible keyboard focus style at least as clear as hover. |
+| Disabled | Make controls visibly inactive without making their labels unreadable. |
+| Loading | Preserve layout stability so controls do not jump during asynchronous work. |
+| Status cues | Do not rely on colour alone to communicate success, warning, or error. |
+| Selected | Make the selected state clear and keep its contrast legible. |
+
+### Motion
+
+Motion should support comprehension, not decorate empty space. Use it to explain entry, hierarchy, or a state change; prefer a few meaningful transitions over constant micro-animations.
+
+| Rule | Standard |
+| --- | --- |
+| Purpose | Use animation to explain entry, hierarchy, or state change. |
+| Restraint | Prefer a few meaningful motions over constant micro-animations. |
+| Accessibility | Respect reduced-motion preferences when movement is nonessential. |
+
+## Iconography
+
+Choose icons by runtime context and then by metaphor. Keep the visual vocabulary consistent within each environment and reserve established icons for their existing meanings.
+
+### Icon sources
+
+Choose the icon library by runtime, not personal preference. Make the import path reflect that choice.
+
+| Context | Preferred source | Fallback |
+| --- | --- | --- |
+| Web application | Carbon Icons | None |
+| Sanity Studio | Carbon Icons | Sanity Icons when Carbon lacks the needed CMS metaphor. |
+
+### Astro icons
+
+Use [Carbon Icons](https://carbondesignsystem.com/guidelines/icons/library/) in the web application. Choose the Carbon icon that best expresses the task and keep its size and alignment consistent with surrounding controls and text.
+
+```astro
+---
+import { ArrowUpRight } from "@carbon/icons-react";
+---
+
+<ArrowUpRight className="inline size-4" aria-hidden="true" />
+```
+
+### Sanity icons
+
+Use Carbon Icons in Sanity where the metaphor exists. Use [Sanity Icons](https://icons.sanity.build/all) only when Carbon does not provide the CMS-specific meaning needed.
+
+```ts
+import { DocumentIcon } from "@sanity/icons";
+
+const preview = { media: DocumentIcon };
+```
+
+### Reserved icons
+
+Some icons already carry fixed meanings. Keep them exclusive to those contexts so users can recognize them reliably; do not repurpose an established icon for a different action or state.
+
+## Brand assets
+
+Use the Website Media Kit's horizontal italic wordmark on the Website and in print. On slide layouts, use an editable `terra symposium` text mark in Avara Bold Italic, aligned to the content inset; avoid an image with internal padding. A supplied consumer logo can replace the mark, and `logo: false` removes it. Install Avara Bold Italic for faithful native rendering.
+
+![Media Kit showing italic and regular Terra wordmarks, icon mark, and real workshop photography](/_docs/assets/styling/1-colouring/3-design-language/assets/website-media-kit.png "Public Website · logo files and photography")
+
+Workshop photographs show real students and events. Use them when the subject calls for a human image, preserve the focal point, and keep text away from busy regions. Give images useful alt text in UI and Docs. Avoid decorative stock imagery or placing a photo on every slide.
+
+[Open the Website Media Kit](https://terrasymposium.com/assets/) for the public reference. Website source logo files live in `astro/src/assets/logos/`.
+
+## References
+
+See [Hue and variants](/styling/1-styling/0-hue/), [Components](/styling/1-styling/2-components/), and [Typography](/styling/1-styling/4-typography/) for implementation details. The repository [UI skill](https://github.com/Terra-Symposium/styling/blob/development/docs/styling/1-styling/3-design-language/_SKILL.md) contains the implementation checklist.

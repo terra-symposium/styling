@@ -7,7 +7,7 @@ description: How Styling source, guidance, demos, and generated TypeScript refer
 
 Styling gives Terra applications one reusable control system and a common visual grammar. A component should be usable in an application, understandable from its reference page, and operable with keyboard and assistive technology. Its colors come from a hue-generated palette; its `variant` names express color and treatment, while layout and content stay with the host.
 
-The [Design language](/styling/1-colouring/3-design-language/) explains the visual roles: expressive editorial moments, restrained working surfaces, functional type, and readable contrast. [Hue and colour](/styling/1-colouring/0-hue/) defines the palette; [Variants](/styling/1-colouring/1-variants/) shows supported treatments. The component reference turns those principles into concrete controls and examples.
+The [Design language](/styling/1-styling/3-design-language/) explains the visual roles: expressive editorial moments, restrained working surfaces, functional type, and readable contrast. [Hue](/styling/1-styling/0-hue/) defines the palette and shows supported button and card treatments. The component reference turns those principles into concrete controls and examples.
 
 ## Sources of a component page
 

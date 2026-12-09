@@ -27,10 +27,15 @@ export function toStylingAliasEntry(s) {
   return [s.find, s.replacement];
 }
 
-const docsRoot = resolve(
-  dirname(fileURLToPath(import.meta.resolve("@terra-symposium/docs"))),
-  "../../..",
-);
+const localDocsRoot = resolve(projectRoot, "../docs");
+const docsRoot = existsSync(
+  resolve(localDocsRoot, "site/config/astro.config.mjs"),
+)
+  ? localDocsRoot
+  : resolve(
+      dirname(fileURLToPath(import.meta.resolve("@terra-symposium/docs"))),
+      "../../..",
+    );
 const localDocsCatalog = resolve(
   projectRoot,
   "../docs/site/src/lib/catalog.ts",
@@ -71,7 +76,6 @@ const testRoutes = {
 };
 export default {
   ...docsCfg,
-  srcDir: resolve(projectRoot, "docs-site-src"),
   vite: {
     ...docsCfg.vite,
     ssr: {

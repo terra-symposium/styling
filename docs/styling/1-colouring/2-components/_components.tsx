@@ -32,7 +32,6 @@ CONFIG
 
 const NUMBER_REGEX = /number/;
 
-const BORDER_P_1_CLASS = "border p-1";
 const GRID_GAP_3_CLASS = "grid gap-3";
 
 const GROUP_ORDER = [
@@ -101,6 +100,10 @@ const DEMO_REGISTRY = Object.fromEntries(
         variant?: string;
         triggerVariant?: string;
         selection?: "none" | "surface" | "line";
+        showCopyButtons?: boolean;
+        showHeaders?: boolean;
+        showFooters?: boolean;
+        showLineNumbers?: boolean;
       }>;
       exampleCode: string;
     }>("./_demos/*.tsx", { eager: true }),
@@ -115,6 +118,10 @@ const DEMO_REGISTRY = Object.fromEntries(
       variant?: string;
       triggerVariant?: string;
       selection?: "none" | "surface" | "line";
+      showCopyButtons?: boolean;
+      showHeaders?: boolean;
+      showFooters?: boolean;
+      showLineNumbers?: boolean;
     }>;
     code: string;
   }
@@ -387,7 +394,7 @@ function appearanceControls({
         }}
       />
       <DemoSelect
-        label="Type"
+        label="Variant"
         value={type}
         choices={[...types, ...specials]}
         onChange={(nextType) => {
@@ -503,41 +510,65 @@ function DemoCheckbox({
 }
 
 /**
+ * Renders a labelled switch for optional parts of the CodeBlock example.
+ *
+ * @param label - Accessible label for the switch.
+ * @param checked - Whether the switch is on.
+ * @param onChange - Called when the switch value changes.
+ *
+ * @return The labelled switch control.
+ */
+function DemoSwitch({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}): React.JSX.Element {
+  const id = React.useId();
+  return (
+    <div className="flex min-h-10 items-center gap-3 rounded-md border border-primary-5 bg-primary-1 px-3">
+      <UI.Switch
+        id={id}
+        checked={checked}
+        onCheckedChange={onChange}
+        aria-label={label}
+      />
+      <UI.Label htmlFor={id}>{label}</UI.Label>
+    </div>
+  );
+}
+
+/**
  * Renders an example snippet with the shared Docs code renderer.
  *
  * @param code - Source to display and copy.
  * @param lang - Syntax language for the Docs code block.
+ * @param className - Additional classes for the code block.
  *
  * @return The formatted, copyable code example.
  */
 function CopyableCode({
   code,
   lang = "tsx",
+  className,
 }: {
   code: string;
   lang?: string;
+  className?: string;
 }): React.JSX.Element {
-  const [copied, setCopied] = React.useState(false);
   return (
-    <div className="relative min-w-0">
-      <pre className="max-h-[32rem] overflow-auto rounded-md border border-primary-6 bg-primary-2 p-3 text-xs leading-relaxed">
-        <code data-language={lang}>{code}</code>
-      </pre>
-      <UI.Button
-        aria-label={copied ? "Copied" : "Copy"}
-        className="absolute right-2 top-2"
-        size="sm"
-        variant="gray-outline"
-        onClick={() => {
-          void navigator.clipboard.writeText(code).then(
-            () => setCopied(true),
-            () => setCopied(false),
-          );
-        }}
-      >
-        {copied ? "Copied" : "Copy"}
-      </UI.Button>
-    </div>
+    <UI.CodeBlock className={className}>
+      <UI.CodeBlockHeader>
+        <UI.CodeBlockTitle>{lang}</UI.CodeBlockTitle>
+        <UI.CodeBlockActions>
+          <UI.CodeBlockCopyButton value={code} />
+        </UI.CodeBlockActions>
+      </UI.CodeBlockHeader>
+      <UI.CodeBlockContent lineNumbers>{code}</UI.CodeBlockContent>
+    </UI.CodeBlock>
   );
 }
 
@@ -574,8 +605,24 @@ export function ComponentReference({
     : tgtNames.length > 0
       ? tgtNames
       : [docs.demoExport];
-  const [tgtMember, setTgtMember] = React.useState(tgtChoices[0]!);
+  const isCodeBlock = comp === "code-block";
+  const [tgtMember, setTgtMember] = React.useState(
+    isCodeBlock ? "CodeBlock" : tgtChoices[0]!,
+  );
   const opts = appearanceOpts(comp, tgtMember);
+  if (
+    comp === "code-block" &&
+    tgtMember === "CodeBlock" &&
+    !opts.some((opt) => opt.name === "variant")
+  ) {
+    opts.unshift({
+      name: "variant",
+      choices: Object.keys(UI.BUTTON_VARIANT_VALUES),
+      initial: "primary-tonal",
+      boolean: false,
+      numeric: false,
+    });
+  }
   const [vals, setVals] = React.useState<Record<string, string>>(() =>
     Object.fromEntries(opts.map((opt) => [opt.name, opt.initial])),
   );
@@ -591,6 +638,10 @@ export function ComponentReference({
   );
   const variant = opts.find((opt) => opt.name === "variant");
   const variantChoices = variant?.choices ?? [];
+  const [showCopyButtons, setShowCopyButtons] = React.useState(true);
+  const [showHeaders, setShowHeaders] = React.useState(true);
+  const [showFooters, setShowFooters] = React.useState(true);
+  const [showLineNumbers, setShowLineNumbers] = React.useState(true);
   const onTgtMemberChange = (member: string): void => {
     setTgtMember(member);
     setVals(
@@ -640,12 +691,14 @@ export function ComponentReference({
           <h4 className="title">Interactive example</h4>
           <div className="grid gap-4">
             <div className={CONTROL_GRID_CLASS}>
-              <DemoSelect
-                label="Component part"
-                value={tgtMember}
-                choices={tgtChoices}
-                onChange={onTgtMemberChange}
-              />
+              {!isCodeBlock && (
+                <DemoSelect
+                  label="Component part"
+                  value={tgtMember}
+                  choices={tgtChoices}
+                  onChange={onTgtMemberChange}
+                />
+              )}
               {variant && variantChoices.length > 0
                 ? (appearanceControls({
                     choices: variantChoices,
@@ -694,6 +747,30 @@ export function ComponentReference({
                     />
                   );
                 })}
+              {isCodeBlock && (
+                <>
+                  <DemoSwitch
+                    label="Show headers"
+                    checked={showHeaders}
+                    onChange={setShowHeaders}
+                  />
+                  <DemoSwitch
+                    label="Show copy buttons"
+                    checked={showCopyButtons}
+                    onChange={setShowCopyButtons}
+                  />
+                  <DemoSwitch
+                    label="Show line numbers"
+                    checked={showLineNumbers}
+                    onChange={setShowLineNumbers}
+                  />
+                  <DemoSwitch
+                    label="Show footers"
+                    checked={showFooters}
+                    onChange={setShowFooters}
+                  />
+                </>
+              )}
             </div>
             <UI.Tabs defaultValue="rendered" className="min-w-0 max-w-full">
               <UI.TabsList aria-label="Example view">
@@ -707,11 +784,19 @@ export function ComponentReference({
                       variant?: string;
                       triggerVariant?: string;
                       selection?: "none" | "surface" | "line";
+                      showCopyButtons?: boolean;
+                      showHeaders?: boolean;
+                      showFooters?: boolean;
+                      showLineNumbers?: boolean;
                     }) => React.ReactNode
                   )({
                     variant: undefined,
                     triggerVariant: undefined,
                     selection: undefined,
+                    showCopyButtons,
+                    showHeaders,
+                    showFooters,
+                    showLineNumbers,
                   }),
                   tgtMember,
                   appearanceProps,
@@ -750,135 +835,135 @@ export function ComponentReference({
           </div>
         </aside>
         <h3 id="component-api-heading">TypeScript API</h3>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] border-collapse text-left text-sm">
-            <thead>
-              <tr>
-                <th className="border p-2">API member and props</th>
-                <th className="border p-2">TypeScript signature</th>
-              </tr>
-            </thead>
-            <tbody>
-              {docs.members.map((member) => {
-                const props = member.props.filter(
-                  (prop) =>
-                    !prop.name.startsWith("on") &&
-                    !NON_DISPLAY_PROPS.has(prop.name),
-                );
-                return (
-                  <tr key={member.name}>
-                    <td className="border p-2 align-top">
-                      <div className="grid gap-1">
-                        <strong>{member.name}</strong>
-                        {member.summary ? <span>{member.summary}</span> : null}
-                        {member.tags.filter(
-                          (tag) =>
-                            !["docsId", "docsUseWhen", "docsDont"].includes(
-                              tag.name,
-                            ),
-                        ).length > 0 ? (
-                          <span className="text-sm text-primary-11">
-                            {member.tags
-                              .filter(
-                                (tag) =>
-                                  ![
-                                    "docsId",
-                                    "docsUseWhen",
-                                    "docsDont",
-                                  ].includes(tag.name),
-                              )
-                              .map((tag) => `@${tag.name} ${tag.text}`)
-                              .join(" · ")}
-                          </span>
-                        ) : null}
-                        {tgtChoices.includes(member.name) ? (
-                          <UI.Button
-                            variant="underline"
-                            size="sm"
+        <UI.DataTable
+          rows={docs.members}
+          rowKey="name"
+          tableWidth="medium"
+          columns={[
+            { key: "member", label: "API member and props" },
+            { key: "signature", label: "TypeScript signature" },
+          ]}
+          renderRow={(member) => {
+            const props = member.props.filter(
+              (prop) =>
+                !prop.name.startsWith("on") &&
+                !NON_DISPLAY_PROPS.has(prop.name),
+            );
+            return (
+              <UI.TableRow>
+                <UI.TableCell className="!p-2 align-top">
+                  <div className="grid gap-1">
+                    <strong>{member.name}</strong>
+                    {member.summary ? <span>{member.summary}</span> : null}
+                    {member.tags.filter(
+                      (tag) =>
+                        !["docsId", "docsUseWhen", "docsDont"].includes(
+                          tag.name,
+                        ),
+                    ).length > 0 ? (
+                      <span className="text-sm text-primary-11">
+                        {member.tags
+                          .filter(
+                            (tag) =>
+                              !["docsId", "docsUseWhen", "docsDont"].includes(
+                                tag.name,
+                              ),
+                          )
+                          .map((tag) => `@${tag.name} ${tag.text}`)
+                          .join(" · ")}
+                      </span>
+                    ) : null}
+                    {tgtChoices.includes(member.name) ? (
+                      <UI.Button
+                        variant="underline"
+                        size="sm"
 
-                            className="w-fit"
-                            onClick={() => {
-                              onTgtMemberChange(member.name);
-                              document
-                                .getElementById("component-example-heading")
-                                ?.scrollIntoView({
-                                  behavior: "smooth",
-                                  block: "start",
-                                });
-                            }}
-                          >
-                            Preview this export
-                          </UI.Button>
-                        ) : null}
-                        {props.length > 0 ? (
-                          <details className="mt-2">
-                            <summary className="cursor-pointer font-medium">
-                              Props ({props.length})
-                            </summary>
-                            <div className="mt-2 overflow-x-auto">
-                              <table className="w-full min-w-[600px] border-collapse text-xs">
-                                <thead>
-                                  <tr>
-                                    <th className={BORDER_P_1_CLASS}>Prop</th>
-                                    <th className={BORDER_P_1_CLASS}>Type</th>
-                                    <th className={BORDER_P_1_CLASS}>
-                                      Default
-                                    </th>
-                                    <th className={BORDER_P_1_CLASS}>
-                                      Description
-                                    </th>
-                                  </tr>
-                                </thead>
-                                <tbody>
-                                  {props.map((prop) => (
-                                    <tr key={prop.name}>
-                                      <td className={BORDER_P_1_CLASS}>
-                                        <code>{prop.name}</code>
-                                        {prop.optional ? "?" : ""}
-                                      </td>
-                                      <td className={BORDER_P_1_CLASS}>
-                                        <code className="break-all">
-                                          {prop.type}
-                                        </code>
-                                        {prop.choices.length > 0 && (
-                                          <small className="block">
-                                            Choices: {prop.choices.join(", ")}
-                                          </small>
-                                        )}
-                                      </td>
-                                      <td className={BORDER_P_1_CLASS}>
-                                        <code>
-                                          {"defaultValue" in prop
-                                            ? String(prop.defaultValue)
-                                            : "Not declared"}
-                                        </code>
-                                      </td>
-                                      <td className={BORDER_P_1_CLASS}>
-                                        {prop.description || "None"}
-                                      </td>
-                                    </tr>
-                                  ))}
-                                </tbody>
-                              </table>
-                            </div>
-                          </details>
-                        ) : null}
-                      </div>
-                    </td>
-                    <td className="border p-2 align-top">
-                      <div className="min-w-0 max-w-xl overflow-x-auto [&_.code-block]:mb-0">
-                        <CopyableCode
-                          code={member.signature}
-                          lang="typescript"
-                        />
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                        className="w-fit"
+                        onClick={() => {
+                          onTgtMemberChange(member.name);
+                          document
+                            .getElementById("component-example-heading")
+                            ?.scrollIntoView({
+                              behavior: "smooth",
+                              block: "start",
+                            });
+                        }}
+                      >
+                        Preview this export
+                      </UI.Button>
+                    ) : null}
+                    {props.length > 0 ? (
+                      <details className="mt-2">
+                        <summary className="cursor-pointer font-medium">
+                          Props ({props.length})
+                        </summary>
+                        <div className="mt-2">
+                          <UI.Table className="min-w-[600px] text-xs">
+                            <UI.TableHeader>
+                              <UI.TableRow>
+                                <UI.TableHead className="!h-auto !px-1 !py-1">
+                                  Prop
+                                </UI.TableHead>
+                                <UI.TableHead className="!h-auto !px-1 !py-1">
+                                  Type
+                                </UI.TableHead>
+                                <UI.TableHead className="!h-auto !px-1 !py-1">
+                                  Default
+                                </UI.TableHead>
+                                <UI.TableHead className="!h-auto !px-1 !py-1">
+                                  Description
+                                </UI.TableHead>
+                              </UI.TableRow>
+                            </UI.TableHeader>
+                            <UI.TableBody>
+                              {props.map((prop) => (
+                                <UI.TableRow key={prop.name}>
+                                  <UI.TableCell className="!p-1 align-top">
+                                    <code>{prop.name}</code>
+                                    {prop.optional ? "?" : ""}
+                                  </UI.TableCell>
+                                  <UI.TableCell className="!p-1 align-top">
+                                    <code className="break-all">
+                                      {prop.type}
+                                    </code>
+                                    {prop.choices.length > 0 && (
+                                      <small className="block">
+                                        Choices: {prop.choices.join(", ")}
+                                      </small>
+                                    )}
+                                  </UI.TableCell>
+                                  <UI.TableCell className="!p-1 align-top">
+                                    <code>
+                                      {"defaultValue" in prop
+                                        ? String(prop.defaultValue)
+                                        : "Not declared"}
+                                    </code>
+                                  </UI.TableCell>
+                                  <UI.TableCell className="!p-1 align-top">
+                                    {prop.description || "None"}
+                                  </UI.TableCell>
+                                </UI.TableRow>
+                              ))}
+                            </UI.TableBody>
+                          </UI.Table>
+                        </div>
+                      </details>
+                    ) : null}
+                  </div>
+                </UI.TableCell>
+                <UI.TableCell className="!p-0 align-top">
+                  <div className="min-w-0 w-full overflow-x-auto">
+                    <CopyableCode
+                      code={member.signature}
+                      lang="typescript"
+                      className="m-0 w-full max-w-none rounded-none border-0"
+                    />
+                  </div>
+                </UI.TableCell>
+              </UI.TableRow>
+            );
+          }}
+        />
       </section>
     </div>
   );

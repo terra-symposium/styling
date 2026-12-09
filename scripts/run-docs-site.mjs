@@ -11,6 +11,7 @@ IMPORTS
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { existsSync } from "node:fs";
 import { mkdir, readFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
 import {
@@ -29,10 +30,15 @@ await mkdir(resolve(root, "dist/cache/astro-types"), { recursive: true });
 await mkdir(resolve(root, "dist/cache/docs/astro-types"), { recursive: true });
 const docs =
   JSON.parse(await readFile(resolve(root, "package.json"), "utf8")).docs ?? {};
-const docsRoot = resolve(
-  dirname(fileURLToPath(import.meta.resolve("@terra-symposium/docs"))),
-  "../../..",
-);
+const localDocsRoot = resolve(root, "../docs");
+const docsRoot = existsSync(
+  resolve(localDocsRoot, "site/config/astro.config.mjs"),
+)
+  ? localDocsRoot
+  : resolve(
+      dirname(fileURLToPath(import.meta.resolve("@terra-symposium/docs"))),
+      "../../..",
+    );
 const mode = process.argv[2] ?? "dev";
 const port = process.argv[3] ?? "2030";
 const env = {
@@ -66,6 +72,13 @@ const astroArgs = [
 /*//////////////////////////////////////////////////
 HELPERS
 //////////////////////////////////////////////////*/
+
+// Build the local Docs source when the sibling repository is available.
+if (docsRoot === localDocsRoot)
+  runDocsCommand("pnpm", ["--dir", docsRoot, "run", "build"], {
+    cwd: root,
+    env,
+  });
 
 /**
  * Runs a child process in the repository with the docs site's environment.

@@ -33,6 +33,7 @@ export * from "./avatar.js";
 export { AvatarImg as AvatarImage } from "./avatar.js";
 export * from "./badge.js";
 export * from "./bubble.js";
+export * from "./code-block.js";
 export * from "./card.js";
 export * from "./empty.js";
 export * from "./hint.js";

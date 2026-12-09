@@ -18,6 +18,8 @@ export const componentNotes = {
   badge: "Use a short status label; color alone should not carry the meaning.",
   bubble:
     "Use for compact message content and keep the message text selectable.",
+  "code-block":
+    "Use for source code and terminal output. Add a title when context helps, and keep copy controls keyboard accessible.",
   button:
     "Use Button for shared action variants, focus treatment, loading, and disabled states.",
   "button-group": "Group related actions and keep each button label distinct.",

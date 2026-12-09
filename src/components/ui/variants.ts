@@ -135,7 +135,7 @@ const ACTION_TREATMENT_VALS = flattenColorTypeGrid({
   secondary: {
     saturated: "not-disabled:hover:bg-secondary-10 border border-secondary-10 bg-secondary-9 text-white",
     outline: "not-disabled:hover:bg-secondary-2 border border-secondary-6 text-secondary-12",
-    ghost: "enabled:hover:bg-secondary-3 text-secondary-11",
+    ghost: "enabled:hover:bg-secondary-4 text-secondary-11",
     tonal: "not-disabled:hover:bg-secondary-4 border border-secondary-6 bg-secondary-3 text-secondary-11",
     underline: "p-0 text-secondary-11 enabled:hover:underline",
     glass: "border border-white/15 bg-secondary-9/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-secondary-9/50",
@@ -143,7 +143,7 @@ const ACTION_TREATMENT_VALS = flattenColorTypeGrid({
   gray: {
     saturated: "not-disabled:hover:bg-gray-10 border border-gray-10 bg-gray-9 text-white",
     outline: "not-disabled:hover:bg-gray-2 border border-gray-6 text-gray-12",
-    ghost: "enabled:hover:bg-gray-2 text-gray-12",
+    ghost: "enabled:hover:bg-gray-3 text-gray-12",
     tonal: "not-disabled:hover:bg-gray-3 border border-gray-6 bg-gray-2 text-gray-12",
     underline: "p-0 text-gray-11 enabled:hover:underline",
     glass: "border border-white/15 bg-gray-9/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-gray-9/50",
@@ -159,7 +159,7 @@ const ACTION_TREATMENT_VALS = flattenColorTypeGrid({
   success: {
     saturated: "not-disabled:hover:bg-emerald-800 border border-emerald-700 bg-emerald-700 text-white",
     outline: "not-disabled:hover:bg-emerald-50 border border-emerald-700 text-emerald-800 dark:border-emerald-500 dark:text-emerald-300 dark:hover:bg-emerald-950",
-    ghost: "text-emerald-800 enabled:hover:bg-emerald-50 dark:text-emerald-300 dark:enabled:hover:bg-emerald-950",
+    ghost: "text-emerald-800 enabled:hover:bg-emerald-100 dark:text-emerald-300 dark:enabled:hover:bg-emerald-900",
     tonal: "not-disabled:hover:bg-emerald-100 border border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100",
     underline: "p-0 text-emerald-800 enabled:hover:underline dark:text-emerald-300",
     glass: "border border-white/15 bg-emerald-700/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-emerald-700/50",
@@ -167,7 +167,7 @@ const ACTION_TREATMENT_VALS = flattenColorTypeGrid({
   caution: {
     saturated: "not-disabled:hover:bg-amber-800 border border-amber-700 bg-amber-700 text-white",
     outline: "not-disabled:hover:bg-amber-50 border border-amber-700 text-amber-800 dark:border-amber-500 dark:text-amber-300 dark:hover:bg-amber-950",
-    ghost: "text-amber-800 enabled:hover:bg-amber-50 dark:text-amber-300 dark:enabled:hover:bg-amber-950",
+    ghost: "text-amber-800 enabled:hover:bg-amber-100 dark:text-amber-300 dark:enabled:hover:bg-amber-900",
     tonal: "not-disabled:hover:bg-amber-100 border border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100",
     underline: "p-0 text-amber-800 enabled:hover:underline dark:text-amber-300",
     glass: "border border-white/15 bg-amber-700/40 text-white/90 shadow-lg backdrop-blur-xl hover:bg-amber-700/50",
@@ -203,10 +203,10 @@ const ACTION_SIZE_VALS = {
   lg: "h-11 rounded-md px-4",
   xl: "h-14 rounded-md px-9 py-3 text-lg",
   default: "h-10 px-4 py-2",
-  icon: "size-10",
-  "icon-xs": "size-8",
-  "icon-sm": "size-9",
-  "icon-lg": "size-11",
+  icon: "p-1",
+  "icon-xs": "size-8 p-2",
+  "icon-sm": "size-9 p-2",
+  "icon-lg": "size-11 p-2",
 } as const satisfies Record<
   UiSize | "default" | "icon" | "icon-xs" | "icon-sm" | "icon-lg",
   string
@@ -298,6 +298,7 @@ export const TOGGLE_VARIANTS = cva(cn(ACTION_BASE, "border border-primary-6"), {
 SURFACE CONTRACTS
 //////////////////////////////////////////////////*/
 
+// prettier-ignore
 const SURFACE_MATRIX_VALS = flattenColorTypeGrid({
   primary: {
     default: "border-primary-6 bg-primary-9 text-primary-1",
@@ -305,8 +306,7 @@ const SURFACE_MATRIX_VALS = flattenColorTypeGrid({
     ghost: "border-transparent bg-transparent text-primary-12",
     tonal: "border-primary-6 bg-primary-2 text-primary-12",
     saturated: "border-primary-11 bg-primary-10 text-primary-1",
-    glass:
-      "border border-white/15 bg-primary-9/35 text-white shadow-lg backdrop-blur-xl",
+    glass: "border border-white/15 bg-primary-9/35 text-white shadow-lg backdrop-blur-xl",
   },
   secondary: {
     default: "border-secondary-6 bg-secondary-7 text-secondary-1",
@@ -314,8 +314,7 @@ const SURFACE_MATRIX_VALS = flattenColorTypeGrid({
     ghost: "border-transparent bg-transparent text-secondary-12",
     tonal: "border-secondary-6 bg-secondary-2 text-secondary-11",
     saturated: "border-secondary-11 bg-secondary-7 text-secondary-1",
-    glass:
-      "border border-white/15 bg-secondary-9/35 text-white shadow-lg backdrop-blur-xl",
+    glass: "border border-white/15 bg-secondary-9/35 text-white shadow-lg backdrop-blur-xl",
   },
   gray: {
     default: "border-gray-7 bg-gray-9 text-white",
@@ -323,45 +322,31 @@ const SURFACE_MATRIX_VALS = flattenColorTypeGrid({
     ghost: "border-transparent bg-transparent text-gray-12",
     tonal: "border-gray-6 bg-gray-2 text-gray-11",
     saturated: "border-gray-11 bg-gray-9 text-white",
-    glass:
-      "border border-white/15 bg-gray-9/30 text-white shadow-lg backdrop-blur-xl",
+    glass: "border border-white/15 bg-gray-9/30 text-white shadow-lg backdrop-blur-xl",
   },
   destructive: {
-    default:
-      "border-red-500 bg-red-50 text-red-950 dark:border-red-800 dark:bg-red-950 dark:text-red-50",
-    outline:
-      "border-red-500 bg-transparent text-red-900 dark:border-red-800 dark:text-red-100",
+    default: "border-red-500 bg-red-50 text-red-950 dark:border-red-800 dark:bg-red-950 dark:text-red-50",
+    outline: "border-red-500 bg-transparent text-red-900 dark:border-red-800 dark:text-red-100",
     ghost: "border-transparent bg-transparent text-red-900 dark:text-red-100",
-    tonal:
-      "border-red-300 bg-red-50/70 text-red-900 dark:border-red-800 dark:bg-red-950/50 dark:text-red-100",
-    saturated:
-      "border-rose-700 bg-rose-600 text-white dark:border-rose-800 dark:bg-rose-900",
-    glass:
-      "border border-white/15 bg-red-700/30 text-white shadow-lg backdrop-blur-xl",
+    tonal: "border-red-300 bg-red-50/70 text-red-900 dark:border-red-800 dark:bg-red-950/50 dark:text-red-100",
+    saturated: "border-rose-700 bg-rose-600 text-white dark:border-rose-800 dark:bg-rose-900",
+    glass: "border border-white/15 bg-red-700/30 text-white shadow-lg backdrop-blur-xl",
   },
   success: {
-    default:
-      "border border-emerald-300 bg-white text-emerald-900 shadow-sm dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100",
-    outline:
-      "border-2 border-emerald-400 bg-transparent text-emerald-900 dark:border-emerald-700 dark:text-emerald-100",
+    default: "border border-emerald-300 bg-white text-emerald-900 shadow-sm dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100",
+    outline: "border-2 border-emerald-400 bg-transparent text-emerald-900 dark:border-emerald-700 dark:text-emerald-100",
     ghost: "border-0 bg-transparent text-emerald-900 dark:text-emerald-100",
-    tonal:
-      "border border-emerald-300 bg-emerald-50/60 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-100",
+    tonal: "border border-emerald-300 bg-emerald-50/60 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-100",
     saturated: "border-emerald-800 bg-emerald-700 text-white",
-    glass:
-      "border border-white/15 bg-emerald-700/30 text-white shadow-lg backdrop-blur-xl",
+    glass: "border border-white/15 bg-emerald-700/30 text-white shadow-lg backdrop-blur-xl",
   },
   caution: {
-    default:
-      "border border-amber-300 bg-white text-amber-950 shadow-sm dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100",
-    outline:
-      "border-2 border-amber-400 bg-transparent text-amber-950 dark:border-amber-700 dark:text-amber-100",
+    default: "border border-amber-300 bg-white text-amber-950 shadow-sm dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100",
+    outline: "border-2 border-amber-400 bg-transparent text-amber-950 dark:border-amber-700 dark:text-amber-100",
     ghost: "border-0 bg-transparent text-amber-950 dark:text-amber-100",
-    tonal:
-      "border border-amber-300 bg-amber-50/60 text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100",
+    tonal: "border border-amber-300 bg-amber-50/60 text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100",
     saturated: "border-amber-800 bg-amber-700 text-white",
-    glass:
-      "border border-white/15 bg-amber-700/30 text-white shadow-lg backdrop-blur-xl",
+    glass: "border border-white/15 bg-amber-700/30 text-white shadow-lg backdrop-blur-xl",
   },
 } satisfies Record<
   UiColor,
@@ -382,6 +367,7 @@ export const SURFACE_VARIANTS = cva("", {
   variants: {
     variant: {
       ...SURFACE_MATRIX_VALS,
+      // prettier-ignore
       ...({
         "primary-default": SURFACE_MATRIX_VALS.primary,
         "secondary-default": SURFACE_MATRIX_VALS.secondary,
@@ -389,18 +375,14 @@ export const SURFACE_VARIANTS = cva("", {
         "destructive-default": SURFACE_MATRIX_VALS.destructive,
         "success-default": SURFACE_MATRIX_VALS.success,
         "caution-default": SURFACE_MATRIX_VALS.caution,
-        correct:
-          "border-emerald-700 bg-emerald-50 text-emerald-950 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-50",
+        correct: "border-emerald-700 bg-emerald-50 text-emerald-950 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-50",
         error: SURFACE_MATRIX_VALS.destructive,
         info: "border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-100",
-        success:
-          "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100",
-        warning:
-          "border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100",
+        success: "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100",
+        warning: "border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100",
         transparent: "",
         /* for shadcn controls, not general usage -- done for emphasis. */
-        control:
-          "border border-primary-6 bg-white text-primary-12 dark:bg-black",
+        control: "border border-primary-6 bg-white text-primary-12 dark:bg-black",
         dark: "border border-white/10 bg-white/5 text-white",
       } as const),
     },
@@ -419,65 +401,42 @@ export const SURFACE_VARIANTS = cva("", {
 FORM CONTROL CONTRACTS
 //////////////////////////////////////////////////*/
 
+// prettier-ignore
 const FORM_CONTROL_MATRIX_VALS = flattenColorTypeGrid({
   primary: {
-    default:
-      "border-primary-6 bg-white text-primary-12 placeholder:text-primary-11 dark:bg-black",
-    outline:
-      "border-primary-6 bg-transparent text-primary-12 placeholder:text-primary-11",
-    ghost:
-      "border-transparent bg-transparent text-primary-12 placeholder:text-primary-11",
-    tonal:
-      "border-primary-6 bg-primary-2 text-primary-12 placeholder:text-primary-11",
+    default: "border-primary-6 bg-white text-primary-12 placeholder:text-primary-11 dark:bg-black",
+    outline: "border-primary-6 bg-transparent text-primary-12 placeholder:text-primary-11",
+    ghost: "border-transparent bg-transparent text-primary-12 placeholder:text-primary-11",
+    tonal: "border-primary-6 bg-primary-2 text-primary-12 placeholder:text-primary-11",
   },
   secondary: {
-    default:
-      "border-secondary-6 bg-white text-secondary-12 placeholder:text-secondary-11 dark:bg-black",
-    outline:
-      "border-secondary-6 bg-transparent text-secondary-12 placeholder:text-secondary-11",
-    ghost:
-      "border-transparent bg-transparent text-secondary-12 placeholder:text-secondary-11",
-    tonal:
-      "border-secondary-6 bg-secondary-2 text-secondary-12 placeholder:text-secondary-11",
+    default: "border-secondary-6 bg-white text-secondary-12 placeholder:text-secondary-11 dark:bg-black",
+    outline: "border-secondary-6 bg-transparent text-secondary-12 placeholder:text-secondary-11",
+    ghost: "border-transparent bg-transparent text-secondary-12 placeholder:text-secondary-11",
+    tonal: "border-secondary-6 bg-secondary-2 text-secondary-12 placeholder:text-secondary-11",
   },
   gray: {
-    default:
-      "border-gray-6 bg-white text-gray-12 placeholder:text-gray-10 dark:bg-black",
-    outline:
-      "border-gray-6 bg-transparent text-gray-12 placeholder:text-gray-10",
-    ghost:
-      "border-transparent bg-transparent text-gray-12 placeholder:text-gray-10",
-    tonal: "border-gray-6 bg-gray-2 text-gray-12 placeholder:text-gray-10",
+    default: "border-gray-6 bg-white text-gray-12 placeholder:text-gray-10 dark:bg-black",
+    outline: "border-gray-6 bg-transparent text-gray-12 placeholder:text-gray-10",
+    ghost: "border-transparent bg-transparent text-gray-12 placeholder:text-gray-10", tonal: "border-gray-6 bg-gray-2 text-gray-12 placeholder:text-gray-10",
   },
   destructive: {
-    default:
-      "border-red-600 bg-white text-red-950 placeholder:text-red-600 dark:bg-black dark:text-red-50",
-    outline:
-      "border-red-600 bg-transparent text-red-950 placeholder:text-red-600 dark:text-red-50",
-    ghost:
-      "border-transparent bg-transparent text-red-950 placeholder:text-red-600 dark:text-red-50",
-    tonal:
-      "border-red-600/50 bg-red-50 text-red-950 placeholder:text-red-600 dark:bg-red-950/50 dark:text-red-50",
+    default: "border-red-600 bg-white text-red-950 placeholder:text-red-600 dark:bg-black dark:text-red-50",
+    outline: "border-red-600 bg-transparent text-red-950 placeholder:text-red-600 dark:text-red-50",
+    ghost: "border-transparent bg-transparent text-red-950 placeholder:text-red-600 dark:text-red-50",
+    tonal: "border-red-600/50 bg-red-50 text-red-950 placeholder:text-red-600 dark:bg-red-950/50 dark:text-red-50",
   },
   success: {
-    default:
-      "border-emerald-600 bg-white text-emerald-950 placeholder:text-emerald-700 dark:bg-black dark:text-emerald-50",
-    outline:
-      "border-emerald-600 bg-transparent text-emerald-950 placeholder:text-emerald-700 dark:text-emerald-50",
-    ghost:
-      "border-transparent bg-transparent text-emerald-950 placeholder:text-emerald-700 dark:text-emerald-50",
-    tonal:
-      "border-emerald-600/50 bg-emerald-50 text-emerald-950 placeholder:text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-50",
+    default: "border-emerald-600 bg-white text-emerald-950 placeholder:text-emerald-700 dark:bg-black dark:text-emerald-50",
+    outline: "border-emerald-600 bg-transparent text-emerald-950 placeholder:text-emerald-700 dark:text-emerald-50",
+    ghost: "border-transparent bg-transparent text-emerald-950 placeholder:text-emerald-700 dark:text-emerald-50",
+    tonal: "border-emerald-600/50 bg-emerald-50 text-emerald-950 placeholder:text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-50",
   },
   caution: {
-    default:
-      "border-amber-600 bg-white text-amber-950 placeholder:text-amber-700 dark:bg-black dark:text-amber-50",
-    outline:
-      "border-amber-600 bg-transparent text-amber-950 placeholder:text-amber-700 dark:text-amber-50",
-    ghost:
-      "border-transparent bg-transparent text-amber-950 placeholder:text-amber-700 dark:text-amber-50",
-    tonal:
-      "border-amber-600/50 bg-amber-50 text-amber-950 placeholder:text-amber-700 dark:bg-amber-950/50 dark:text-amber-50",
+    default: "border-amber-600 bg-white text-amber-950 placeholder:text-amber-700 dark:bg-black dark:text-amber-50",
+    outline: "border-amber-600 bg-transparent text-amber-950 placeholder:text-amber-700 dark:text-amber-50",
+    ghost: "border-transparent bg-transparent text-amber-950 placeholder:text-amber-700 dark:text-amber-50",
+    tonal: "border-amber-600/50 bg-amber-50 text-amber-950 placeholder:text-amber-700 dark:bg-amber-950/50 dark:text-amber-50",
   },
 } satisfies Record<
   UiColor,

@@ -73,6 +73,7 @@ addGroup("Content and feedback", [
   "avatar",
   "badge",
   "bubble",
+  "code-block",
   "card",
   "empty",
   "hint",

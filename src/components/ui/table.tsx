@@ -37,6 +37,7 @@ function renderTable(
     <div className="relative w-full overflow-auto">
       <table
         ref={ref}
+        style={{ borderCollapse: "collapse" }}
         className={cn(
           "w-full caption-bottom rounded border-primary-6 text-sm",
           className,

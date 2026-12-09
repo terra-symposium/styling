@@ -1,5 +1,16 @@
 # @terra-symposium/styling
 
+## 0.4.0
+
+### Minor Changes
+
+- 76c3cbc: Rename destructive menu styling from the intent prop to the variant prop.
+- b335da7: Add a reusable, copyable CodeBlock UI component with optional line numbers and wrapping.
+
+### Patch Changes
+
+- 67085d5: Add server-rendered hue styles and select the matching light or dark semantic palette before client hydration.
+
 ## 0.3.0
 
 ### Minor Changes

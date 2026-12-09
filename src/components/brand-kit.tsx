@@ -214,20 +214,11 @@ export function MediaKitAssetCard({
       className={cn("group flex flex-col overflow-hidden", className)}
     >
       {media.href ? (
-        <a
-          href={media.href}
-          target={media.target}
-          rel={media.rel}
-          aria-label={media.ariaLabel}
-          className={media.className}
-          style={media.style}
-        >
+        <a {...media} aria-label={media.ariaLabel}>
           {img}
         </a>
       ) : (
-        <div className={media.className} style={media.style}>
-          {img}
-        </div>
+        <div {...media}>{img}</div>
       )}
       <CardFooter
         aria-label={actionsLabel || `${title} actions`}

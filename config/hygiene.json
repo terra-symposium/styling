@@ -3,7 +3,7 @@
   "tsconfig": "config/tsconfig.json",
   "typecheckCommand": {
     "command": "pnpm",
-    "args": ["exec", "tsc6", "--noEmit", "-p", "config/tsconfig.quality.json"]
+    "args": ["exec", "tsc6", "--noEmit", "-p", "config/tsconfig.hygiene.json"]
   },
   "sourceRoots": ["."],
   "skippedDirectories": ["node_modules", ".git", ".astro", "dist"],

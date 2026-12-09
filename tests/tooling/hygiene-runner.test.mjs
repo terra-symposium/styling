@@ -3,6 +3,10 @@
  * Verifies argument forwarding in the current Hygiene runner wrapper.
  */
 
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -16,7 +20,7 @@ test("Hygiene runner resolves repository scope and forwards non-delimiter argume
     ["scripts/hygiene-runner.mjs", "--", "--warn", "--", "--name=--", "quality"],
     {
       cwd: root,
-      env: { ...process.env, QUALITY_RUNNER_SCOPE_ONLY: "1" },
+      env: { ...process.env, HYGIENE_RUNNER_SCOPE_ONLY: "1" },
       encoding: "utf8",
     },
   );

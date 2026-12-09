@@ -31,13 +31,13 @@ if (packagePath.startsWith(".." + sep) || packagePath === "..")
   throw new Error(`Quality must run inside ${root}`);
 const repoPackage = packagePath === "" || packagePath === "config";
 const baseCfg = [
-  join(root, "quality.json"),
-  join(root, "config/quality.json"),
+  join(root, "hygiene.json"),
+  join(root, "config/hygiene.json"),
 ].find(existsSync);
-if (!baseCfg) throw new Error(`Missing quality.json in ${root}`);
+if (!baseCfg) throw new Error(`Missing hygiene.json in ${root}`);
 const args = process.argv.slice(2).filter((arg) => arg !== "--");
 
-if (process.env.QUALITY_RUNNER_SCOPE_ONLY === "1") {
+if (process.env.HYGIENE_RUNNER_SCOPE_ONLY === "1") {
   console.log(
     JSON.stringify({
       root,
@@ -115,7 +115,7 @@ if (!repoPackage) {
 const cacheRoot = join(root, "dist/cache/hygiene-runner");
 mkdirSync(cacheRoot, { recursive: true });
 const tmpDir = mkdtempSync(join(cacheRoot, "run-"));
-const cfgPath = join(tmpDir, "quality.json");
+const cfgPath = join(tmpDir, "hygiene.json");
 writeFileSync(cfgPath, JSON.stringify(raw));
 try {
   if (
@@ -125,7 +125,7 @@ try {
     !args.includes("--safe-fix")
   )
     args.push("--fix");
-  const override = process.env.STANDARDS_QUALITY_RUNNER;
+  const override = process.env.STANDARDS_HYGIENE_RUNNER;
   if (override)
     await (
       await import(pathToFileURL(override).href)

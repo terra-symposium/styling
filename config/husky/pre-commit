@@ -1,4 +1,4 @@
 #!/usr/bin/env sh
 git diff --cached --check
 pnpm run hygiene --warn
-pnpm exec documentation --config config/quality.json --warn
+pnpm exec documentation --config config/hygiene.json --warn

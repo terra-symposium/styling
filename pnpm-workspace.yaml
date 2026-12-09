@@ -1,6 +1,11 @@
 packages:
   - .
 
+allowBuilds:
+  '@carbon/icon-helpers': false
+  '@carbon/icons-react': false
+  esbuild: true
+
 virtualStoreDir: node_modules/.pnpm
 overrides:
   "@terra-symposium/docs": 0.6.3

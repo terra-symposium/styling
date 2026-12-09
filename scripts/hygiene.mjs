@@ -17,6 +17,6 @@ CONFIG
 //////////////////////////////////////////////////*/
 
 await runQualityFromCfg(
-  fileURLToPath(new URL("../config/quality.json", import.meta.url)),
+  fileURLToPath(new URL("../config/hygiene.json", import.meta.url)),
   process.argv.slice(2),
 );

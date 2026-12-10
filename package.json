@@ -64,7 +64,6 @@
 		"docs": "pnpm update --latest --recursive '@terra-symposium/*' && pnpm run build && node scripts/run-docs-site.mjs dev 2030",
 		"docs:check": "tsc6 -p config/tsconfig.docs.json --noEmit && node scripts/check-component-demos.mjs",
 		"docs:build": "pnpm run build && pnpm run docs:check && node scripts/run-docs-site.mjs build",
-		"docs:preview": "pnpm update --latest --recursive '@terra-symposium/*' && pnpm run build && node scripts/run-docs-site.mjs preview 2030",
 		"test": "pnpm run build && node scripts/run-test-domains.mjs",
 		"test:ui": "node scripts/test-report.mjs ui",
 		"test:theme": "node scripts/test-report.mjs theme",

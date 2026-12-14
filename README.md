@@ -22,7 +22,7 @@ pnpm run build
 pnpm run docs:build
 ```
 
-The guide content lives in [`docs/`](docs/). `@terra-symposium/docs` supplies its Astro site, navigation, search, styling, and 404 page. Run `pnpm run docs` to preview it locally or `pnpm run docs:build` to write the static site to `dist/site/`. The Components catalog shows live previews for exported component families. Agent workflows live in [`.agents/skills/`](.agents/skills/). The site is served from the domain root; reference screenshots use `/_docs/assets/...` URLs for assets copied from the content tree.
+The guide content lives in [`docs/`](docs/). `@terra-symposium/docs` supplies its Astro site, navigation, search, styling, and 404 page. Run `pnpm run docs` to serve it locally or `pnpm run docs:build` to write the static site to `dist/site/`. The Components catalog shows live previews for exported component families. Agent workflows live in [`.agents/skills/`](.agents/skills/). The site is served from the domain root; reference screenshots use `/_docs/assets/...` URLs for assets copied from the content tree.
 
 ### Usage
 
@@ -42,13 +42,7 @@ Start the Docs development server and open it in your browser:
 pnpm run docs
 ```
 
-To build the Docs site and open a local production preview:
-
-```sh
-pnpm run docs:preview
-```
-
-Both servers use port `2030`; stop the active process with `Ctrl+C`.
+The Docs server uses port `2030`; stop it with `Ctrl+C`. Run `pnpm run docs:build` to generate the static site.
 
 ### Checks
 

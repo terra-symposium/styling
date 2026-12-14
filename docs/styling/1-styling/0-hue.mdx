@@ -1,6 +1,6 @@
 ---
-title: Hue and colour
-description: Generate and apply Terra's primary, secondary, and gray scales.
+title: Hue
+description: Generate Terra palettes and choose supported button and card treatments.
 ---
 
 ## Hue and colour
@@ -85,6 +85,32 @@ const hue = 220;
 - `flattenColors(name, scale, prefix?)` creates a flat map from a light/dark color scale.
 
 The generated UI stylesheet provides the package defaults. Use `applyHue` when an application needs a different accent palette at runtime.
+
+## Variants
+
+The colour `matrix` is a visual index of supported combinations. Each row is a color; each column is a treatment. The examples show the real button and card components.
+
+### Button actions
+
+| Color       | saturated             | outline             | ghost             | tonal             | glass             | underline             |
+| ----------- | --------------------- | ------------------- | ----------------- | ----------------- | ----------------- | --------------------- |
+| primary     | primary-saturated     | primary-outline     | primary-ghost     | primary-tonal     | primary-glass     | primary-underline     |
+| secondary   | secondary-saturated   | secondary-outline   | secondary-ghost   | secondary-tonal   | secondary-glass   | secondary-underline   |
+| gray        | gray-saturated        | gray-outline        | gray-ghost        | gray-tonal        | gray-glass        | gray-underline        |
+| destructive | destructive-saturated | destructive-outline | destructive-ghost | destructive-tonal | destructive-glass | destructive-underline |
+| success     | success-saturated     | success-outline     | success-ghost     | success-tonal     | success-glass     | success-underline     |
+| caution     | caution-saturated     | caution-outline     | caution-ghost     | caution-tonal     | caution-glass     | caution-underline     |
+
+### Card surfaces
+
+| Color       | saturated             | outline             | ghost             | tonal             | glass             | underline |
+| ----------- | --------------------- | ------------------- | ----------------- | ----------------- | ----------------- | --------- |
+| primary     | primary-saturated     | primary-outline     | primary-ghost     | primary-tonal     | primary-glass     |           |
+| secondary   | secondary-saturated   | secondary-outline   | secondary-ghost   | secondary-tonal   | secondary-glass   |           |
+| gray        | gray-saturated        | gray-outline        | gray-ghost        | gray-tonal        | gray-glass        |           |
+| destructive | destructive-saturated | destructive-outline | destructive-ghost | destructive-tonal | destructive-glass |           |
+| success     | success-saturated     | success-outline     | success-ghost     | success-tonal     | success-glass     |           |
+| caution     | caution-saturated     | caution-outline     | caution-ghost     | caution-tonal     | caution-glass     |           |
 
 ## Native example
 

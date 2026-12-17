@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/progress.tsx
+ * docs/styling/1-styling/2-components/_demos/progress.tsx
  * Shows the progress component in the shared Styling gallery.
  */
 

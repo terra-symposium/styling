@@ -1,0 +1,68 @@
+---
+title: Design language reference
+description: Apply Terra visual roles across the Website, Docs, components, and Office files.
+---
+
+Use this reference for a Website page, Docs view, UI component, or native document. Follow the owning component contract where it is more specific; do not infer brand rules from one route.
+
+## Design system
+
+### Identity and hierarchy
+
+Terra pairs editorial, occasionally playful display moments with plain, readable interfaces. Establish the reading order with a section label, expressive heading where appropriate, short supporting copy, then content or action. Give major ideas room and place dense controls and data on quiet surfaces.
+
+The Website homepage uses a strong hue field beside a light content column. The Media Kit uses numbered labels, display headings, generous spacing, and a responsive image grid. Docs applies the same palette and type families in a denser workspace. Reuse these roles without copying a page's geometry.
+
+Use the horizontal italic Terra wordmark on the public Website and in print. PowerPoint masters use an editable `terra symposium` mark in Avara Bold Italic, aligned to the content inset. A supplied consumer logo may replace it; `logo: false` removes it.
+
+### Typography
+
+| Role | Family and weight | Use |
+| --- | --- | --- |
+| Editorial display | Avara Bold Italic; Office `Avara Bold` italic | Short Website and Docs display phrases; sparingly on custom slides. |
+| Functional heading | Authentic Sans 130 or 150; Office `AUTHENTIC Sans 130` or `AUTHENTIC Sans 150` | Interface sections, tables, controls, and reusable slides. |
+| Body and labels | Authentic Sans 90; Office `AUTHENTIC Sans 90` | Reading, instructions, metadata, and slide body. |
+| Code | Monospace; Docs chrome may use Inter | Code only; Inter is not the public brand body face. |
+
+CSS registers the web family `Authentic Sans` from the 90, 130, and 150 files. In Office, use the distinct installed family names listed above; `AUTHENTIC Sans` or `Authentic Sans` can silently fall back. Avara Bold Italic identifies as Avara Bold with italic style. Check PowerPoint text marks on a machine without the font installed. Avoid Avara for paragraphs, tables, small instructions, or every heading; do not fake bold or italic when the proper face is available. See [Typography](/styling/1-styling/4-typography/) for the role map.
+
+Dashboard layouts already render the page heading. Use a semantic `h2` with the Website `.h2` style for the primary content heading. Do not repeat the display title or substitute Georgia for Avara.
+
+### Colour
+
+Colour comes from one generated hue, not fixed brand hex values. Website defaults to a fresh value from `0..300`; a number fixes it and `null` selects grayscale. `colors(hue)` supplies primary and neutral scales. `colors(invert(hue))` supplies the complementary secondary accent and gray.
+
+The generator creates twelve-step light and dark scales; `null` uses Radix grayscale. Website `Base.astro` maps them to `--primary-*`, `--secondary-*`, and `--gray-*`. Native files use the same generator. See [Hue](/styling/1-styling/1-hue/) for the scale and API.
+
+Use light surfaces with dark text for business reading, technical reviews, and developer standups. Use a saturated primary-9 field for public emphasis and dark-scale surface and foreground for demos. Choose saturated-field text by contrast for its generated hue. Do not expose saturation presets or change `accentChroma` in document options.
+
+The scale steps are semantic: `primary-1` for page surfaces; 2–3 for quiet raised surfaces; 5–7 for borders and rules; 8–9 for accented controls and strong fields; 10–11 for supporting text; and 12 for reading text. Secondary is a companion accent, not a competing theme; gray provides neutral structure.
+
+Check legibility against the actual light or dark surface. On dark slides, verify the light foreground against the dark-scale surface; do not assume `primary-12` or `primary-1` has enough contrast in every hue.
+
+### Composition
+
+Build with a consistent outer inset, visible grid, and deliberate rhythm. Website content uses responsive horizontal padding (`px-8 sm:px-10 md:px-14`) and changes layout at breakpoints instead of squeezing desktop geometry.
+
+The homepage balances a dense hero field with a pale column; the Media Kit uses numbered kickers, large section intervals, and a responsive card grid. For Docs and data-heavy screens, keep controls compact and the reading column clear.
+
+Presentations use a shared safe margin and baseline. Covers and section dividers may use larger type and stronger surfaces; content and table slides use smaller functional headings. Align captions, body, rules, and table columns. Keep example slides on clean masters and authoring layouts on separate masters with placeholders.
+
+Leave useful open space without shrinking text to create a slide-sized void. Keep body copy brief, avoid stretched text boxes, and inspect rendered line breaks. Use imagery when it supports the subject; crop intentionally, keep text clear of busy regions, and write specific alt text.
+
+### Controls
+
+Use Styling components and canonical `variant` props for actions, surfaces, form controls, and feedback. The variant matrix owns colour and treatment; each component owns dimensions. Use `className` for layout or one-off geometry. See [Components](/styling/1-styling/2-components/) for the public API.
+
+Keep hover, focus-visible, selected, disabled, dark, and print states readable. Preserve semantic controls, keyboard order, and visible focus in dialogs, menus, accordions, and tabs. Use a Card only when content needs a surface boundary; do not add one merely to frame a table.
+
+## Review
+
+1. Classify the surface as editorial, interface, data, or document.
+2. Compare Website and Styling or Docs references before sizing.
+3. Check typical, contrasting, and grayscale hues; inspect light and dark.
+4. Render the actual route or Office file and check font fallback.
+5. Check overflow, clipping, image crop, alignment, and contrast.
+6. Inspect every slide and editable layout in a compatible viewer.
+
+Screenshots alone do not prove editability. Recheck source anchors when implementation changes: `src/styles/global.css`, `src/lib/tailwind-preset.ts`, `src/lib/hue.ts`, `src/components/ui/variants.ts`, Website `astro/src/layouts/Base.astro` and `astro/src/pages/index.astro`, and Docs `src/components/terra/pages/docs/_main.tsx` and `src/styles/prose.css`.

@@ -914,4 +914,3 @@ function escapeXml(val: string): string {
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&apos;");
 }
-export type { WordTemplateOptions } from '../lib/types.js';

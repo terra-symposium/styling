@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/switch.tsx
+ * docs/styling/1-styling/2-components/_demos/switch.tsx
  * Shows the switch component in the shared Styling gallery.
  */
 

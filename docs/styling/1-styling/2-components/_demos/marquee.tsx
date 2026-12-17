@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/marquee.tsx
+ * docs/styling/1-styling/2-components/_demos/marquee.tsx
  * Shows the marquee component in the shared Styling gallery.
  */
 

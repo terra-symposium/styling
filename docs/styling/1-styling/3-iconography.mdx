@@ -1,0 +1,43 @@
+---
+title: Iconography
+description: Choose icons by runtime and preserve established meanings.
+---
+
+## Choose a source
+
+Choose icons by runtime context and then by metaphor. Keep the visual vocabulary consistent within each environment and reserve established icons for their existing meanings.
+
+### Web and Studio
+
+Choose the icon library by runtime, not personal preference. Make the import path reflect that choice.
+
+| Context | Preferred source | Fallback |
+| --- | --- | --- |
+| Web application | Carbon Icons | None |
+| Sanity Studio | Carbon Icons | Sanity Icons when Carbon lacks the needed CMS metaphor. |
+
+### Astro icons
+
+Choose the Carbon icon that best expresses the task and keep its size and alignment consistent with surrounding controls and text.
+
+```astro
+---
+import { ArrowUpRight } from "@carbon/icons-react";
+---
+
+<ArrowUpRight className="inline size-4" aria-hidden="true" />
+```
+
+### Sanity icons
+
+When Carbon lacks the CMS-specific meaning, use [Sanity Icons](https://icons.sanity.build/all).
+
+```ts
+import { DocumentIcon } from "@sanity/icons";
+
+const preview = { media: DocumentIcon };
+```
+
+### Reserved icons
+
+Some icons already carry fixed meanings. Keep them exclusive to those contexts so users can recognize them reliably; do not repurpose an established icon for a different action or state.

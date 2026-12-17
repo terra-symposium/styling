@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/tabs.tsx
+ * docs/styling/1-styling/2-components/_demos/tabs.tsx
  * Shows the tabs component in the shared Styling gallery.
  */
 

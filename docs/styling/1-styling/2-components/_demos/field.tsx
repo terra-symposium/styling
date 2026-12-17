@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/field.tsx
+ * docs/styling/1-styling/2-components/_demos/field.tsx
  * Shows the field component in the shared Styling gallery.
  */
 

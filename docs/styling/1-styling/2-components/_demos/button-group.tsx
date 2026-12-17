@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/button-group.tsx
+ * docs/styling/1-styling/2-components/_demos/button-group.tsx
  * Shows the button group component in the shared Styling gallery.
  */
 

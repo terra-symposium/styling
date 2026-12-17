@@ -1,0 +1,28 @@
+---
+title: Browser accessibility
+description: Check rendered controls and assistive states before UI handoff.
+---
+
+## Inspect
+
+### Render
+
+1. Open the affected route at desktop and each changed breakpoint.
+2. Wait for data and media to settle before inspecting.
+3. Inspect the rendered page and its accessibility tree.
+
+### Interact
+
+Use representative controls with keyboard and pointer input. For graph or canvas views, check both fit-to-view and readable zoom.
+
+### Reject
+
+- Overlap, clipping, hidden controls, or unreadable labels.
+- Visual and accessible state mismatches.
+- Status communicated by colour alone.
+
+Run relevant narrow checks and `git diff --check`. A loading or error screenshot does not prove the requested UI works.
+
+## Handoff
+
+State the route, viewport, screenshot findings, accessibility findings, checks run, and remaining runtime constraints. Separate browser evidence from source and type checks. If a headed browser is unavailable, report that gap; do not claim visual completion.

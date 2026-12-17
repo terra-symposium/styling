@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/dialog.tsx
+ * docs/styling/1-styling/2-components/_demos/dialog.tsx
  * Shows the dialog component in the shared Styling gallery.
  */
 

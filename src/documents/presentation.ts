@@ -2128,4 +2128,3 @@ function escapeXml(val: string): string {
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&apos;");
 }
-export type { PresentationTemplateOptions } from '../lib/types.js';

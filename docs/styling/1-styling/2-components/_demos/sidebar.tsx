@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/sidebar.tsx
+ * docs/styling/1-styling/2-components/_demos/sidebar.tsx
  * Shows the sidebar component in the shared Styling gallery.
  */
 

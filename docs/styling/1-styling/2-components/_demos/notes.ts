@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/notes.ts
+ * docs/styling/1-styling/2-components/_demos/notes.ts
  * Provides accessibility and usage notes alongside the component demos.
  */
 // hygiene-ignore single-use -- The build-time AST visitor reads this authored literal by name; it is not a runtime import and remains the single source of demo usage guidance.

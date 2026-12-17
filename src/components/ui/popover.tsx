@@ -26,15 +26,8 @@ import {
 TYPES
 //////////////////////////////////////////////////*/
 
-/**
- * Props accepted by the styled Radix floating popover content panel.
- */
-type PopoverContentProps = React.ComponentPropsWithoutRef<
-  typeof PopoverPrimitive.Content
->;
-
 // TYPES
-import type { PopoverContentProps } from '../../lib/types.js';
+import type { PopoverContentProps } from "../../lib/types.js";
 
 /*//////////////////////////////////////////////////
 CONFIG

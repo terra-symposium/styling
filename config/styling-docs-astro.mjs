@@ -29,7 +29,7 @@ export function toStylingAliasEntry(s) {
 
 const localDocsRoot = resolve(projectRoot, "../docs");
 const docsRoot = existsSync(
-  resolve(localDocsRoot, "site/config/astro.config.mjs"),
+  resolve(localDocsRoot, "src/site/config/astro.config.mjs"),
 )
   ? localDocsRoot
   : resolve(
@@ -38,12 +38,12 @@ const docsRoot = existsSync(
     );
 const localDocsCatalog = resolve(
   projectRoot,
-  "../docs/site/src/lib/catalog.ts",
+  "../docs/src/site/src/lib/catalog.ts",
 );
 const docsStyle = resolve(docsRoot, "dist/lib/style.css");
 const { default: docsCfg } = await import(
   /* @vite-ignore */ pathToFileURL(
-    resolve(docsRoot, "site/config/astro.config.mjs"),
+    resolve(docsRoot, "src/site/config/astro.config.mjs"),
   ).href
 );
 const configuredAliases = docsCfg.vite?.resolve?.alias ?? [];
@@ -52,11 +52,11 @@ const stylingAliases = [
     find: "@terra-symposium/docs-site-catalog",
     replacement: existsSync(localDocsCatalog)
       ? localDocsCatalog
-      : resolve(docsRoot, "site/src/lib/catalog.ts"),
+      : resolve(docsRoot, "src/site/src/lib/catalog.ts"),
   },
   {
     find: "@terra-symposium/docs-site-catchall",
-    replacement: resolve(docsRoot, "site/src/pages/[...slug].astro"),
+    replacement: resolve(docsRoot, "src/site/src/pages/[...slug].astro"),
   },
   { find: /^\.\.\/\.\.\/dist\/lib\/style\.css$/, replacement: docsStyle },
   { find: "@terra-symposium/docs-site-style", replacement: docsStyle },

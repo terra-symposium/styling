@@ -1,0 +1,84 @@
+---
+title: Responsive layout
+description: Measure nested layout geometry at real breakpoint transitions.
+---
+
+## Find the constraint
+
+Trace layout from the page grid through the item shell to its internal composition and media. The first boundary that cannot shrink or wrap is usually where the overflow begins.
+
+<Nodes
+	nodes={[
+		{ id: 'page', type: 'origin', data: { title: 'Page grid' } },
+		{ id: 'shell', type: 'process', data: { title: 'Item shell' } },
+		{ id: 'content', type: 'process', data: { title: 'Composition' } },
+		{ id: 'media', type: 'terminator', data: { title: 'Media or nested view' } },
+	]}
+	edges={[
+		{ id: 'page-shell', source: 'page', target: 'shell' },
+		{ id: 'shell-content', source: 'shell', target: 'content' },
+		{ id: 'content-media', source: 'content', target: 'media' },
+	]}
+	direction='LR'
+	height={220}
+/>
+
+### Set geometry
+
+Choose grid tracks from usable item width, not breakpoint names. Move placement rules with the track-count breakpoint. Add `min-w-0` or `min-h-0` at shrinkable grid and flex boundaries.
+
+Keep header, preview, and fields as explicit regions. Bound media inside its assigned box; a full-row preview spans the internal grid, with fields below it.
+
+### Keep ownership clear
+
+Group data owns placement and gaps. Composition owns preview and fields. Reusable media fits its assigned box. Put composition-specific values in typed configuration, not scattered instance classes.
+
+### Preserve behavior
+
+Treat nested activities, charts, dashboards, and control rails as separate responsive layouts. Keep repeated previews equal when that is the contract. Empty optional overrides should fall back to canonical specimen data; expose controls for real generator inputs and rendering switches.
+
+:::caution[Keep unstyled shells clear]
+
+An unstyled variant has no background, border, shadow, radius, or inherited shell padding. Check computed styles as well as screenshots.
+
+:::
+
+## Verify the layout
+
+### Browser
+
+1. Open the real route in a headed browser.
+2. Record the CSS viewport and wait for hydration and media.
+3. Inspect screenshots and browser measurements together.
+
+### Breakpoints
+
+Check each active breakpoint immediately below, at, and above its transition. Include `sm` through `2xl` where present. Recheck adjacent widths after changing a breakpoint rule.
+
+### Measurements
+
+Record the measurements that determine whether this layout works:
+
+| Measure     | Evidence                                          |
+| ----------- | ------------------------------------------------- |
+| Overflow    | Document scroll width and viewport width.         |
+| Grid        | Expected track and item counts.                   |
+| Content     | Usable item and preview sizes; required controls. |
+| Alignment   | Spans, edges, and control rail placement.         |
+| Readability | Text fit, height caps, and shell styles.          |
+| Behavior    | A representative interaction at the target width. |
+
+Capture labelled before and after screenshots. For substantial reviews, use readable overlapping slices; an audit deck supports, but does not replace, geometry checks.
+
+## Reject these fixes
+
+- Fixed row heights or clipping that conceal intrinsic overflow.
+- Extra tracks that truncate labels, values, or controls.
+- Preview and field widths that no longer match.
+- Detached controls or placement around a full-row preview.
+- Truncation, collisions, or excessive wrapping treated as acceptable.
+- A layout that passes only at one convenient viewport.
+
+## Handoff
+
+Report the route, viewport matrix, measurements, screenshot evidence, console or runtime gaps, and source checks. Source inspection alone cannot verify responsive geometry.

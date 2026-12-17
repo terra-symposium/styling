@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/code-block.tsx
+ * docs/styling/1-styling/2-components/_demos/code-block.tsx
  * Shows the shared code block with a header, line numbers, and copy action.
  */
 

@@ -1,0 +1,42 @@
+---
+title: Typography
+description: Choose Terra display, heading, and reading fonts by role.
+---
+
+## Roles
+
+The role map separates editorial display from functional and body type.
+
+| Role | Web | Native Office | Use |
+| --- | --- | --- | --- |
+| Editorial display | `font-serif italic` · Avara Bold Italic | `Avara` | Short Website and Docs display moments; optional for bespoke slides. |
+| Functional heading | `font-sans font-semibold` · Authentic Sans 130 | `AUTHENTIC Sans 130` | UI and data headings. |
+| Body and labels | `font-sans` · Authentic Sans 90 | `AUTHENTIC Sans 90` | Reading copy, controls, tables, and slide details. |
+| Code | Monospace | Monospace | Source examples. |
+
+## Font names
+
+Website and Styling CSS register the web family `Authentic Sans` from the 90, 130, and 150 files. Native Office documents need the distinct installed family names `AUTHENTIC Sans 90`, `AUTHENTIC Sans 130`, and `AUTHENTIC Sans 150`. The Avara display face is Avara Bold with italic style. Inter serves some Docs chrome, not the public brand body face.
+
+:::caution[Check Office font names]
+
+Using the web family name in Office may silently fall back. Install the named Terra fonts before editing when faithful typography matters.
+
+:::
+
+## Scale and readability
+
+Use a small scale. Keep display phrases short, and use weight and colour as well as size to distinguish levels. Avoid inventing intermediate sizes for every heading.
+
+- Keep long-form lines around 45–75 characters.
+- Give small text and long lines more line height.
+- Left-align paragraphs and align mixed sizes deliberately.
+- Check line breaks at the actual viewport and output size.
+
+Avoid Avara for paragraphs, table cells, or small instructions. On a computer without the Terra fonts installed, Office may substitute a local font; check that fallback and retain the wordmark as an image where its exact form matters.
+
+## Example
+
+The Media Kit pairs an Avara italic title with Authentic Sans descriptions, section headings, and labels. The reusable PowerPoint library uses Authentic Sans for headings and body so changing content remains predictable.
+
+![Media Kit showing an Avara italic title above Authentic Sans descriptions and labels](/_docs/assets/styling/1-styling/0-workflow/assets/website-media-kit.png "Public Website · display and functional type")

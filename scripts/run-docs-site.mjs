@@ -12,7 +12,7 @@ import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { existsSync } from "node:fs";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile, copyFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
 import {
   handleChildExit,
@@ -32,7 +32,7 @@ const docs =
   JSON.parse(await readFile(resolve(root, "package.json"), "utf8")).docs ?? {};
 const localDocsRoot = resolve(root, "../docs");
 const docsRoot = existsSync(
-  resolve(localDocsRoot, "site/config/astro.config.mjs"),
+  resolve(localDocsRoot, "src/site/config/astro.config.mjs"),
 )
   ? localDocsRoot
   : resolve(
@@ -79,6 +79,15 @@ if (docsRoot === localDocsRoot)
     cwd: root,
     env,
   });
+
+// The local Docs compiler preserves .mjs files beside their TS source, while
+// its package build emits TS output under dist/lib/lib. Copy the shared regex
+// module to the relative path expected by that emitted JavaScript.
+if (docsRoot === localDocsRoot)
+  await copyFile(
+    resolve(docsRoot, "src/lib/regex.mjs"),
+    resolve(docsRoot, "dist/lib/lib/regex.mjs"),
+  );
 
 /**
  * Runs a child process in the repository with the docs site's environment.

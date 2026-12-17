@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/table.tsx
+ * docs/styling/1-styling/2-components/_demos/table.tsx
  * Shows the table component in the shared Styling gallery.
  */
 

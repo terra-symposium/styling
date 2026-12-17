@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/combobox.tsx
+ * docs/styling/1-styling/2-components/_demos/combobox.tsx
  * Shows the combobox component in the shared Styling gallery.
  */
 

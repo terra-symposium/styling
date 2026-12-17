@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/calendar.tsx
+ * docs/styling/1-styling/2-components/_demos/calendar.tsx
  * Shows the calendar component in the shared Styling gallery.
  */
 

@@ -21,6 +21,7 @@ import { TEXT_VARIANTS } from "./ui/variants.js";
 
 // TYPES
 import type { VariantProps } from "class-variance-authority";
+import type { FieldOrientation } from "../lib/types.js";
 
 // ORIENTATION RECIPE
 const fieldVariants = cva("", {
@@ -40,13 +41,7 @@ const fieldVariants = cva("", {
 TYPES
 //////////////////////////////////////////////////*/
 
-// ORIENTATION CONTRACT
-/**
- * Supported field group layouts, including container-responsive orientation.
- */
-export type FieldOrientation = NonNullable<
-  VariantProps<typeof fieldVariants>["orientation"]
->;
+// TYPES
 
 
 /*//////////////////////////////////////////////////
@@ -199,4 +194,3 @@ export function FieldError({
     </div>
   );
 }
-export type { FieldOrientation } from '../lib/types.js';

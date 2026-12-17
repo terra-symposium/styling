@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/docs-toolbar-frame.tsx
+ * docs/styling/1-styling/2-components/_demos/docs-toolbar-frame.tsx
  * Shows the docs toolbar frame component in the shared Styling gallery.
  */
 

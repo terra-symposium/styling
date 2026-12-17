@@ -36,6 +36,8 @@ import { TEXT_VARIANTS } from "./ui/variants.js";
 
 // TYPES
 import type { ChangeEvent, ComponentProps, ReactNode } from "react";
+import type { FormLayout, MappedCheckboxFormField, MappedFormField, MappedFormFieldGroup, MappedFormFieldsData, MappedFormFieldOrientation, MappedSelectOption } from "../lib/types.js";
+export type { MappedFormField } from "../lib/types.js";
 
 /*//////////////////////////////////////////////////
 TYPES
@@ -45,176 +47,6 @@ TYPES
 /**
  * Named layouts available to shared data-driven form fields.
  */
-export type FormLayout =
-  | "stacked"
-  | "compact"
-  | "spacious"
-  | "two-column"
-  | "two-column-sm"
-  | "two-column-compact-sm"
-  | "three-column"
-  | "four-column"
-  | "four-column-sm"
-  | "inline"
-  | "contents";
-
-/**
- * Per-field control and label placement used by mapped checkbox fields.
- */
-export type MappedFormFieldOrientation = "vertical" | "horizontal";
-
-// MAPPED FIELD CONTRACT
-/**
- * Defines a selectable value and its label for mapped select and radio fields.
- */
-export type MappedSelectOption = {
-  value: string;
-  label: ReactNode;
-  disabled?: boolean;
-};
-
-/**
- * Shared label, validation, and styling properties for mapped field variants.
- */
-type MappedFormFieldBase = {
-  key?: string;
-  id?: string;
-  label: ReactNode;
-  ariaLabel?: string;
-  className?: string;
-  controlClassName?: string;
-  labelClassName?: string;
-  descriptionClassName?: string;
-  required?: boolean;
-  description?: ReactNode;
-  helper?: ReactNode;
-  error?: ReactNode;
-};
-
-/**
- * Checkbox field whose orientation controls whether its control precedes the label.
- */
-type MappedCheckboxFormField = MappedFormFieldBase & {
-  type: "checkbox";
-  name?: string;
-  checked?: boolean;
-  defaultChecked?: boolean;
-  orientation?: MappedFormFieldOrientation;
-  disabled?: boolean;
-  onCheckedChange?: (checked: boolean) => void;
-  control?: never;
-};
-
-/**
- * Models a supplied control or input, select, textarea, checkbox, radio, or display field.
- */
-export type MappedFormField =
-  | (MappedFormFieldBase & {
-      control: ReactNode;
-      name?: string;
-      type?: ComponentProps<"input">["type"];
-      placeholder?: string;
-      autoComplete?: string;
-    })
-  | (MappedFormFieldBase & {
-      type: "input";
-      name?: string;
-      inputType?: ComponentProps<"input">["type"];
-      placeholder?: string;
-      accept?: string;
-      autoComplete?: string;
-      autoFocus?: boolean;
-      prefix?: ReactNode;
-      onClear?: () => void;
-      min?: string;
-      max?: string;
-      minLength?: number;
-      maxLength?: number;
-      step?: string;
-      suffix?: ReactNode;
-      defaultValue?: string;
-      value?: string;
-      onValueChange?: (val: string) => void;
-      onInputChange?: ComponentProps<"input">["onChange"];
-      disabled?: boolean;
-      control?: never;
-    })
-  | (MappedFormFieldBase & {
-      type: "select";
-      name?: string;
-      options: readonly MappedSelectOption[];
-      defaultValue?: string;
-      placeholder?: string;
-      disabled?: boolean;
-      value?: string;
-      onValueChange?: (val: string) => void;
-      control?: never;
-    })
-  | (MappedFormFieldBase & {
-      type: "textarea";
-      name?: string;
-      placeholder?: string;
-      rows?: number;
-      minLength?: number;
-      maxLength?: number;
-      defaultValue?: string;
-      value?: string;
-      onValueChange?: (val: string) => void;
-      disabled?: boolean;
-      control?: never;
-    })
-  | (MappedFormFieldBase & {
-      type: "slider";
-      name?: string;
-      min?: number;
-      max?: number;
-      step?: number;
-      defaultValue?: number;
-      value?: number;
-      disabled?: boolean;
-      onValueChange?: (val: number) => void;
-      control?: never;
-    })
-  | MappedCheckboxFormField
-  | (MappedFormFieldBase & {
-      type: "radio";
-      name?: string;
-      options: readonly MappedSelectOption[];
-      defaultValue?: string;
-      value?: string;
-      disabled?: boolean;
-      onValueChange?: (val: string) => void;
-      control?: never;
-    })
-  | (MappedFormFieldBase & {
-      type: "display";
-      value: string;
-      inputType?: ComponentProps<"input">["type"];
-      readOnly?: boolean;
-      disabled?: boolean;
-      control?: never;
-    });
-
-/**
- * Describes one titled section in a mapped form.
- */
-export type MappedFormFieldGroup = {
-  title?: ReactNode;
-  fields: readonly MappedFormField[];
-  grid?: string;
-  layout?: FormLayout;
-  className?: string;
-  titleClassName?: string;
-  groupClassName?: string;
-};
-
-/**
- * Groups several field sections under one MappedFormFields data prop.
- */
-export type MappedFormFieldsData = {
-  groups: readonly MappedFormFieldGroup[];
-};
-
 /*//////////////////////////////////////////////////
 CONFIG
 //////////////////////////////////////////////////*/
@@ -955,4 +787,3 @@ export function ConfirmationActions({
     </div>
   );
 }
-export type { FormLayout, MappedFormField, MappedFormFieldGroup, MappedFormFieldOrientation, MappedFormFieldsData, MappedSelectOption } from '../lib/types.js';

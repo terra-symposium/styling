@@ -26,6 +26,7 @@ import { BUTTON_VARIANT_VALUES } from "./variants.js";
 // TYPES
 import type { VariantProps } from "class-variance-authority";
 import type { ButtonVariant } from "./types.js";
+import type { CodeBlockActionsProps, CodeBlockContentProps, CodeBlockCopyButtonProps, CodeBlockFooterProps, CodeBlockHeaderProps, CodeBlockLineProps, CodeBlockProps, CodeBlockSectionProps, CodeBlockTitleProps } from "../../lib/types.js";
 
 /*//////////////////////////////////////////////////
 TYPES
@@ -102,51 +103,6 @@ const CODE_BLOCK_LINE_VARIANTS = cva(
 );
 
 const CodeBlockVariantCtx = React.createContext("default");
-
-/**
- * Props for the outer code block container.
- */
-type CodeBlockProps = React.ComponentPropsWithoutRef<"div"> &
-  VariantProps<typeof CODE_BLOCK_VARIANTS> & {
-    editor?: boolean;
-    fullHeight?: boolean;
-  };
-/**
- * Props for the code block header.
- */
-type CodeBlockHeaderProps = React.ComponentPropsWithoutRef<"div">;
-/**
- * Props for the code block title.
- */
-type CodeBlockTitleProps = React.ComponentPropsWithoutRef<"span">;
-/**
- * Props for the code block action group.
- */
-type CodeBlockActionsProps = React.ComponentPropsWithoutRef<"div">;
-/**
- * Props for selectable code content.
- */
-type CodeBlockContentProps = React.ComponentPropsWithoutRef<"pre"> & {
-  lineNumbers?: boolean;
-  startLine?: number;
-  wrap?: boolean;
-};
-/**
- * Props for a highlighted or diff code line.
- */
-type CodeBlockLineProps = React.ComponentPropsWithoutRef<"span"> &
-  VariantProps<typeof CODE_BLOCK_LINE_VARIANTS>;
-/**
- * Props for the code block footer.
- */
-type CodeBlockFooterProps = React.ComponentPropsWithoutRef<"div">;
-/**
- * Props for the copy button and its source value.
- */
-type CodeBlockCopyButtonProps = Omit<
-  React.ComponentPropsWithoutRef<typeof Button>,
-  "children" | "onClick"
-> & { value: string };
 
 /*//////////////////////////////////////////////////
 COMPONENTS

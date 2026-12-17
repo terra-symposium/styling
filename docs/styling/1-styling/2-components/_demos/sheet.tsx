@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/sheet.tsx
+ * docs/styling/1-styling/2-components/_demos/sheet.tsx
  * Shows the sheet component in the shared Styling gallery.
  */
 

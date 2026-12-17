@@ -16,20 +16,7 @@ import { CircleSolid as DotIcon } from "@carbon/icons-react";
 import { OTPInput, OTPInputContext } from "input-otp";
 
 // TYPES
-import type { InputOTPProps } from '../../lib/types.js';
-
-/*//////////////////////////////////////////////////
-TYPES
-//////////////////////////////////////////////////*/
-
-/**
- * OTP input props with an optional class hook for its container.
- */
-type InputOTPProps = React.ComponentPropsWithoutRef<typeof OTPInput> & {
-  containerClassName?: string;
-};
-
-
+import type { InputOTPProps } from "../../lib/types.js";
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/

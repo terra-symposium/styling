@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/skeleton.tsx
+ * docs/styling/1-styling/2-components/_demos/skeleton.tsx
  * Shows the skeleton component in the shared Styling gallery.
  */
 

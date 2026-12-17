@@ -85,7 +85,7 @@
   },
   "security": {
     "runtimeRoots": ["scripts", "playwright.config.ts"],
-    "clientRoots": ["site/src", "docs/styling/1-colouring"]
+    "clientRoots": ["site/src", "docs/styling/1-styling"]
   },
   "github": {
     "repositories": ["Terra-Symposium/styling"]

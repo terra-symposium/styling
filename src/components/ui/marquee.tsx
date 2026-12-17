@@ -15,45 +15,14 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { cn } from "../../lib/cn.js";
 
 // TYPES
-import type {
-  ElementType,
-  KeyboardEvent,
-  PointerEvent,
-  ReactNode,
-} from "react";
+import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
 
 /*//////////////////////////////////////////////////
 TYPES
 //////////////////////////////////////////////////*/
 
-/**
- * Configuration for repeated text, animation, interaction, and responsive row layout.
- */
-export type MarqueeProps = {
-  reverse?: boolean;
-  alternate?: boolean;
-  duration?: number;
-  delay?: number;
-  ease?: string | true;
-  pauseOnHover?: boolean;
-  pauseOnClick?: boolean;
-  className?: string;
-  rowClassName?: string;
-  size?: "sm" | "lg";
-  as?: ElementType;
-  terms?: string[];
-  separator?: string;
-  rows?: number;
-  fit?: boolean;
-  /**
-   * Wait to show the marquee until its responsive layout is measured.
-   */
-  measureBeforeShow?: boolean;
-  /**
-   * Give each row a random starting offset that stays fixed as it resizes.
-   */
-  randomizeDelay?: boolean;
-};
+/** Configuration for repeated text, animation, interaction, and responsive row layout. */
+import type { MarqueeProps } from "../../lib/types.js";
 
 const SPEEDS = [0.86, 1.08, 0.93, 1.17, 0.98, 1.12, 0.9, 1.04];
 

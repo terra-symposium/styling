@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/dropdown-menu.tsx
+ * docs/styling/1-styling/2-components/_demos/dropdown-menu.tsx
  * Shows the dropdown menu component in the shared Styling gallery.
  */
 

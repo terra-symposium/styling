@@ -1,0 +1,89 @@
+---
+title: Workflow
+description: Shape Terra's visual language, then validate accessible behaviour.
+---
+
+Terra pairs expressive editorial moments with calm, readable working surfaces. Design around the task first; use colour, type, shape, and language to give the result a consistent character.
+
+## Design cycle
+
+Start with the user's task and the content order. Work in low fidelity until the structure is clear, then build the smallest version in its real context. Review what it reveals and refine only the parts that need it.
+
+:::example[Review a first pass]
+
+Sketch the page in greyscale. Check whether the main action and reading order are obvious. Build that structure, inspect it at real content lengths and screen sizes, then adjust the specific hierarchy or layout problem you found.
+
+:::
+
+| Pass       | Focus                                                               |
+| ---------- | ------------------------------------------------------------------- |
+| Task       | What the person needs to read or do.                                |
+| Structure  | Content order, layout, and primary action.                          |
+| Expression | Colour, type, shape, imagery, and voice.                            |
+| Review     | Real content, interaction states, accessibility, and narrow widths. |
+
+## Validation
+
+Review the complete user task in a browser, from its entry point through completion. Use the accessibility tree and keyboard to confirm controls have clear names, focus follows the reading order, and focus remains visible. Selected, invalid, and disabled states must be exposed semantically and remain understandable without colour alone.
+
+### Responsive and motion
+
+Check narrow layouts for clipping, overlap, and unreachable controls. Preserve reading order as columns stack. Use motion only to explain a meaningful change and respect reduced-motion preferences. Keep loading, empty, error, and selected states clear in text or semantics, not colour alone.
+
+### Final review
+
+1. Open the affected route in a browser with real content.
+2. Inspect its accessibility tree, labels, states, and keyboard behavior.
+3. Check narrow widths, overflow, focus, and reduced motion.
+4. Render every Office page or slide and inspect it in a compatible editor.
+
+Reject clipped content, unreachable controls, unreadable labels, and mismatched states. Use the [responsive layout reference](/styling/1-styling/0-workflow/references/responsive-layout/) when measured breakpoints need investigation.
+
+## Visual character
+
+Use contrast between expressive and functional surfaces deliberately. Editorial moments can carry a strong hue and display type; dense controls, data, and long-form reading need quiet surfaces and clear functional type.
+
+![Terra homepage pairing an expressive dark hue field with a pale reading surface and workshop photography](/_docs/assets/styling/1-styling/0-workflow/assets/website-home.png)
+
+:::example[Keep the roles consistent]
+
+Use the same display and functional type roles across related screens. Let the public homepage carry the stronger visual statement, then keep navigation, forms, and supporting copy easy to scan.
+
+:::
+
+Colour, shape, and language should support the same purpose. A saturated field can make a page feel lively; rounded controls can soften it; direct labels keep actions clear. Avoid mixing visual cues without a reason.
+
+### Brand assets
+
+Use the Website Media Kit's horizontal italic wordmark on the Website and in print. On slides, use an editable `terra symposium` text mark in Avara Bold Italic, aligned to the content inset; avoid an image with internal padding. A supplied consumer logo can replace the mark, and `logo: false` removes it. Install Avara Bold Italic for faithful native rendering.
+
+![Terra Media Kit showing wordmarks, icon mark, and workshop photography](/_docs/assets/styling/1-styling/0-workflow/assets/website-media-kit.png)
+
+Use workshop photography when the subject calls for a human image. Preserve its focal point, keep text away from busy regions, and write useful alt text. Avoid decorative stock imagery or placing a photo on every slide. [Open the Website Media Kit](https://terrasymposium.com/assets/); source logo files live in `astro/src/assets/logos/`.
+
+## Shared systems
+
+Reuse a small set of colour roles, spacing steps, and elevation choices. Consistent decisions reduce visual drift and make later changes easier.
+
+| System    | Use                                                                  |
+| --------- | -------------------------------------------------------------------- |
+| Colour    | Generate a palette from a hue and apply semantic roles consistently. |
+| Spacing   | Use the established scale instead of arbitrary offsets.              |
+| Elevation | Keep depth restrained and consistent.                                |
+
+:::tip[Review in context]
+
+Check the interface with real text, focus, loading, empty, error, selected, and disabled states. A polished default view does not prove the full interaction is clear.
+
+:::
+
+## Guides
+
+| Guide                                               | Use it for                                          |
+| --------------------------------------------------- | --------------------------------------------------- |
+| [Hierarchy](/styling/1-styling/3-visual-hierarchy/) | Emphasis, supporting detail, and action priority.   |
+| [Layout](/styling/1-styling/3-layout/)              | Page structure, spacing, responsiveness, and grids. |
+| [Typography](/styling/1-styling/4-typography/)      | Font roles, scale, readability, and rendered type.  |
+| [Iconography](/styling/1-styling/3-iconography/)    | Icon sources and reserved meanings.                 |
+
+For implementation, see [Hue](/styling/1-styling/1-hue/), [Components](/styling/1-styling/2-components/), and the [UI skill](/styling/1-styling/0-workflow/_SKILL/).

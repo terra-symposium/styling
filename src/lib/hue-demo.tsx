@@ -16,7 +16,7 @@ import { Copy, Moon, Sun } from "@carbon/icons-react";
 import { Button, Label, Slider, Switch } from "../components/ui/index.js";
 
 // TYPES
-import type { ColorGenOpts } from "./types.js";
+import type { ColorGenOpts, HueDemoOptions, HueDemoPreviewProps, HueDemoProps } from "./types.js";
 
 /*//////////////////////////////////////////////////
 TYPES
@@ -25,30 +25,6 @@ TYPES
 /**
  * Required color-generation settings used by the hue demo.
  */
-export type HueDemoOptions = Required<ColorGenOpts>;
-
-/**
- * Properties for rendering the generated palette without its controls.
- */
-export type HueDemoPreviewProps = {
-  hue: number;
-  appearance?: "light" | "dark";
-  generatorOpts?: Required<ColorGenOpts>;
-  showGeneratorConstants?: boolean;
-  compact?: boolean;
-  className?: string;
-};
-
-/**
- * Optional controlled value, callback, and layout settings for the standalone hue demo.
- */
-export type HueDemoProps = {
-  hue?: number;
-  onHueChange?: (hue: number) => void;
-  compact?: boolean;
-  className?: string;
-};
-
 const GRID_GAP_2_CLASS = "grid gap-2";
 const FONT_MEDIUM_TEXT_PRIMARY_12_CLASS = "font-medium text-primary-12";
 
@@ -391,4 +367,3 @@ export function HueDemo({
     </div>
   );
 }
-export type { HueDemoOptions, HueDemoPreviewProps, HueDemoProps } from './types.js';

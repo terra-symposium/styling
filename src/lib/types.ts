@@ -22,11 +22,8 @@ import type * as React from 'react';
 import type { ComponentProps, ElementType, ReactNode } from 'react';
 import type { DayPicker } from 'react-day-picker';
 import type { FieldPath, FieldValues } from 'react-hook-form';
-import type { fieldVariants } from '../components/field.js';
 import type { Button } from '../components/ui/button.js';
-import type { CODE_BLOCK_LINE_VARIANTS, CODE_BLOCK_VARIANTS } from '../components/ui/code-block.js';
-import type { sidebarMenuButtonVariants } from '../components/ui/sidebar.js';
-import type { TooltipContent, tooltipVariants } from '../components/ui/tooltip.js';
+import type { TooltipContent } from '../components/ui/tooltip.js';
 import type { ACTION_VARIANTS } from '../components/ui/variants.js';
 
 /*//////////////////////////////////////////////////
@@ -169,15 +166,18 @@ export type CodeBlockContentProps = React.ComponentPropsWithoutRef<'pre'> & {
 /** Props for the copy button and its source value. */
 export type CodeBlockCopyButtonProps = Omit<React.ComponentPropsWithoutRef<typeof Button>, 'children' | 'onClick'> & { value: string };
 /** Props for a highlighted or diff code line. */
-export type CodeBlockLineProps = React.ComponentPropsWithoutRef<'span'> & VariantProps<typeof CODE_BLOCK_LINE_VARIANTS>;
+export type CodeBlockLineProps = React.ComponentPropsWithoutRef<'span'> & { variant?: 'default' | 'highlighted' | 'added' | 'removed' };
 /** Props for the outer code block container. */
 export type CodeBlockProps = React.ComponentPropsWithoutRef<'div'> &
-	VariantProps<typeof CODE_BLOCK_VARIANTS> & {
+		{ variant?: 'default' | 'primary' | 'secondary' | 'gray' | 'destructive' | 'success' | 'caution' | `${UiColor}-${Exclude<UiType, 'default'>}`; size?: 'default' | 'sm' } & {
 		editor?: boolean;
 		fullHeight?: boolean;
 	};
 /** Props shared by code-block header, actions, and footer containers. */
 export type CodeBlockSectionProps = React.ComponentPropsWithoutRef<'div'>;
+export type CodeBlockHeaderProps = CodeBlockSectionProps;
+export type CodeBlockActionsProps = CodeBlockSectionProps;
+export type CodeBlockFooterProps = CodeBlockSectionProps;
 /** Props for the code block title. */
 export type CodeBlockTitleProps = React.ComponentPropsWithoutRef<'span'>;
 
@@ -291,7 +291,7 @@ FORM CONTROLS
 
 // FIELD SUPPORT
 /** Supported field group layouts, including container-responsive orientation. */
-export type FieldOrientation = NonNullable<VariantProps<typeof fieldVariants>['orientation']>;
+export type FieldOrientation = 'vertical' | 'horizontal' | 'responsive';
 /** Field name stored in the React Hook Form context for a rendered control. */
 export type FormFieldCtxVal<TFieldValues extends FieldValues = FieldValues, TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>> = { name: TName };
 /** Generated identifier used to associate a form item with its control and messages. */
@@ -499,11 +499,11 @@ export type SidebarMenuActionProps = React.ComponentProps<'button'> &
 		showOnHover?: boolean;
 	};
 /** Props for the primary sidebar link, including its collapsed tooltip. */
-export type SidebarMenuButtonProps = React.ComponentProps<'button'> &
+	export type SidebarMenuButtonProps = React.ComponentProps<'button'> &
 	SidebarSlotProps & {
 		isActive?: boolean;
 		tooltip?: string | React.ComponentProps<typeof TooltipContent>;
-	} & VariantProps<typeof sidebarMenuButtonVariants>;
+	} & { variant?: 'default' | 'outline'; size?: 'default' | 'sm' | 'lg' };
 /** Props that configure sidebar placement, collapse behavior, and DOM attributes. */
 export type SidebarProps = React.ComponentProps<'div'> & {
 	side?: 'left' | 'right';
@@ -548,7 +548,7 @@ export type CommandInputProps = React.ComponentPropsWithoutRef<typeof CommandPri
 /** Props accepted by the styled Radix floating popover content panel. */
 export type PopoverContentProps = React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>;
 /** Radix tooltip content props with the shared visual size variant. */
-export type TooltipContentProps = React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content> & VariantProps<typeof tooltipVariants>;
+export type TooltipContentProps = React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content> & { size?: UiSize | 'default' };
 
 /*//////////////////////////////////////////////////
 PRESENTATIONS
@@ -637,13 +637,6 @@ export type HueDemoProps = {
 
 // PALETTE CONFIGURATION
 /** Optional numeric settings accepted by the `colors` palette generator. */
-export type ColorGenOpts = {
-	accentLightness?: number;
-	accentChroma?: number;
-	hueAvoidanceShift?: number;
-	hoverLightnessShift?: number;
-	hoverChromaMultiplier?: number;
-};
 /** Theme resolver passed to computed min-width and typography extensions. */
 export type ThemeExtOpts = { theme: (path: string) => unknown };
 

@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/spinner.tsx
+ * docs/styling/1-styling/2-components/_demos/spinner.tsx
  * Shows the spinner component in the shared Styling gallery.
  */
 

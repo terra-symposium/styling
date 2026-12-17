@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/context-menu.tsx
+ * docs/styling/1-styling/2-components/_demos/context-menu.tsx
  * Shows the context menu component in the shared Styling gallery.
  */
 

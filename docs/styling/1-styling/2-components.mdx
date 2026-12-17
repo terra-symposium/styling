@@ -1,0 +1,80 @@
+---
+title: Components
+description: Explore Styling components, live API references, and their documentation pipeline.
+---
+
+import { ComponentCatalog } from "./2-components/_components.tsx";
+
+## Catalog
+
+Search components or Docs blocks, then open a reference for its demo and API. Choose documented `variant` and `size` values. For shared contract design and migration, see the [UI skill](/styling/1-styling/0-workflow/_SKILL/).
+
+<ComponentCatalog client:load />
+
+## Compose controls
+
+Use a shared Terra component for familiar controls. Prefer its documented variants and sizes, or compose existing components, instead of copying generic examples or recreating a primitive with custom markup. Keep layout on native wrappers and component behavior with the component that owns it.
+
+:::example[Pair actions by priority]
+
+Use a strong treatment for the primary action and a quieter treatment for the alternative. The labels should say what each action does.
+
+```tsx
+import { Button } from "@terra-symposium/styling/ui";
+
+<div className="flex flex-wrap items-center gap-2">
+  <Button variant="primary-saturated" size="sm">Continue</Button>
+  <Button variant="secondary-outline" size="sm">Cancel</Button>
+</div>
+```
+
+:::
+
+## Interaction states
+
+Keep focus, loading, disabled, selected, and feedback states understandable without relying on colour alone. Check keyboard order and visible focus alongside the default appearance. For form mapping and state boundaries, use one `MappedFormFields` instance per complete form task; the [UI skill](/styling/1-styling/0-workflow/_SKILL/) covers its full audit procedure.
+
+:::example[Label a field]
+
+Connect each control to a visible label and provide supporting text when the input needs a constraint or explanation. Use the component reference for the current field API and demo.
+
+:::
+
+![Styling Components guide showing paired button treatments and a copyable JSX example](/_docs/assets/styling/1-styling/2-components/assets/component-catalog.png)
+
+## Reference pipeline
+
+Each component reference combines public TypeScript API data, usage guidance, an interactive demo, and the live reference page. Keep these sources aligned when behavior changes.
+
+| Source | Contribution | Edit location |
+| --- | --- | --- |
+| Component and types | Runtime behavior, props, signatures, and defaults | `src/components/` |
+| Usage note | When to use it and accessibility guidance | `_demos/notes.ts` |
+| Demo module | Interactive preview and copyable `exampleCode` | `_demos/<slug>.tsx` |
+| Reference page | Catalog, controls, and API display | `_components.tsx` |
+
+The generator uses an export's JSDoc summary, then a source comment, then a generic family label. Write a useful API summary in source and a separate usage note describing reader decisions and accessibility behavior.
+
+### Build
+
+Run the reference pipeline in order:
+
+| Step | Command or output | Purpose |
+| --- | --- | --- |
+| Generate API | `scripts/generate-component-tsdocs.mjs` | Writes signatures, props, choices, JSDoc, and defaults to `dist/cache/component-tsdocs.ts`. |
+| Check examples | `scripts/check-component-demos.mjs` | Checks exports, groups, demos, copyable JSX, notes, and public imports. |
+| Build package | `pnpm run build` | Emits JavaScript, declarations, fonts, and `global.css`. |
+| Build site | `pnpm run docs:build` | Checks Docs TypeScript and demos, then generates reference routes. |
+
+`ComponentReference` uses generated metadata to render the source link, usage note, interactive demo, and TypeScript API. Appearance controls update the preview and copyable example. Reference images use `/_docs/assets/...` URLs copied from `docs/styling/`.
+
+### Add or change a component
+
+1. Export the component with typed variants and meaningful JSDoc.
+2. Add its preview, copyable code, and usage note.
+3. Register named compositions that discovery cannot find.
+4. Build, check, then review the catalog and generated route.
+
+Named compositions outside `src/components/ui/` may need a source alias, catalog group, or preferred demo export in `scripts/generate-component-tsdocs.mjs`. In the browser, review keyboard use, responsive layout, colour variants, dark mode, and the copied example.
+
+For package installation, application usage, contributor setup, and release checks, see the repository [README](https://github.com/Terra-Symposium/styling#styling).

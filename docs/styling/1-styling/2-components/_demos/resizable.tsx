@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/resizable.tsx
+ * docs/styling/1-styling/2-components/_demos/resizable.tsx
  * Shows the resizable component in the shared Styling gallery.
  */
 

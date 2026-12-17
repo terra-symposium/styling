@@ -13,7 +13,7 @@ const cfg = {
   overrides: [
     {
       files: ["**/*.md", "**/*.mdx"],
-      options: { parser: "mdx", objectWrap: "collapse" },
+      options: { parser: "mdx", objectWrap: "preserve" },
     },
   ],
 };

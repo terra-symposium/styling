@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/separator.tsx
+ * docs/styling/1-styling/2-components/_demos/separator.tsx
  * Shows the separator component in the shared Styling gallery.
  */
 

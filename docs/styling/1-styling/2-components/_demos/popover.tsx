@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/popover.tsx
+ * docs/styling/1-styling/2-components/_demos/popover.tsx
  * Shows the popover component in the shared Styling gallery.
  */
 

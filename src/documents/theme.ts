@@ -207,4 +207,3 @@ export function createDocumentBrand(
 export function randomDocumentHue(): number {
   return Math.random() * 300;
 }
-export type { DocumentColorScales, DocumentColors, TerraDocumentBrand, TerraDocumentBrandOptions } from '../lib/types.js';

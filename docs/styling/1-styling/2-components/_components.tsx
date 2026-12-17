@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_components.tsx
+ * docs/styling/1-styling/2-components/_components.tsx
  * Catalog, interactive workbenches, and TypeScript reference for Styling components.
  */
 
@@ -10,6 +10,9 @@ IMPORTS
 // API
 import { componentTsDocs } from "../../../../dist/cache/component-tsdocs.js";
 import { componentNotes } from "./_demos/notes.js";
+import blockApi from "../../../../../docs/dist/cache/blocks-api.json" with { type: "json" };
+import { DocsMd, DocsRichBlock } from "@terra-symposium/docs";
+import type { RichBlock } from "@terra-symposium/docs";
 
 // COMPONENTS
 import * as React from "react";
@@ -25,6 +28,9 @@ TYPES
  * Component slugs generated from the public Styling API reference.
  */
 type CompSlug = keyof typeof componentTsDocs;
+type BlockSlug = keyof typeof blockApi;
+export const COMPONENTS_SLUG = "styling/1-styling/2-components";
+export const BLOCK_SLUG = `${COMPONENTS_SLUG}/block`;
 
 /*//////////////////////////////////////////////////
 CONFIG
@@ -33,6 +39,29 @@ CONFIG
 const NUMBER_REGEX = /number/;
 
 const GRID_GAP_3_CLASS = "grid gap-3";
+
+const BLOCK_GROUPS = [
+  { title: "Markdown", ids: ["frontmatter", "prose", "lists-and-links"] },
+  { title: "Content", ids: ["code", "tables", "diagrams", "asides", "images", "math"] },
+  { title: "Interactive", ids: ["tabs", "accordions", "quiz"] },
+  { title: "Extensions", ids: ["embeds-and-custom-blocks", "typescript-docs"] },
+] as const;
+const BLOCK_TITLES: Partial<Record<BlockSlug, string>> = {
+  frontmatter: "Frontmatter",
+  prose: "Prose",
+  "lists-and-links": "Lists and links",
+  code: "Code",
+  tables: "Tables",
+  diagrams: "Diagrams",
+  tabs: "Tabs",
+  accordions: "Accordions",
+  asides: "Asides",
+  images: "Images",
+  math: "Math",
+  "embeds-and-custom-blocks": "Embeds and custom blocks",
+  quiz: "Quiz",
+  "typescript-docs": "TypeScript docs",
+};
 
 const GROUP_ORDER = [
   "Actions and forms",
@@ -136,16 +165,24 @@ COMPONENTS
  *
  * @return Searchable links grouped by component purpose.
  */
-export function ComponentCatalog(): React.JSX.Element {
+export function ComponentCatalog({ base: baseProp = "/" }: { base?: string } = {}): React.JSX.Element {
   const [query, setQuery] = React.useState("");
+  const [blockQuery, setBlockQuery] = React.useState("");
   const normQuery = query.trim().toLowerCase();
-  const base = import.meta.env.BASE_URL;
+  const base = baseProp;
   const groups = GROUP_ORDER.map((group) => ({
     group,
     matches:
       COMP_GROUPS.get(group)?.filter((component) =>
         component.title.toLowerCase().includes(normQuery),
       ) ?? [],
+  }));
+  const blockGroups = BLOCK_GROUPS.map(({ title, ids }) => ({
+    title,
+    matches: ids.filter((slug) => {
+      const entry = blockApi[slug as BlockSlug];
+      return `${slug} ${entry.symbol} ${entry.useWhen}`.toLowerCase().includes(blockQuery.trim().toLowerCase());
+    }).map((slug) => ({ slug, title: BLOCK_TITLES[slug as BlockSlug] ?? slug })),
   }));
 
   return (
@@ -177,7 +214,7 @@ export function ComponentCatalog(): React.JSX.Element {
                 >
                   <UI.Card
                     size="sm"
-                    href={`${base}styling/1-colouring/2-components/${component.slug}/`}
+                    href={`${base}${COMPONENTS_SLUG}/${component.slug}/`}
                     style={{ textDecoration: "none" }}
                   >
                     <UI.CardHeader>
@@ -195,6 +232,111 @@ export function ComponentCatalog(): React.JSX.Element {
       {groups.every(({ matches }) => matches.length === 0) && (
         <p>No components match your search.</p>
       )}
+      <div className="grid max-w-md gap-2">
+        <UI.Label htmlFor="block-search">Search Docs blocks</UI.Label>
+        <UI.Input id="block-search" type="search" value={blockQuery} onChange={(event) => setBlockQuery(event.target.value)} placeholder="Search blocks by name or purpose" />
+      </div>
+      {blockGroups.map(({ title, matches }) => matches.length ? (
+        <section key={title} className={GRID_GAP_3_CLASS}>
+          <h2>Docs blocks · {title}</h2>
+          <ul className="grid gap-2 p-0 sm:grid-cols-2" style={{ listStyle: "none" }}>
+            {matches.map((block) => <li key={block.slug} className="min-w-0" style={{ listStyle: "none" }}>
+              <UI.Card size="sm" href={`${base}${BLOCK_SLUG}/${block.slug}/`} style={{ textDecoration: "none" }}>
+                <UI.CardHeader><UI.CardTitle className="!my-0">{block.title}</UI.CardTitle></UI.CardHeader>
+              </UI.Card>
+            </li>)}
+          </ul>
+        </section>
+      ) : null)}
+    </div>
+  );
+}
+
+export function BlockReference({ block: slug }: { block: BlockSlug }): React.JSX.Element {
+  const entry = blockApi[slug];
+  const demo = "demo" in entry ? entry.demo : undefined;
+  const renderedExample = entry.renderedExample.replace(
+    "/_docs/assets/0-consumer/1-authoring/2-blocks/_docs-authoring-ui.png",
+    "/_docs/assets/styling/1-styling/2-components/block/images/assets/docs-authoring-ui.png",
+  );
+  const sourceCode = entry.code
+    .replace(/^```mdx\n/, "")
+    .replace(/\n```$/, "");
+
+  return (
+    <div className="flow">
+      <section className="flow" aria-labelledby="block-purpose-heading">
+        <h2 id="block-purpose-heading">Purpose</h2>
+        <p>{entry.useWhen}</p>
+        <p>{entry.summary}</p>
+
+        <h2>Preview</h2>
+        <div className="not-prose rounded-lg border border-primary-6 bg-primary-1 p-4">
+          {demo ? (
+            <DocsRichBlock block={demo as RichBlock} />
+          ) : (
+            <DocsMd markdown={renderedExample} />
+          )}
+        </div>
+
+        <h2>Authoring</h2>
+        <h3>Constraints</h3>
+        <ul>{entry.constraints.map((item) => <li key={item}>{item}</li>)}</ul>
+        <h3>Recommended</h3>
+        <ul>{entry.dos.map((item) => <li key={item}>{item}</li>)}</ul>
+        <h3>Avoid</h3>
+        <ul>{entry.donts.map((item) => <li key={item}>{item}</li>)}</ul>
+        <h3>Insert</h3>
+        <ol>{entry.insertionSteps.map((item) => <li key={item}>{item}</li>)}</ol>
+
+        <h2>API</h2>
+        {entry.parameters.length ? (
+          <UI.Table>
+            <UI.TableHeader>
+              <UI.TableRow>
+                <UI.TableHead>Name</UI.TableHead>
+                <UI.TableHead>Type</UI.TableHead>
+                <UI.TableHead>Description</UI.TableHead>
+              </UI.TableRow>
+            </UI.TableHeader>
+            <UI.TableBody>
+              {entry.parameters.map((parameter) => (
+                <UI.TableRow key={parameter.name}>
+                  <UI.TableCell className="align-top"><code>{parameter.name}</code></UI.TableCell>
+                  <UI.TableCell className="align-top"><code className="break-all">{parameter.type}</code></UI.TableCell>
+                  <UI.TableCell className="align-top">{parameter.description || "No description supplied."}</UI.TableCell>
+                </UI.TableRow>
+              ))}
+            </UI.TableBody>
+          </UI.Table>
+        ) : <p>No parameters are documented for this block.</p>}
+
+        <h2>Examples</h2>
+        <UI.Tabs defaultValue="mdx" className="min-w-0 max-w-full">
+          <UI.TabsList aria-label="Block example format">
+            <UI.TabsTrigger value="mdx">MDX</UI.TabsTrigger>
+            <UI.TabsTrigger value="react">React</UI.TabsTrigger>
+          </UI.TabsList>
+          <UI.TabsContent value="mdx" className="min-w-0 max-w-full overflow-x-auto">
+            <CopyableCode code={sourceCode} lang="mdx" />
+          </UI.TabsContent>
+          <UI.TabsContent value="react" className="min-w-0 max-w-full overflow-x-auto">
+            <CopyableCode code={entry.codeUsage} lang="tsx" />
+          </UI.TabsContent>
+        </UI.Tabs>
+
+        <h2>Implementation</h2>
+        <p>
+          <code>{entry.symbol}</code> is implemented in{" "}
+          <a href={`https://github.com/Terra-Symposium/docs/blob/development/${entry.source}`}>
+            <code>{entry.source}</code>
+          </a>.
+        </p>
+        <p>
+          See the <a href="/1-developer/1-components/3-blocks/">Blocks API</a> and the{" "}
+          <a href="/0-consumer/1-authoring/2-blocks/">authoring reference</a>.
+        </p>
+      </section>
     </div>
   );
 }
@@ -672,23 +814,26 @@ export function ComponentReference({
         {useWhen?.length || avoid?.length ? (
           <div className="grid gap-3 sm:grid-cols-2">
             {useWhen?.map((guidance) => (
-              <UI.AlertInfo key={guidance} title="Use this component when">
-                {guidance}
-              </UI.AlertInfo>
+              <UI.Card key={guidance} size="sm">
+                <UI.CardHeader>
+                  <UI.CardTitle className="!my-0">Use when</UI.CardTitle>
+                </UI.CardHeader>
+                <UI.CardContent>{guidance}</UI.CardContent>
+              </UI.Card>
             ))}
             {avoid?.map((guidance) => (
-              <UI.AlertWarning
-                key={guidance}
-                title="Avoid hand-built alternatives"
-              >
-                {guidance}
-              </UI.AlertWarning>
+              <UI.Card key={guidance} size="sm">
+                <UI.CardHeader>
+                  <UI.CardTitle className="!my-0">Avoid</UI.CardTitle>
+                </UI.CardHeader>
+                <UI.CardContent>{guidance}</UI.CardContent>
+              </UI.Card>
             ))}
           </div>
         ) : null}
-        <h3 id="component-example-heading">Rendered Example</h3>
+        <h3 id="component-example-heading">Preview</h3>
         <aside className="block my-0 flow-root" data-docs-aside="example">
-          <h4 className="title">Interactive example</h4>
+          <p className="title">Interactive example</p>
           <div className="grid gap-4">
             <div className={CONTROL_GRID_CLASS}>
               {!isCodeBlock && (

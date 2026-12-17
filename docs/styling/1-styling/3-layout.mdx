@@ -1,0 +1,84 @@
+---
+title: Layout
+description: Structure pages and documents with responsive grids, spacing, and readable widths.
+---
+
+## Structure
+
+Layouts define the structural experience of a page or document. Make content grouping, navigation, and reading width intentional across screen sizes.
+
+### Layout roles
+
+Use the shared page frame for global navigation, theme, and page chrome; let each page own its content. The public homepage pairs a strong hue field with a calm reading column. The Media Kit uses numbered identity sections and a responsive image grid. Docs keeps navigation and tools compact around a clear content column. These layouts share roles without copying one another's geometry.
+
+The Website uses several page layouts as examples of these roles:
+
+| Layout | Role |
+| --- | --- |
+| `Base.astro` | Shared document structure, theme, metadata, and global UI such as the toaster. |
+| `Dashboard.astro` | Authenticated navigation and user controls. |
+| `Static.astro` | Public navigation, search, and footer. |
+| `Modal.astro` | Focused dialog surface with an animated backdrop and optional footer. |
+
+These are Website implementations, not required layouts for every consumer.
+
+These optional examples show how the shared roles fit the public Website and Docs.
+
+===[Public homepage]
+
+![Terra Symposium public homepage with a dark hue field, pale reading column, and workshop photo](/_docs/assets/styling/1-styling/0-workflow/assets/website-home.png "Public Website · editorial field and reading column")
+
+===
+
+===[Docs workspace]
+
+![Styling Docs workspace with a compact left navigation and a clear reading column](/_docs/assets/styling/1-styling/0-workflow/assets/docs-workspace.png "Docs · compact navigation and reading space")
+
+===
+
+### Spacing system
+
+A systematic approach makes layout easier to reason about. Start with a clear outside margin and one alignment grid. Use the established spacing scale, grid, flex, and width constraints instead of arbitrary pixel values or offsets.
+
+| Principle | Practice |
+| --- | --- |
+| Use a system | Apply the spacing scale, such as `p-4` and `space-y-8`, instead of arbitrary offsets. |
+| Constrain width | Limit long-form text with a readable measure such as `max-w-prose`. |
+| Use flexible grids | Build with grid and flex; use a stable width such as `w-64` only when the layout needs one. |
+| Group with space | Make the distance between groups at least twice the spacing within a group as a useful starting point. |
+| Avoid excess framing | Let spacing separate ideas; do not wrap every block in a Card. |
+
+For editorial content, a numbered kicker, strong heading, and brief supporting copy can establish the reading order before the main content. Use this pattern when it fits the content rather than as a requirement for every page.
+
+### Responsive structure
+
+Layouts should adapt without squeezing content. When columns stack or navigation collapses, preserve reading order and content grouping first.
+
+| Concern | Standard |
+| --- | --- |
+| Reading width | Constrain long-form content to a readable measure. |
+| Sidebars | Keep stable widths on large screens, then collapse or stack them on narrow screens. |
+| Grid density | Use fewer columns on small screens instead of shrinking content until it becomes cramped. |
+| Grouping rhythm | Retain clear between-group spacing when content stacks. |
+
+When space is tight, preserve hierarchy and reading order before decoration. Let content stack before text or controls become cramped, and reduce ornament before legibility. Balance expressive hue fields with pale reading space; keep tables and controls restrained on working surfaces.
+
+### Slides and tables
+
+Use a common safe margin and baseline across all five presentation layouts. A cover or divider can carry one oversized editorial phrase; content and table slides use smaller functional headings. Align captions, body, rules, and table columns to the same grid.
+
+Tables use left-aligned cells, generous padding, and subtle horizontal rules. Avoid vertical grid lines and alternating fills unless they communicate state.
+
+===[Presentation cover]
+
+![Presentation cover with an editable Terra text mark on a saturated field beside a pale panel](/_docs/assets/styling/2-artifacts/assets/presentation-cover.png "PowerPoint · editable text mark")
+
+===
+
+===[Presentation table]
+
+![Editable presentation table with aligned headings and horizontal row rules](/_docs/assets/styling/2-artifacts/assets/presentation-table.png "PowerPoint · restrained data layout")
+
+===
+
+Check the final render for long-text clipping, slide-edge collisions, image crop, and readable contrast. For UI, also check keyboard focus, mobile width, dark mode, and print.

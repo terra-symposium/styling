@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/badge.tsx
+ * docs/styling/1-styling/2-components/_demos/badge.tsx
  * Shows the badge component in the shared Styling gallery.
  */
 

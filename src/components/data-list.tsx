@@ -15,23 +15,7 @@ import React from "react";
 
 // TYPES
 import type { JSX, Key, ReactNode } from "react";
-
-/*//////////////////////////////////////////////////
-TYPES
-//////////////////////////////////////////////////*/
-
-// METRIC GRID
-/**
- * One label and value in a shared semantic metric grid.
- */
-export type MetricGridItem = {
-  label: string;
-  value: ReactNode;
-  itemClassName?: string;
-  labelClassName?: string;
-  valueClassName?: string;
-};
-
+import type { MetricGridItem } from "../lib/types.js";
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -124,4 +108,4 @@ export function MetricGrid({
     </dl>
   );
 }
-export type { MetricGridItem } from '../lib/types.js';
+export type { MetricGridItem } from "../lib/types.js";

@@ -15,21 +15,10 @@ import * as React from "react";
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
 
 // TYPES
-import type { ScrollAreaProps } from '../../lib/types.js';
-
+import type { ScrollAreaProps } from "../../lib/types.js";
 /*//////////////////////////////////////////////////
 TYPES
 //////////////////////////////////////////////////*/
-
-/**
- * Scroll area props that partition root and viewport layout classes.
- * @property children - Scroll area content elements.
- * @property viewportClassName - Additional class name applied to the viewport.
- */
-type ScrollAreaProps = React.ComponentPropsWithoutRef<
-  typeof ScrollAreaPrimitive.Root
-> & { viewportClassName?: string };
-
 
 /*//////////////////////////////////////////////////
 COMPONENTS

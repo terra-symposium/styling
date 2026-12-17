@@ -68,7 +68,7 @@ if (ungrouped.length)
   throw new Error(
     `Components missing from the catalog: ${ungrouped.join(", ")}`,
   );
-const demoDir = resolve(root, "docs/styling/1-colouring/2-components/_demos");
+const demoDir = resolve(root, "docs/styling/1-styling/2-components/_demos");
 const names = new Set(
   (await readdir(demoDir))
     .filter((name) => name.endsWith(".tsx"))

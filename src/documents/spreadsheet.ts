@@ -439,4 +439,3 @@ function styleTableBorders(
     }
   }
 }
-export type { SpreadsheetCellEdits, SpreadsheetTemplateOptions } from '../lib/types.js';

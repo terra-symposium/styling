@@ -5,8 +5,8 @@
     "rootDir": ".."
   },
   "include": [
-    "../docs/styling/1-colouring/**/*.tsx",
-    "../docs/styling/1-colouring/**/*.ts",
+    "../docs/styling/1-styling/**/*.tsx",
+    "../docs/styling/1-styling/**/*.ts",
     "./docs-env.d.ts"
   ]
 }

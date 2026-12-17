@@ -26,19 +26,12 @@ import {
 
 // TYPES
 import type { UiSize } from "./types.js";
+import type { TooltipContentProps } from "../../lib/types.js";
 import type { VariantProps } from "class-variance-authority";
 
 /*//////////////////////////////////////////////////
 TYPES
 //////////////////////////////////////////////////*/
-
-/**
- * Radix tooltip content props with the shared visual size variant.
- */
-type TooltipContentProps = React.ComponentPropsWithoutRef<
-  typeof TooltipPrimitive.Content
-> &
-  VariantProps<typeof tooltipVariants>;
 
 /*//////////////////////////////////////////////////
 COMPONENTS

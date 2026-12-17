@@ -1,5 +1,5 @@
 /**
- * docs/styling/1-colouring/2-components/_demos/toggle.tsx
+ * docs/styling/1-styling/2-components/_demos/toggle.tsx
  * Shows the toggle component in the shared Styling gallery.
  */
 

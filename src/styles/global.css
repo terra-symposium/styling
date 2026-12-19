@@ -214,7 +214,8 @@
 
 @layer components {
 	.h1 {
-		@apply mb-6 text-balance font-serif text-5xl italic;
+		@apply mb-6 text-balance text-5xl italic;
+		font-family: var(--terra-display-font, 'Avara', serif);
 	}
 	.h2 {
 		@apply mb-4 text-pretty text-2xl font-semibold;
@@ -287,3 +288,11 @@
 }
 
 @tailwind utilities;
+
+.data-table-drop-before > td {
+	box-shadow: inset 0 4px 0 0 rgb(var(--primary-9, 37 99 235));
+}
+
+.data-table-drop-after > td {
+	box-shadow: inset 0 -4px 0 0 rgb(var(--primary-9, 37 99 235));
+}

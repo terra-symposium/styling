@@ -5,7 +5,13 @@ description: Choose Terra display, heading, and reading fonts by role.
 
 ## Roles
 
-The role map separates editorial display from functional and body type.
+The role map separates editorial display from functional and body type. The `.h1` utility uses Avara by default; set `--terra-display-font` on the app root to use a product-specific display face.
+
+```css
+:root {
+	--terra-display-font: var(--font-salesphere-sans);
+}
+```
 
 | Role | Web | Native Office | Use |
 | --- | --- | --- | --- |

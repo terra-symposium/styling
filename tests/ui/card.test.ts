@@ -35,7 +35,7 @@ test("Card becomes a noninteractive link when disabled and forwards its destinat
     ),
   );
   assert.match(
-    markup,
+    markup.replaceAll("&gt;", ">"),
     /^<a data-slot="card" data-variant="primary-tonal" data-size="sm" class="[^"]*custom-card" href="\/sessions\/terra" data-testid="session-card">Terra session<\/a>$/u,
   );
   assert.doesNotMatch(markup, /data-interactive="true"/u);
@@ -119,7 +119,32 @@ test("CardHeader aligns its action and forwards section attributes", () => {
     markup,
     /border-primary-4 border-b p-8 pt-6/u,
   );
+  assert.match(markup, /grid-cols-\[minmax\(0,1fr\)_auto\]/u);
+  assert.doesNotMatch(markup, /data-slot="card-header"[^>]*flex-row/u);
   assert.match(markup, />Overview<\/div><button>Edit<\/button><\/div>/u);
+});
+
+test("CardHeader keeps CardAction in the trailing grid column", () => {
+  const markup = renderToStaticMarkup(
+    React.createElement(
+      CardHeader,
+      null,
+      React.createElement("p", { className: "eyebrow" }, "Now"),
+      React.createElement(CardTitle, null, "Pipeline"),
+      React.createElement(CardDescription, null, "Pipeline description"),
+      React.createElement(
+        CardAction,
+        null,
+        React.createElement("span", null, "0 opportunities"),
+      ),
+    ),
+  );
+  assert.match(
+    markup,
+    /data-slot="card-header"[^>]*grid-cols-\[minmax\(0,1fr\)_auto\]/u,
+  );
+  assert.match(markup, /data-slot="card-action"[^>]*col-start-2 row-span-2 row-start-1 self-start justify-self-end/u);
+  assert.doesNotMatch(markup, /data-slot="card-header"[^>]*flex/u);
 });
 
 // @terra-test-id styling.components.ui.card.title

@@ -45,6 +45,7 @@ function renderInput(
     icon,
     prefix,
     suffix,
+    suffixInteractive = false,
     onClear,
     setValueAs: setValAs,
     className,
@@ -202,7 +203,8 @@ function renderInput(
       {suffix && (
         <span
           className={cn(
-            "pointer-events-none flex shrink-0 items-center px-3",
+            "flex shrink-0 items-center px-3",
+            !suffixInteractive && "pointer-events-none",
             TEXT_VARIANTS({ tone: "muted" }),
           )}
         >

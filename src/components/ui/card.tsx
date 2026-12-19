@@ -169,7 +169,7 @@ function CardRender(
   const classes = cn(
     cva(
       // Base styles for the card container
-      "block w-full overflow-auto rounded-lg border shadow-sm transition duration-100",
+      "block w-full overflow-hidden rounded-lg border shadow-sm transition duration-100",
       {
         variants: {
           // Defines the card scale.
@@ -324,14 +324,18 @@ function CardHeaderRender(
     children,
     ...props
   } = headerProps;
+  const hasCardAction = React.Children.toArray(children).some(
+    child => React.isValidElement(child) && child.type === CardAction,
+  );
   return (
     <div
       data-slot="card-header"
       ref={ref}
       className={cn(
-        "group/card-header @container/card-header grid auto-rows-min grid-cols-1 items-start gap-1 rounded-t-xl px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto]",
-        "flex flex-col space-y-1.5",
-        topRight && "flex-row flex-wrap items-center justify-between gap-2",
+        "group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-xl px-(--card-spacing)",
+        (topRight || hasCardAction) &&
+          "grid-cols-[minmax(0,1fr)_auto]",
+        topRight && "gap-2",
         variant === "section" &&
           "border-primary-4 border-b py-(--card-spacing)",
         cardPadding[React.useContext(CARD_SIZE_CTX)],

@@ -53,6 +53,17 @@ test("Input preserves native props and renders icon, adornment, and clear states
   assert.match(composed, /<span[^>]*>\.example<\/span>/u);
   assert.match(composed, />Clear<\/button>/u);
   assert.match(composed, /pr-16/u);
+  const interactiveSuffix = renderToStaticMarkup(
+    React.createElement(Input, {
+      suffixInteractive: true,
+      suffix: React.createElement("button", { type: "button" }, "Speak"),
+    }),
+  );
+  assert.match(interactiveSuffix, /<button[^>]*>Speak<\/button>/u);
+  assert.doesNotMatch(
+    interactiveSuffix,
+    /pointer-events-none flex shrink-0 items-center px-3/u,
+  );
   assert.match(
     renderToStaticMarkup(
       React.createElement(Input, { onClear() {}, value: "   " }),

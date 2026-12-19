@@ -40,13 +40,13 @@ test("data table maps columns, missing values, custom renderers, detail rows, an
     "the public component alias preserves the tested renderer",
   );
   assert.match(markup, /<th[^>]*>Student<\/th>/u);
-  assert.match(markup, /<th[^>]*scope="row"[^>]*>Ada<\/th>/u);
+  assert.match(markup, /<th[^>]*scope="row"[^>]*><span[^>]*title="Ada">Ada<\/span><\/th>/u);
   assert.match(
     markup,
-    />—<\/td>/u,
+    /title="—">—<\/span>/u,
     "null values use the visible missing-value marker",
   );
-  assert.match(markup, />0<\/td>/u, "custom renderers receive the row index");
+  assert.match(markup, /title="0">0<\/span>/u, "custom renderers receive the row index");
   assert.match(markup, /class="[^"]*opacity-60[^"]*student-row/u);
   assert.match(
     markup,
@@ -89,7 +89,7 @@ test("data table row applies alignment, width, emphasis, and native row properti
   );
   assert.match(
     markup,
-    /<td[^>]*class="[^"]*text-right[^"]*w-px[^"]*h-auto[^"]*text-sm[^"]*"[^>]*>9<\/td>/u,
+    /<td[^>]*class="[^"]*text-right[^"]*w-px[^"]*h-auto[^"]*text-sm[^"]*"[^>]*><span[^>]*title="9">9<\/span><\/td>/u,
   );
 });
 

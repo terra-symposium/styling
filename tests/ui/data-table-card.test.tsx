@@ -20,7 +20,7 @@ test("DataTableCard composes a semantic table with its directory heading", () =>
   assert.match(markup, /<h3[^>]*>People<\/h3>/u);
   assert.match(markup, /<p[^>]*>Directory<\/p>/u);
   assert.match(markup, /data-slot="data-table"/u);
-  assert.match(markup, /<th[^>]*scope="row"[^>]*>Ada<\/th>/u);
+  assert.match(markup, /<th[^>]*scope="row"[^>]*><span[^>]*title="Ada">Ada<\/span><\/th>/u);
 });
 
 // @terra-test-id styling.components.data-table.card.toolbar

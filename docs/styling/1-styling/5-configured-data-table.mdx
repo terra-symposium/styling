@@ -1,0 +1,52 @@
+# Configured data tables
+
+`ConfiguredDataTable` is a React component exported from `@terra-symposium/styling/ui`. Its columns use typed row keys and a cell kind (`text`, `number`, `date`, `select`, or `custom`). The component renders through Styling's `DataTableContent` and has no Astro dependency.
+
+```tsx
+import { ConfiguredDataTable } from '@terra-symposium/styling/ui';
+import type { TableColumn, TableSaveAdapter } from '@terra-symposium/styling/ui';
+
+type Category = { id: string; name: string; position: number };
+const columns: TableColumn<Category>[] = [
+	{ key: 'name', label: 'Category', kind: 'text', editable: true, validate: (_, row) => (row.name.trim() ? undefined : 'Enter a name.') },
+	{ key: 'position', label: 'Position', kind: 'number', editable: true },
+];
+const save: TableSaveAdapter<Category> = async ({ rows, removedIds, baseline }) => {
+	// Validate the complete draft and submit it through one application action.
+	// Include baseline IDs or versions so the action can reject stale edits.
+	const result = await applicationAction({ rows, removedIds, expectedIds: baseline.map(row => row.id) });
+	if (!result.ok) return { table: result.message, fields: result.fields };
+	return { rows: result.rows };
+};
+
+<ConfiguredDataTable
+	title='Categories'
+	rows={categories}
+	rowKey={row => row.id}
+	columns={columns}
+	create={() => ({ id: crypto.randomUUID(), name: '', position: categories.length + 1 })}
+	canRemove={() => true}
+	save={save}
+/>;
+```
+
+Search and ten row client pagination are automatic. Edits, additions, removals, and reorder operations stay in keyed draft state across searches and pages. Undo restores the preceding draft; Discard restores the baseline. Save sends the complete draft and all removed IDs, including changes outside the visible page. The adapter must return the persisted rows after a successful save. A failure can return table and field errors; the draft stays intact. Use `confirmRemove` for high impact removal. Use `createDialog` for invitations, provider setup, or other multi-step creation; ordinary rows use `create` for an inline draft.
+
+Columns without an explicit width share the available table space. Number columns use a compact width, select columns use a fixed width, and compact editor tables leave a 0.75rem gap between columns. Set `width` on a column when a particular content type needs a different fixed size.
+
+Every table shows a shared empty state by default. Pass `emptyState` for domain-specific copy; an empty search shows a consistent "No matching results" message.
+
+Select options accept an optional `content` node as well as their text `label`. Use it for a visual prefix such as a colour swatch; the configured table renders that content in both the selected trigger and the option list while retaining the option value for editing and saving.
+
+Use `bare` when the table sits inside an existing card. Read only tables omit `save`, `create`, and `canRemove`; they still get search and pagination. `rowActions` attaches workflow controls such as a preview or a confirmation dialog without making the cells editable.
+
+For large datasets, pass `serverPagination` with total, page, page rows, and page or search callbacks. Keep the full draft in the owning application when the server changes pages, and submit it to one batch action. The adapter must validate authorization, stale baselines, and the complete draft before persistence.
+
+## Later adopters
+
+- **Docs:** use the configuration for plain document directories. Keep MDX and block editing in their existing editor.
+- **Sanity Studio:** keep its document transactions and custom inputs; use the table for read only listings or an adapter that commits through Sanity mutations.
+- **Social Bucket List:** map list row fields to typed columns and retain sharing or invitation dialogs.
+- **Playlist Atlas:** use read only list tables first. Keep playlist playback and provider connection flows in their existing components.
+
+Each repository should upgrade to a Styling release containing this export, define its own typed save adapter, and verify every editable field against its persistence boundary.

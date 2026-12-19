@@ -9,6 +9,8 @@ import { FormSelect, FormSelectOpts } from '../../src/components/ui/form-select.
 import { PasswordInput } from '../../src/components/ui/password-input.js';
 import { Combobox } from '../../src/components/ui/combobox.js';
 import { RadioGroup, RadioGroupItem } from '../../src/components/ui/radio-group.js';
+import { DataTableContent } from '../../src/components/data-table.js';
+import { ConfiguredDataTable } from '../../src/components/configured-data-table.js';
 
 function Output({ name, value }: { name: string; value: string }) {
 	return <output data-testid={name}>{value}</output>;
@@ -87,6 +89,39 @@ export function EmptyHarness() {
 			</Empty>
 			<Output name='uploads' value={uploads.join(',')} />
 			<button onClick={() => setDisabled(v => !v)}>Toggle upload disabled</button>
+		</>
+	);
+}
+
+export function DataTableHarness() {
+	const [rows, setRows] = React.useState([{ id: 'ada', name: 'Ada' }, { id: 'grace', name: 'Grace' }]);
+	const [lastDrop, setLastDrop] = React.useState('none');
+	return (
+		<>
+			<DataTableContent
+				rows={rows}
+				rowKey='id'
+				rowProps={row => ({ 'data-testid': `row-${row.id}` })}
+				onReorder={(draggedKey, targetKey, position) => {
+					setLastDrop(`${draggedKey}:${targetKey}:${position}`);
+					setRows(current => {
+						const next = [...current];
+						const from = next.findIndex(row => row.id === draggedKey);
+						if (from < 0) return current;
+						const [dragged] = next.splice(from, 1);
+						const target = next.findIndex(row => row.id === targetKey);
+						if (target < 0) return current;
+						next.splice(target + (position === 'after' ? 1 : 0), 0, dragged);
+						return next;
+					});
+				}}
+				columns={[
+					{ key: 'name', label: 'Name' },
+					{ key: 'handle', label: 'Reorder', render: row => <button draggable aria-label={`Drag ${row.name}`}>Move</button> },
+				]}
+			/>
+			<Output name='row-order' value={rows.map(row => row.id).join(',')} />
+			<Output name='last-drop' value={lastDrop} />
 		</>
 	);
 }
@@ -174,4 +209,54 @@ export function RadioHarness() {
 			<Output name='callback' value={callback} />
 		</Form>
 	);
+}
+
+export function ConfiguredTableHarness() {
+  const [saved, setSaved] = React.useState('none');
+  const [fail, setFail] = React.useState(false);
+  const [conflict, setConflict] = React.useState(false);
+  return <>
+    <ConfiguredDataTable
+      title='Test records'
+      rows={Array.from({ length: 12 }, (_, index) => ({ id: `r${index + 1}`, name: `Record ${index + 1}`, amount: index + 1 }))}
+      rowKey={row => row.id}
+      columns={[
+        { key: 'name', label: 'Name', kind: 'text', editable: true, validate: value => value.trim() ? undefined : 'Name required' },
+        { key: 'amount', label: 'Amount', kind: 'number', editable: true },
+      ]}
+      create={() => ({ id: crypto.randomUUID(), name: '', amount: 0 })}
+      canRemove={() => true}
+      save={async ({ rows, removedIds }) => {
+        if (fail) return { table: 'Save failed' };
+        if (conflict) return { table: 'This change conflicts with a newer update.', fields: { r11: { name: 'This record changed elsewhere.' } } };
+        setSaved(`${rows.length}:${removedIds.join(',')}:${rows.find(row => row.id === 'r11')?.name}`);
+        return { rows };
+      }}
+      rowActions={() => <button type='button'>Inspect</button>}
+    />
+    <button onClick={() => setFail(value => !value)}>Toggle failure</button>
+    <button onClick={() => setConflict(value => !value)}>Toggle conflict</button>
+    <Output name='saved' value={saved} />
+  </>;
+}
+
+export function ServerTableHarness() {
+  const rows = React.useMemo(() => Array.from({ length: 12 }, (_, index) => ({ id: `s${index + 1}`, name: `Server ${index + 1}`, value: index + 1 })), []);
+  const [page, setPage] = React.useState(0);
+  const [saved, setSaved] = React.useState('none');
+  return <>
+    <ConfiguredDataTable
+      title='Server records'
+      rows={rows.slice(0, 10)}
+      rowKey={row => row.id}
+      columns={[
+        { key: 'name', label: 'Name', kind: 'text', editable: row => row.id !== 's1' },
+        { key: 'value', label: 'Value', kind: 'number' },
+      ]}
+      canRemove={row => row.id !== 's1'}
+      serverPagination={{ total: rows.length, page, rows: rows.slice(page * 10, page * 10 + 10), onPageChange: setPage }}
+      save={async ({ rows: draft }) => { setSaved(draft.find(row => row.id === 's11')?.name ?? 'missing'); return { rows: draft }; }}
+    />
+    <Output name='server-saved' value={saved} />
+  </>;
 }

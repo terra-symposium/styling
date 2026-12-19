@@ -20,6 +20,8 @@ const replaceFiles =
 				'tests/ui/carousel.spec.ts',
 				'tests/ui/combobox.spec.ts',
 				'tests/ui/empty.spec.ts',
+				'tests/ui/data-table-drag.spec.ts',
+                'tests/ui/configured-data-table.spec.ts',
 				'tests/ui/password-input.spec.ts',
 				'tests/ui/radio-group.spec.ts',
 				'tests/ui/form-select.spec.ts',

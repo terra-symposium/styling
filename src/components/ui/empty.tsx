@@ -219,7 +219,7 @@ export function Empty({
  * Panel-style empty state for tables, directories, and other data surfaces.
  *
  * @param title Primary empty-state message.
- * @param description Supporting text beneath the title.
+ * @param description Optional supporting text beneath the title.
  * @param action Optional action rendered beneath the empty-state copy.
  * @param className Optional classes applied to the panel.
  *
@@ -233,7 +233,7 @@ export function EmptyState({
   className,
 }: {
   title: ReactNode;
-  description: ReactNode;
+  description?: ReactNode;
   action?: ReactNode;
   className?: string;
 }): JSX.Element {

@@ -3,8 +3,8 @@
  * Data-driven shared form controls and layouts.
  * https://ui.shadcn.com/docs/components/base/field
  * FormFieldLayout is intentionally distinct from the React Hook Form-bound
- * FormField export in ui/form.tsx. It can render native or controlled fields
- * without requiring an ActionForm or FormProvider.
+ * FormField export in ui/form.tsx. It renders labels and controls independently
+ * from form submission and provider state.
  */
 
 /*//////////////////////////////////////////////////
@@ -36,7 +36,7 @@ import { TEXT_VARIANTS } from "./ui/variants.js";
 
 // TYPES
 import type { ChangeEvent, ComponentProps, ReactNode } from "react";
-import type { FormLayout, MappedCheckboxFormField, MappedFormField, MappedFormFieldGroup, MappedFormFieldsData, MappedFormFieldOrientation, MappedSelectOption } from "../lib/types.js";
+import type { FormControlVariant, FormLayout, MappedCheckboxFormField, MappedFormField, MappedFormFieldGroup, MappedFormFieldsData, MappedFormFieldOrientation, MappedSelectOption, UiSize } from "../lib/types.js";
 export type { MappedFormField } from "../lib/types.js";
 
 /*//////////////////////////////////////////////////
@@ -350,11 +350,14 @@ export function MappedFormControl({
         {...shared}
         name={f.name}
         type={f.inputType ?? "text"}
+        variant={f.variant}
+        size={f.size}
         placeholder={f.placeholder}
         accept={f.accept}
         autoComplete={f.autoComplete}
         autoFocus={f.autoFocus}
         icon={f.prefix}
+        suffixInteractive={f.suffixInteractive}
         min={f.min}
         max={f.max}
         minLength={f.minLength}
@@ -413,6 +416,8 @@ export function MappedFormControl({
         disabled={f.disabled}
         required={f.required}
         placeholder={f.placeholder ?? "Select an option"}
+        variant={f.variant}
+        size={f.size}
         options={f.options}
         onValueChange={f.onValueChange}
         className={f.controlClassName}
@@ -587,6 +592,8 @@ export function MappedFormFields({
   fieldClassName,
   labelClassName = "",
   className,
+  variant,
+  size,
   layout = "stacked",
   grid,
   title,
@@ -598,6 +605,8 @@ export function MappedFormFields({
   fieldClassName?: string;
   labelClassName?: string;
   className?: string;
+  variant?: FormControlVariant | "ghost";
+  size?: UiSize;
   layout?: FormLayout;
   grid?: string;
   title?: React.ReactNode;
@@ -620,6 +629,14 @@ export function MappedFormFields({
     i: number,
     idSuffix?: string,
   ): React.JSX.Element {
+    const field =
+      variant && (f.type === "input" || f.type === "select")
+        ? {
+            ...f,
+            variant: (f as Extract<MappedFormField, { type: "input" | "select" }>).variant ?? variant,
+            size: (f as Extract<MappedFormField, { type: "input" | "select" }>).size ?? size,
+          }
+        : f;
     // hygiene-ignore single-use -- Capture the caller's ID before reading the custom control so ID getter order stays unchanged.
     const suppliedId = f.id ?? ("name" in f ? f.name : undefined);
     // hygiene-ignore single-use -- Read the custom control even when an ID is supplied; inlining under ?? would skip that access.
@@ -645,7 +662,7 @@ export function MappedFormFields({
         helper={f.helper}
         error={f.error}
       >
-        <MappedFormControl field={f} id={id} />
+        <MappedFormControl field={field} id={id} />
       </FormFieldLayout>
     );
   }

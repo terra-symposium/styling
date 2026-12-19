@@ -250,7 +250,7 @@ function DialogHeader({
     <div
       data-slot="dialog-header"
       className={cn(
-        "mb-4 flex flex-col text-center sm:text-left",
+        "mb-4 flex flex-col sm:text-left",
         visuallyHidden && "sr-only",
         className,
       )}

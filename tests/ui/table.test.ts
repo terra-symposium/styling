@@ -25,7 +25,7 @@ test("Table wraps the native table in a scroll container and forwards table prop
   );
   assert.match(
     markup,
-    /^<div class="relative w-full overflow-auto"><table class="w-full caption-bottom rounded border-primary-6 text-sm compact-table" data-testid="schedule"><\/table><\/div>$/u,
+    /^<div class="relative w-full overflow-auto"><table style="border-collapse:collapse" class="w-full caption-bottom rounded border-primary-6 text-sm compact-table" data-testid="schedule"><\/table><\/div>$/u,
   );
 });
 

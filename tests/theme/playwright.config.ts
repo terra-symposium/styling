@@ -29,7 +29,7 @@ export default defineConfig({
   },
   webServer: {
     command: `node ${path.join(root, "scripts/run-docs-site.mjs")} preview ${port}`,
-    url: `http://127.0.0.1:${port}/styling/1-colouring/1-variants/`,
+    url: `http://127.0.0.1:${port}/browser-test/empty/`,
     timeout: 120_000,
     reuseExistingServer: false,
   },

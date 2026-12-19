@@ -207,6 +207,7 @@ export type InputProps = Omit<
   icon?: React.ReactNode;
   prefix?: React.ReactNode;
   suffix?: React.ReactNode;
+  suffixInteractive?: boolean;
   onClear?: () => void;
   setValueAs?: (val: string) => unknown;
   variant?: FormControlVariant | "ghost";

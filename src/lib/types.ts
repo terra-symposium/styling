@@ -375,12 +375,15 @@ export type MappedFormField =
 				accept?: string;
 				autoComplete?: string;
 				autoFocus?: boolean;
+				variant?: FormControlVariant | 'ghost';
+				size?: UiSize;
 				prefix?: ReactNode;
 				onClear?: () => void;
 				suffix?: ReactNode;
+				suffixInteractive?: boolean;
 				onInputChange?: ComponentProps<'input'>['onChange'];
 			} & MappedFormFieldBoundsProps<string>)
-	| (MappedFormFieldBase & MappedFormFieldControlProps & MappedFormFieldValueProps<string> & MappedFormFieldOptionsProps & MappedFormFieldPlaceholderProps & { type: 'select' })
+	| (MappedFormFieldBase & MappedFormFieldControlProps & MappedFormFieldValueProps<string> & MappedFormFieldOptionsProps & MappedFormFieldPlaceholderProps & { type: 'select'; variant?: FormControlVariant | 'ghost'; size?: UiSize })
 	| (MappedFormFieldBase & MappedFormFieldControlProps & MappedFormFieldValueProps<string> & MappedFormFieldTextProps & { type: 'textarea'; rows?: number })
 	| (MappedFormFieldBase & MappedFormFieldControlProps & MappedFormFieldValueProps<number> & MappedFormFieldBoundsProps<number> & { type: 'slider' })
 	| MappedCheckboxFormField
